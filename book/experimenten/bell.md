@@ -126,19 +126,19 @@ De CHSH-test gebruikt vier polarisatorinstellingen:
 
 Hieruit worden vier correlatiefactoren bepaald:
 
-```math
+```{math}
 E_1=E(a,b)
 ```
 
-```math
+```{math}
 E_2=E(a',b)
 ```
 
-```math
+```{math}
 E_3=E(a',b')
 ```
 
-```math
+```{math}
 E_4=E(a,b')
 ```
 
@@ -146,7 +146,7 @@ Om één correlatiefactor te berekenen zijn vier coincidence-metingen nodig: N++
 
 In totaal worden dus:
 
-```math
+```{math}
 4 \times 4 = 16
 ```
 
@@ -154,63 +154,8 @@ coincidence-metingen uitgevoerd.
 
 Uit deze 16 tellingen berekent Excel de vier correlaties E1 t/m E4 en vervolgens de CHSH-parameter:
 
-```math
+```{math}
 S=E_1+E_2+E_3-E_4
-```
-
----
-
-### Schema van alle 16 metingen
-
-#### Combinatie 1 → E₁ = E(a,b)
-
-| Meting | Polarisator A | Polarisator B | Betekenis |
-|---------|---------|---------|---------|
-| 1 | 0° | 22,5° | N++ |
-| 2 | 0° | 112,5° | N+- |
-| 3 | 90° | 22,5° | N-+ |
-| 4 | 90° | 112,5° | N-- |
-
-#### Combinatie 2 → E₂ = E(a',b)
-
-| Meting | Polarisator A | Polarisator B | Betekenis |
-|---------|---------|---------|---------|
-| 5 | 45° | 22,5° | N++ |
-| 6 | 45° | 112,5° | N+- |
-| 7 | 135° | 22,5° | N-+ |
-| 8 | 135° | 112,5° | N-- |
-
-#### Combinatie 3 → E₃ = E(a',b')
-
-| Meting | Polarisator A | Polarisator B | Betekenis |
-|---------|---------|---------|---------|
-| 9 | 45° | 67,5° | N++ |
-| 10 | 45° | 157,5° | N+- |
-| 11 | 135° | 67,5° | N-+ |
-| 12 | 135° | 157,5° | N-- |
-
-#### Combinatie 4 → E₄ = E(a,b')
-
-| Meting | Polarisator A | Polarisator B | Betekenis |
-|---------|---------|---------|---------|
-| 13 | 0° | 67,5° | N++ |
-| 14 | 0° | 157,5° | N+- |
-| 15 | 90° | 67,5° | N-+ |
-| 16 | 90° | 157,5° | N-- |
-
-### Berekening van de correlaties
-
-Voor iedere combinatie geldt:
-
-```math
-E=\frac{N_{++}-N_{+-}-N_{-+}+N_{--}}
-        {N_{++}+N_{+-}+N_{-+}+N_{--}}
-```
-
-Daarna volgt:
-
-```math
-S = E_1 + E_2 + E_3 - E_4
 ```
 
 ---
