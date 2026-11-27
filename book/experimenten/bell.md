@@ -524,6 +524,12 @@ geldt:
 S = E(a,b)+E(a',b)+E(a',b')-E(a,b')
 ```
 
+Voor de gekozen hoeken geldt:
+
+```{math}
+E(22{,}5^\circ)=\cos(45^\circ)=0{,}707
+``` 
+
 Invullen van de quantummechanische correlaties geeft:
 
 ```{math}
@@ -552,7 +558,7 @@ of:
 S = 2\sqrt{2}
 ```
 
-Dit is groter dan de maximale waarde die mogelijk is voor een theorie met lokale verborgen variabelen:
+Dit is groter dan de maximale waarde die mogelijk is voor een theorie met lokale verborgen variabelen (Bell's ongelijkheid):
 
 ```{math}
 :label: Bellgrens
