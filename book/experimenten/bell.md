@@ -172,6 +172,9 @@ E(\theta)=\cos(2\theta)
 
 waarbij $\theta$ het hoekverschil tussen beide polarisatoren is.
 
+Als je eerder het experiment "Wet van Malus" hebt uitgevoerd, dan kun je de uitleg volgen die aan het einde van deze handleiding staat: *link maken*
+
+
 Voor de gekozen hoeken volgt:
 
 ```{math}
@@ -418,3 +421,142 @@ Bell-testen vormen tegenwoordig de basis van:
 - quantumcryptografie;
 - quantum repeaters;
 - quantumcomputers.
+
+
+## Aanvulling theorie
+### Voorspelling van de quantummechanica
+
+In het vorige practicum over de wet van Malus heb je gezien dat de kans dat een foton door een polarisator wordt doorgelaten gegeven wordt door:
+
+```{math}
+:label: malus
+
+P=\cos^2(\theta)
+```
+
+Hierin is $\theta$ het hoekverschil tussen de polarisatierichting van het foton en de transmissierichting van de polarisator.
+
+Bij de Bell-test meten we echter niet de kans op doorgang van één foton, maar de correlatie tussen twee metingen aan een paar verstrengelde fotonen.
+
+Voor een paar verstrengelde fotonen voorspelt de quantummechanica dat:
+
+```{math}
+:label: zelfde
+
+P_{zelfde}=\cos^2(\theta)
+```
+
+waarbij $P_{zelfde}$ de kans is dat beide detectoren dezelfde uitkomst registreren.
+
+De kans op verschillende uitkomsten is dan:
+
+```{math}
+:label: verschillend
+
+P_{verschillend}=\sin^2(\theta)
+```
+
+De correlatiefactor wordt gedefinieerd als:
+
+```{math}
+:label: corrdef
+
+E=P_{zelfde}-P_{verschillend}
+```
+
+Invullen van de kansen levert:
+
+```{math}
+:label: corruitwerking
+
+E=\cos^2(\theta)-\sin^2(\theta)
+```
+
+Met behulp van de goniometrische identiteit
+
+```{math}
+:label: identiteit
+
+\cos(2\theta)=\cos^2(\theta)-\sin^2(\theta)
+```
+
+volgt:
+
+```{math}
+:label: quantumcorr
+
+E(\theta)=\cos(2\theta)
+```
+
+De correlatie in de Bell-test volgt dus rechtstreeks uit dezelfde fysica als de wet van Malus.
+
+#### Voorbeeldwaarden
+
+| Hoekverschil $\theta$ | $E(\theta)$ |
+|----------------------|-------------|
+| 0° | 1,00 |
+| 22,5° | 0,71 |
+| 45° | 0,00 |
+| 67,5° | -0,71 |
+| 90° | -1,00 |
+
+Hieruit blijkt dat de correlatie geleidelijk verandert van volledig gecorreleerd ($E=1$) naar volledig anti-gecorreleerd ($E=-1$).
+
+#### Voorspelling voor de CHSH-test
+
+De hoeken in de CHSH-test zijn zo gekozen dat de CHSH-parameter een maximale waarde krijgt.
+
+Voor:
+
+| Symbool | Hoek |
+|----------|------|
+| $a$ | 0° |
+| $a'$ | 45° |
+| $b$ | 22,5° |
+| $b'$ | 67,5° |
+
+geldt:
+
+```{math}
+:label: SQM
+
+S = E(a,b)+E(a',b)+E(a',b')-E(a,b')
+```
+
+Invullen van de quantummechanische correlaties geeft:
+
+```{math}
+:label: SQMuitwerking
+
+S =
+0{,}707 +
+0{,}707 +
+0{,}707 -
+(-0{,}707)
+```
+
+zodat:
+
+```{math}
+:label: SQMnumeriek
+
+S \approx 2{,}83
+```
+
+of:
+
+```{math}
+:label: SQMexact
+
+S = 2\sqrt{2}
+```
+
+Dit is groter dan de maximale waarde die mogelijk is voor een theorie met lokale verborgen variabelen:
+
+```{math}
+:label: Bellgrens
+
+|S| \le 2
+```
+
+De quantummechanica voorspelt dus een schending van Bell's ongelijkheid.
