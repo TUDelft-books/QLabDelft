@@ -14,6 +14,10 @@ Met deze microscoop kunnen de kleinste structuren bekeken worden, door oppervlak
 <br>
 Met deze opstelling kan de werking van Quantum cryptografie (BB84-protocol) worden gedemonstreerd. Alice stuurt een boodschap naar Bob, die Eve probeert af te luisteren... (evesdropping).   
 
+**[Bell experiment (CHSH-test)](bell.md)** 
+<br>
+Met deze opstelling kan met behulp van **verstrengelde fotonen** de Bell-test (CHSH-test) worden uitgevoerd. 
+
 **[Diamant NV sensor](nv.ipynb)**
 <br>
 Met dit experiment wordt gebruik gemaakt van diamant poeder met NV-centers. Door deze in een hoger energieniveau te brengen met een groene laser en het geëmitteerde rode licht te meten, kan vervolgens met een magnetisch veld Zeeman splitsing worden aangetoond. 
