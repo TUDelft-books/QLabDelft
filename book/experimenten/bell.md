@@ -234,9 +234,10 @@ De metingen ondersteunen dan de quantummechanische beschrijving van verstrengeli
 ### Deel 1: Opstelling controleren
 
 1. Schakel de opstelling in.
-2. Controleer of beide detectoren signalen registreren.
-3. Controleer of coincidence-metingen zichtbaar zijn.
-4. Controleer of beide polarisatoren vrij kunnen draaien.
+2. Stel het laservermogen in op circa 80% en schakel de laser in. Stel de laser in op diagonal. (vraag docent).
+3. Stel het tijd window correct in. (vraag docent).
+4. Controleer of beide detectoren signalen registreren.
+5. Controleer of coincidence-metingen zichtbaar zijn.
 
 ---
 
