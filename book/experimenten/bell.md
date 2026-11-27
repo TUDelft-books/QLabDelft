@@ -236,11 +236,26 @@ De metingen ondersteunen dan de quantummechanische beschrijving van verstrengeli
 
 ### Deel 1: Opstelling controleren
 
-1. Schakel de opstelling in.
+1. Schakel de opstelling in. (aan/uitschakelaar links aan de achterkant, boven het powercord).
 2. Stel het laservermogen in op circa 80% en schakel de laser in. Stel de laser in op diagonal. (vraag docent).
-3. Stel het tijd window correct in. (vraag docent).
-4. Controleer of beide detectoren signalen registreren.
-5. Controleer of coincidence-metingen zichtbaar zijn (middelste).
+Figuur 1: Laserpower
+laserpower<img src="./media/bell/laser_on.jpeg"
+style="width:6.26042in;height:4.71875in" alt="figuur 1" />
+3. Stel het tijd window correct in waarin de coïncidenties worden gemeten. (vraag docent).
+Figuur 2: Timing
+Timing<img src="./media/bell/timing.jpeg"
+style="width:6.26042in;height:4.71875in" alt="figuur 2" />
+
+<br><br>
+(Is de nul niet beneden, reload dan de gui:)
+Figuur 3: Reload_GUI
+Reload_GUI<img src="./media/bell/gui-reload.jpeg"
+style="width:6.26042in;height:4.71875in" alt="figuur 3" />
+
+4. Controleer of beide detectoren signalen registreren en controleer of coincidence-metingen zichtbaar zijn (middelste).
+Figuur 4: Detect
+Detect<img src="./media/bell/detect.jpeg"
+style="width:6.26042in;height:4.71875in" alt="figuur 4" />
 
 ---
 
