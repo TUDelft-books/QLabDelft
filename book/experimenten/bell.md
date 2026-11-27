@@ -422,7 +422,7 @@ Beschrijf:
 
 ---
 
-## Verdieping
+## Verdieping - achtergrond
 
 In 1964 publiceerde John Bell zijn beroemde ongelijkheid.
 
@@ -445,7 +445,7 @@ Bell-testen vormen tegenwoordig de basis van:
 
 
 (malus-theorie)=
-## Wet van Malus
+## Verdieping: Wet van Malus
 ### Voorspelling van de quantummechanica
 
 In het vorige practicum over de wet van Malus heb je gezien dat de kans dat een foton door een polarisator wordt doorgelaten gegeven wordt door:
@@ -590,3 +590,266 @@ Dit is groter dan de maximale waarde die mogelijk is voor een theorie met lokale
 ```
 
 De quantummechanica voorspelt dus een schending van Bell's ongelijkheid.
+
+##  Verdieping - De creatie van verstrengelde fotonen
+
+### Inleiding
+
+Voor de CHSH-test zijn verstrengelde fotonen nodig. In veel moderne experimenten worden deze gemaakt met twee zogenaamde **BBO-kristallen** (Beta-Barium-Boraat, β-BaB₂O₄). Deze opstelling werd bekend door het werk van natuurkundige Paul Kwiat en collega's.
+
+Het doel van de bron is om fotonenparen te produceren in een verstrengelde polarisatietoestand, zodat de correlaties tussen de metingen kunnen worden onderzocht met een CHSH-test.
+
+---
+
+### Stap 1: Het pomplicht
+
+Een UV-laser met een golflengte van bijvoorbeeld 405 nm wordt lineair gepolariseerd onder een hoek van 45°.
+
+De polarisatietoestand van de laser kan worden geschreven als:
+
+$$
+|P\rangle = \frac{1}{\sqrt{2}}(|H\rangle + |V\rangle)
+$$
+
+Hierbij betekent:
+
+- H = horizontale polarisatie
+- V = verticale polarisatie
+
+De laser bevat dus evenveel horizontaal als verticaal gepolariseerd licht.
+
+---
+
+### Stap 2: Spontaneous Parametric Down Conversion (SPDC)
+
+In een BBO-kristal kan een pomp-foton spontaan splitsen in twee nieuwe fotonen.
+
+Dit proces heet:
+
+**Spontaneous Parametric Down Conversion (SPDC)**
+
+Daarbij blijft de energie behouden:
+
+$$
+\omega_p = \omega_s + \omega_i
+$$
+
+waarbij:
+
+- p = pump (pomp-foton)
+- s = signal-foton
+- i = idler-foton
+
+Een pomp-foton van 405 nm levert vaak twee fotonen van ongeveer 810 nm op.
+
+---
+
+### Stap 3: Het eerste BBO-kristal
+
+Het eerste kristal is zo georiënteerd dat alleen de horizontale component van het pomplicht SPDC kan veroorzaken.
+
+Ontstaat een fotonenpaar in dit kristal, dan krijgen beide fotonen horizontale polarisatie:
+
+$$
+|HH\rangle
+$$
+
+---
+
+### Stap 4: Het tweede BBO-kristal
+
+Direct achter het eerste kristal staat een tweede BBO-kristal dat 90° gedraaid is.
+
+Dit kristal zet alleen de verticale component van het pomplicht om.
+
+Ontstaat het paar in dit kristal, dan ontstaat:
+
+$$
+|VV\rangle
+$$
+
+---
+
+### Stap 5: Het ontstaan van verstrengeling
+
+Omdat de pomp onder 45° is gepolariseerd, zijn beide mogelijkheden even waarschijnlijk:
+
+1. het paar ontstaat in kristal 1 → |HH⟩
+2. het paar ontstaat in kristal 2 → |VV⟩
+
+Wanneer er geen enkele manier is om te achterhalen in welk kristal het paar is ontstaan, dan moeten beide mogelijkheden volgens de quantummechanica tegelijk worden meegenomen.
+
+De gezamenlijke toestand wordt dan:
+
+$$
+|\psi\rangle = \frac{1}{\sqrt{2}}
+\left(|HH\rangle + e^{i\phi}|VV\rangle\right)
+$$
+
+Voor φ = 0 ontstaat de Bell-toestand:
+
+$$
+|\Phi^+\rangle =
+\frac{1}{\sqrt{2}}
+\left(|HH\rangle + |VV\rangle\right)
+$$
+
+Dit is een verstrengelde toestand.
+
+---
+
+### Waarom is ononderscheidbaarheid zo belangrijk?
+
+Stel dat je zou kunnen bepalen uit welk kristal het paar afkomstig is.
+
+Dan weet je direct of het systeem zich bevindt in:
+
+$$
+|HH\rangle
+$$
+
+of in:
+
+$$
+|VV\rangle
+$$
+
+In dat geval verdwijnt de superpositie en blijft alleen een klassiek mengsel over.
+
+Er is dan geen verstrengeling meer.
+
+Voor verstrengeling geldt dus:
+
+> Er mag geen experimentele informatie bestaan die verraadt uit welk kristal het fotonenpaar afkomstig is.
+
+---
+
+### Compensatiekristallen
+
+In de praktijk verlaten fotonen uit beide kristallen het systeem niet exact op dezelfde manier.
+
+Er kunnen verschillen ontstaan in:
+
+- aankomsttijd
+- fase
+- optische weglengte
+- polarisatievertraging
+
+Daarom worden vaak extra compensatiekristallen en golfplaten gebruikt. (HWP: Half Wave Plate)
+
+Deze zorgen ervoor dat beide ontstaansroutes volledig ononderscheidbaar worden.
+
+Pas dan ontstaat een sterke verstrengeling.
+
+---
+
+### Verband met de CHSH-test
+
+Voor de toestand
+
+$$
+|\Phi^+\rangle =
+\frac{1}{\sqrt{2}}
+(|HH\rangle + |VV\rangle)
+$$
+
+voorspelt de quantummechanica dat de correlatie tussen twee polarisatiemetingen gelijk is aan:
+
+$$
+E(a,b)=\cos\left(2(a-b)\right)
+$$
+
+waarbij:
+
+- a = hoek van polarisator A
+- b = hoek van polarisator B
+
+De factor 2 ontstaat doordat polarisatietoestanden een periodiciteit van 180° hebben.
+
+---
+
+### Voorbeelden van correlaties
+
+| Hoekverschil | Correlatie E |
+|--------------|-------------|
+| 0° | +1 |
+| 22,5° | +0,707 |
+| 45° | 0 |
+| 67,5° | −0,707 |
+| 90° | −1 |
+
+Deze correlaties leiden bij de juiste keuze van meethoeken tot:
+
+$$
+S = 2\sqrt{2} \approx 2,83
+$$
+
+Dit overschrijdt de klassieke grens:
+
+$$
+S \le 2
+$$
+
+en vormt daarmee experimenteel bewijs voor quantumverstrengeling.
+
+---
+
+### Schematische weergave van de bron
+
+Onderstaand schema laat zien hoe uit één UV-laser uiteindelijk een verstrengeld fotonenpaar ontstaat.
+
+```text
+                 UV-laser (405 nm)
+                        |
+                        |
+                Polarisatie 45°
+                        |
+                        v
+          +--------------------------+
+          |   Eerste BBO-kristal     |
+          | produceert |HH⟩          |
+          +--------------------------+
+                        |
+                        |
+                        v
+          +--------------------------+
+          |   Tweede BBO-kristal     |
+          | produceert |VV⟩          |
+          +--------------------------+
+                        |
+                        |
+        Onmogelijk te onderscheiden
+      in welk kristal het paar ontstond
+                        |
+                        v
+    (|HH⟩ + |VV⟩)/√2  = Bell-toestand
+                        |
+                        |
+                Verstrengeling
+                        |
+                        v
+      Polarisator A            Polarisator B
+          hoek a                  hoek b
+             \                     /
+              \                   /
+               \                 /
+                v               v
+                 Correlaties E(a,b)
+                        |
+                        v
+                CHSH-grootheid S
+                        |
+                        v
+                 Schending van
+              de klassieke grens
+                    S ≤ 2
+```
+
+### Conclusie
+
+Er vinden twee processen gelijktijdig plaats:
+
+- het ontstaan van een fotonen paar met toestand |HH⟩;
+- het ontstaan van een fotonen paar met toestand |VV⟩.
+
+Zolang beide mogelijkheden volledig ononderscheidbaar zijn, ontstaat een superpositie van beide processen. Die superpositie vormt de verstrengelde toestand die nodig is voor de CHSH-test.
