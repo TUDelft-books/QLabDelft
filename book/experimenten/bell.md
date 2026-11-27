@@ -237,7 +237,7 @@ De metingen ondersteunen dan de quantummechanische beschrijving van verstrengeli
 2. Stel het laservermogen in op circa 80% en schakel de laser in. Stel de laser in op diagonal. (vraag docent).
 3. Stel het tijd window correct in. (vraag docent).
 4. Controleer of beide detectoren signalen registreren.
-5. Controleer of coincidence-metingen zichtbaar zijn.
+5. Controleer of coincidence-metingen zichtbaar zijn (middelste).
 
 ---
 
@@ -245,21 +245,21 @@ De metingen ondersteunen dan de quantummechanische beschrijving van verstrengeli
 
 Stel de polarisatoren in op:
 
-| Polarisator A | Polarisator B |
-|--------------|--------------|
-| 0° | 22,5° |
+| Polarisator A | Polarisator B | Coïncidenties (/s) | 
+|--------------|--------------|--------------|
+| 0° | 22,5° |  |
 
-Meet het aantal coincidences.
+Meet het aantal coincidences per seconde. De waarde veranderd continu een beetje: Schat zelf een gemiddelde.
 
 Voer het aantal in het Excelbestand in.
 
 Meet vervolgens:
 
-| Polarisator A | Polarisator B |
-|--------------|--------------|
-| 0° | 112,5° |
-| 90° | 22,5° |
-| 90° | 112,5° |
+| Polarisator A | Polarisator B | Coïncidenties (/s) | 
+|--------------|--------------|--------------|
+| 0° | 112,5° | |
+| 90° | 22,5° | |
+| 90° | 112,5° | |
 
 Vul alle vier waarden in.
 
@@ -269,12 +269,12 @@ Vul alle vier waarden in.
 
 Meet voor:
 
-| Polarisator A | Polarisator B |
-|--------------|--------------|
-| 45° | 22,5° |
-| 45° | 112,5° |
-| 135° | 22,5° |
-| 135° | 112,5° |
+| Polarisator A | Polarisator B |Coïncidenties (/s) | 
+|--------------|--------------|--------------|
+| 45° | 22,5° | |
+| 45° | 112,5° | |
+| 135° | 22,5° | |
+| 135° | 112,5° | |
 
 Voer alle coincidences in.
 
@@ -284,12 +284,12 @@ Voer alle coincidences in.
 
 Meet voor:
 
-| Polarisator A | Polarisator B |
-|--------------|--------------|
-| 45° | 67,5° |
-| 45° | 157,5° |
-| 135° | 67,5° |
-| 135° | 157,5° |
+| Polarisator A | Polarisator B |Coïncidenties (/s) | 
+|--------------|--------------|--------------|
+| 45° | 67,5° | |
+| 45° | 157,5° | |
+| 135° | 67,5° | |
+| 135° | 157,5° | |
 
 Voer alle coincidences in.
 
@@ -299,12 +299,12 @@ Voer alle coincidences in.
 
 Meet voor:
 
-| Polarisator A | Polarisator B |
-|--------------|--------------|
-| 0° | 67,5° |
-| 0° | 157,5° |
-| 90° | 67,5° |
-| 90° | 157,5° |
+| Polarisator A | Polarisator B |Coïncidenties (/s) | 
+|--------------|--------------|--------------|
+| 0° | 67,5° | |
+| 0° | 157,5° | |
+| 90° | 67,5° | |
+| 90° | 157,5° | |
 
 Voer alle coincidences in.
 
