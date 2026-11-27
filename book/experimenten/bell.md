@@ -449,7 +449,7 @@ Bell-testen vormen tegenwoordig de basis van:
 In het vorige practicum over de wet van Malus heb je gezien dat de kans dat een foton door een polarisator wordt doorgelaten gegeven wordt door:
 
 ```{math}
-:label: malus
+:label: malus1
 
 P=\cos^2(\theta)
 ```
@@ -503,7 +503,7 @@ Met behulp van de goniometrische identiteit
 volgt:
 
 ```{math}
-:label: quantumcorr
+:label: quantumcorr2
 
 E(\theta)=\cos(2\theta)
 ```
