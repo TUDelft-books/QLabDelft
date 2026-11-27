@@ -224,7 +224,7 @@ De metingen ondersteunen dan de quantummechanische beschrijving van verstrengeli
 ## Benodigdheden
 
 - Bell-test opstelling met bron van verstrengelde fotonen
-- Twee draaibare polarisatoren
+- Twee gemotoriseerde, draaibare polarisatoren
 - Twee detectoren
 - Coincidence teller
 - Computer met meetsoftware
@@ -236,7 +236,8 @@ De metingen ondersteunen dan de quantummechanische beschrijving van verstrengeli
 
 ### Deel 1: Opstelling controleren
 
-1. Schakel de opstelling in. (aan/uitschakelaar links aan de achterkant, boven het powercord).
+0. De opstelling bestaat uit twee onderdelen: De control-unit (links) en de verstrengelde fotonenbron met polarizers (rechts). We werken alleen met de control-unit. **Raak de rechter-unit NIET aan.**
+1. Schakel de opstelling in. (aan/uitschakelaar links aan de achterkant van de control-unit, boven het powercord).
 2. Stel het laservermogen in op circa 80% en schakel de laser in. Stel de laser in op diagonal. (vraag docent).
 Figuur 1: Laserpower
 <img src="./media/bell/laser_on.jpeg"
@@ -256,6 +257,11 @@ style="width:6.26042in;height:4.71875in" alt="figuur 3" />
 Figuur 4: Detect
 <img src="./media/bell/detect.jpeg"
 style="width:6.26042in;height:4.71875in" alt="figuur 4" />
+
+5. Controleer de polarizer instellingen door deze aan te passen in de interface. Zet de hoek van beide polarizers bijvoorbeeld beide op 0 graden:
+Figuur 5: polarizers
+<img src="./media/bell/polarizers.jpeg"
+style="width:6.26042in;height:4.71875in" alt="figuur 5" />
 
 ---
 
