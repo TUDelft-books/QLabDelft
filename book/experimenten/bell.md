@@ -32,9 +32,7 @@ Na afloop van dit experiment kun je:
 
 Wanneer twee quantumdeeltjes gezamenlijk worden beschreven door één quantumtoestand spreken we van **verstrengeling**.
 
-Bij verstrengelde fotonen ligt de polarisatierichting van de afzonderlijke fotonen niet vast. Toch blijken de meetresultaten sterk gecorreleerd te zijn.
-
-Wanneer één foton wordt gemeten, kunnen de resultaten van beide metingen niet onafhankelijk van elkaar worden beschreven.
+Bij verstrengelde fotonen ligt de polarisatierichting van de afzonderlijke fotonen niet vast. Wel vertonen metingen aan beide fotonen correlaties die sterker zijn dan verwacht kan worden op basis van een klassiek model.
 
 Verstrengeling is een fundamenteel verschijnsel binnen de quantummechanica en vormt de basis van quantumcommunicatie en quantumcomputers.
 
