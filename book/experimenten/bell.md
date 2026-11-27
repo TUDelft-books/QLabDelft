@@ -546,7 +546,7 @@ S = E(a,b)+E(a',b)+E(a',b')-E(a,b')
 Voor de gekozen hoeken geldt:
 
 ```{math}
-E(22{,}5^\circ)=\cos(2\cdot(22,5))=\cos(45^\circ)=0{,}707
+E(22{,}5^\circ)=\cos(2\cdot(22,5))=\cos(45^\circ)=0{,}707=\frac{1}{2}\sqrt{2}
 ``` 
 
 Invullen van de quantummechanische correlaties geeft:
