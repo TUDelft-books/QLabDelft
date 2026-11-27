@@ -228,7 +228,7 @@ De metingen ondersteunen dan de quantummechanische beschrijving van verstrengeli
 - Twee detectoren
 - Coincidence teller
 - Computer met meetsoftware
-- Excelbestand **CSHS test.xlsx**
+- Excelbestand **CSHS test.xlsx** {Download}`CSHS test.xlsx<./media/bell/CSHS\ test.xlsx>`
 
 ---
 
@@ -527,7 +527,7 @@ S = E(a,b)+E(a',b)+E(a',b')-E(a,b')
 Voor de gekozen hoeken geldt:
 
 ```{math}
-E(22{,}5^\circ)=\cos(45^\circ)=0{,}707
+E(22{,}5^\circ)=\cos(2\cdot\(22,5))=\cos(45^\circ)=0{,}707
 ``` 
 
 Invullen van de quantummechanische correlaties geeft:
@@ -539,7 +539,9 @@ S =
 0{,}707 +
 0{,}707 +
 0{,}707 -
-(-0{,}707)
+(-0{,}707) =
+4 \times 0{,}707 =
+2{,}828
 ```
 
 zodat:
