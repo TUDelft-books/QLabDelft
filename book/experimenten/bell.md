@@ -172,7 +172,7 @@ E(\theta)=\cos(2\theta)
 
 waarbij $\theta$ het hoekverschil tussen beide polarisatoren is.
 
-> Als je eerder het experiment "Wet van Malus" hebt uitgevoerd, dan kun je de aanvullende theorie lezen die aan het einde van deze handleiding staat: *link maken*
+> Als je eerder het experiment "Wet van Malus" hebt uitgevoerd, dan kun je de aanvullende theorie lezen die aan het einde van deze handleiding {ref}`malus-theorie`.
 
 
 Voor de gekozen hoeken volgt:
@@ -423,7 +423,8 @@ Bell-testen vormen tegenwoordig de basis van:
 - quantumcomputers.
 
 
-## Aanvulling theorie
+(malus-theorie)=
+## Wet van Malus
 ### Voorspelling van de quantummechanica
 
 In het vorige practicum over de wet van Malus heb je gezien dat de kans dat een foton door een polarisator wordt doorgelaten gegeven wordt door:
