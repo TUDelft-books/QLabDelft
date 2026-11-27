@@ -172,7 +172,7 @@ E(\theta)=\cos(2\theta)
 
 waarbij $\theta$ het hoekverschil tussen beide polarisatoren is.
 
-Als je eerder het experiment "Wet van Malus" hebt uitgevoerd, dan kun je de uitleg volgen die aan het einde van deze handleiding staat: *link maken*
+> Als je eerder het experiment "Wet van Malus" hebt uitgevoerd, dan kun je de aanvullende theorie lezen die aan het einde van deze handleiding staat: *link maken*
 
 
 Voor de gekozen hoeken volgt:
