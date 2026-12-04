@@ -156,7 +156,7 @@ Beantwoord de onderstaande vragen om de natuurkunde achter dit experiment verder
    * Waar blijft dit energieverschil?
 
 5. **Nulveld-splitsing en Zeeman-effect (Gemiddeld)**
-   Zonder extern magneetveld ligt het energieniveau van $m_s = \pm 1$ een fractie hoger dan dat van $m_s = 0$. Dit heet de *zero-field splitting* en correspondeert met een frequentie van $D = 2{,}87\text{ GHz}$.
+   Zonder extern magneetveld ligt het energieniveau van $m_s = \pm 1$ een fractie hoger dan dat van $m_s = 0$. Dit heet de *zero-field splitting* en correspondeert met een frequentie van $f = 2{,}87\text{ GHz}$.
    * Bereken dit energieverschil in $\text{eV}$.
    * In een magnetisch veld schuift het $m_s = -1$ niveau omlaag met $\Delta E = \gamma \cdot h \cdot B$, waarbij de gyromagnetische verhouding $\gamma = 28{,}0\text{ GHz/T}$ is. Bij welke magnetische veldsterkte $B$ (in $\text{mT}$) kruist het $m_s = -1$ niveau het $m_s = 0$ niveau?
 
