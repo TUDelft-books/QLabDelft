@@ -106,6 +106,8 @@ Hieronder zie je een voorbeeld van een typische meting. Op de verticale as staat
 Waarom verandert de hoeveelheid rood licht als je een magneet bij het diamantpoeder houdt? Dat kunnen we verklaren aan de hand van het onderstaande energieniveauschema van een NV-center.
 
 <img src="./media/nv/NV-transitions.svg" width="400"/>
+<br>
+
 *(Diagram door BonPhire, BY-SA 4.0, https://commons.wikimedia.org/wiki/File:NV-transitions.svg)*
 
 ### Spintoestanden in het NV-center
