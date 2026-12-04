@@ -13,7 +13,9 @@ Diamant bestaat uit koolstofatomen in een kristalrooster. In dat rooster kunnen 
 Wanneer je met een groene laser ($520\text{ nm}$) op diamantpoeder met NV-centers schijnt, gaan de defecten **fluoresceren**: ze zenden rood licht uit ($650\text{--}750\text{ nm}$). Dit is zelfs met het blote oog zichtbaar, zoals op de onderstaande foto's te zien is.
 
 <img src="./media/nv/Fluorescentie.jpg" width="450"/>
-*(Links zonder laser, rechts beschenen met een groene laser gezien door een rood filter. Hieronder de fluorescerende diamantkorrels verder ingezoomd:)*
+<br>
+*(Links zonder laser, rechts beschenen met een groene laser gezien door een rood filter. Hieronder de fluorescerende diamantkorrels verder ingezoomd. )* 
+<br>
 <img src="./media/nv/diamant.jpg" width="450"/>
 
 De elektronen rondom het NV-center hebben een quantummechanische eigenschap die **spin** heet. Deze spin reageert op een magnetisch veld. Zodra je een magneet bij het diamantpoeder houdt, verandert de helderheid van het rode licht. Hoe dit precies werkt op quantumniveau, lees je na het uitvoeren van de metingen in het onderdeel **Uitleg**.
@@ -39,13 +41,16 @@ De elektronen rondom het NV-center hebben een quantummechanische eigenschap die 
 
 In het 3D-geprinte doosje zit aan de ene kant een rood plaatje acrylaat met daarop het diamantpoeder gelijmd. Achter het acrylaat zit de TSL2591 lichtsensor.
 
-<img src="./media/nv/newbox-closed.jpg" width="220"/> <img src="./media/nv/newbox-open.jpg" width="220"/> <img src="./media/nv/newbox-diamant.jpeg" width="220"/>
+<img src="./media/nv/newbox-closed.jpeg" width="220"/> 
+<img src="./media/nv/newbox-open.jpeg" width="220"/> 
+<img src="./media/nv/newbox-diamant.jpeg" width="220"/>
+<br>
 
 *Werk je met de versie met Helmholtz-spoelen? Dan ziet je doosje er zo uit:*
+<br>
+<img src="./media/nv/coil-box-closed.jpeg" width="220"/> 
+<img src="./media/nv/coil-box-open.jpeg" width="220"/>
 
-<img src="./media/nv/coil-box-closed.jpg" width="220"/> <img src="./media/nv/coil-box-open.jpeg" width="220"/>
-
-1. **Vraag:** Waarom is het plaatje acrylaat voor de sensor rood van kleur?
 2. Klem de groene laser in de houder in het doosje en richt deze op het diamantpoeder (zie ook de open opstelling hieronder). Sluit de USB-kabel van de laser aan op de computer, maar **zet de laser nog niet aan** (het zwarte knopje op de USB-stekker).
 3. Doe het dekseltje goed op het doosje zodat er zo min mogelijk omgevingslicht binnenkomt. Let op dat de draadjes niet knel komen te zitten.
 4. Sluit de draden van de lichtsensor aan op de Arduino *(zorg dat de USB-kabel van de Arduino nog los is)*:
@@ -54,6 +59,7 @@ In het 3D-geprinte doosje zit aan de ene kant een rood plaatje acrylaat met daar
    * **Zwart** $\rightarrow$ `GND`
    * **Rood** $\rightarrow$ `5V`
 5. Sluit de Arduino met de USB-kabel aan op de computer.
+6. Zet de laser aan met het zwarte knopje aan de zijkant van de rode USB-aansluiting (houd deze enkele seconden ingedrukt).
 
 <img src="./media/nv/newbox-open2.jpg" width="300"/>
 
@@ -61,33 +67,21 @@ In het 3D-geprinte doosje zit aan de ene kant een rood plaatje acrylaat met daar
 
 *(Optioneel voor docenten/gevorderden: De Arduino is al voorgeprogrammeerd, maar de code is hier te downloaden: {Download}`Arduino code<./media/nv/NV-NEW-meten.ino>` of de {Download}`.bin file (Uno Minima)<./media/nv/NV-meten-dec2026v4.ino.bin>`.)*
 
-### Deel 1: Achtergrondlicht meten
+### Meten
 
 We gebruiken een web-applet om de ruwe lichtintensiteit van de sensor (in willekeurige eenheden / *counts*) live uit te lezen.
 
 * <a href="./media/nv/NV_NEW_monitor.html" target="_blank">Open NV Live Applet</a> *(gebruik Chrome of Edge)*
-* Alternatief: {Download}`Download de offline applet<./media/nv/NV_live_applet_nieuw.html>`
+* Alternatief: {Download}`Download de offline applet<./media/nv/NV_NEW_monitor.html>`
 
 1. Open de applet en geef de browser toestemming om verbinding te maken met de USB-poort van de Arduino.
-2. Start een meting van **60 seconden** met het doosje dicht en de **laser UIT**.
-3. Controleer de waarde: deze hoort tussen de $0$ en $100$ te liggen (lager is beter).
-4. Test of het doosje lichtdicht is door je handen eromheen te houden of even te bewegen. Verandert het signaal?
-
-### Deel 2: Fluorescentie zonder magneetveld
-
-1. Zet de groene laser **AAN** met het knopje op de USB-stekker (het duurt enkele seconden voordat de laser aangaat).
-2. **Opwarmtijd (idealiter 5 minuten):** Laat de opstelling idealiter **5 minuten** aan staan voordat je start met je echte metingen. Zowel de laser als de lichtsensor moeten eerst opwarmen en stabiliseren; in het begin zul je in de grafiek zien dat het signaal steeds blijft stijgen.
-3. Doe na het opwarmen een controlemeting van **30 seconden**. Bij een goed uitgelijnde en opgewarmde laser ligt het signaal tussen de $10.000$ en $30.000$ en vormt het een redelijk horizontale lijn (fluctuaties kleiner dan $1\%$).
-   * *Blijft het signaal na 5 minuten nog steeds onrustig of loopt het op?* Reset dan de Arduino door de USB-kabel kort los te halen en opnieuw te verbinden in de applet.
-
-### Deel 3: Invloed van het magnetisch veld
-
-<img src="./media/nv/magnet.png" width="120"/>
-
-Zodra je een stabiel fluorescentiesignaal hebt, laat je de meting eerst **20 seconden** lopen zonder magneetveld. Breng daarna het magneetveld aan volgens jouw opstelling:
+2. De continue meting begint meteen te lopen.
+3. **Opwarmtijd:** Laat de opstelling even aan staan (idealiter **5 minuten**) voordat je start met je echte metingen. Zowel de laser als de lichtsensor moeten eerst opwarmen en stabiliseren; in het begin zul je in de grafiek zien dat het signaal steeds blijft stijgen.
+3. Druk op "Zet Nulpunt" en refresh de grafieken na de opwarmtijd.
+4. Zodra je een stabiel fluorescentiesignaal hebt, laat je de meting eerst circa **20 seconden** lopen zonder magneetveld. Breng daarna het magneetveld aan volgens jouw opstelling:
 
 #### Optie A: Losse neodymiummagneet
-1. Houd de magneet ongeveer 10 seconden dicht tegen de zijkant van het doosje (ter hoogte van het diamantpoeder) en haal hem daarna weer weg.
+1. Houd de magneet ongeveer 10 seconden dicht tegen de zijkant van het doosje (ter hoogte van het diamantpoeder, het streepje aan de zijkant, het dichtst bij de kant van de sensordraden) en haal hem daarna weer weg.
 2. Observeer wat er met het signaal in de grafiek gebeurt.
 3. Gebruik de streepjes op de zijkant van het doosje om te onderzoeken hoe het signaal verandert bij verschillende afstanden, of vergelijk verschillende magneten met elkaar.
 
@@ -102,19 +96,7 @@ Hieronder zie je een voorbeeld van een typische meting. Op de verticale as staat
 
 <img src="./media/nv/meting.png" width="450"/>
 
-1. Beschrijf wat er in jouw meting gebeurde met de fluorescentie zodra je het magneetveld aanbracht.
-2. Hoeveel procent nam het signaal af (of toe) bij het sterkste magneetveld dat je hebt gebruikt?
-
-### Suggesties voor vervolgonderzoek
-
-Wil je dit experiment verder uitbreiden (bijvoorbeeld voor een profielwerkstuk)? Dan kun je de volgende vragen onderzoeken:
-
-* Hoeveel groen laserlicht lekt er door $3\text{ mm}$ rood acrylaat heen (zonder diamantpoeder)? Is dit een bron van systematische fouten?
-* Wat is het precieze verband tussen de afstand van een neodymiummagneet tot het diamantpoeder en de afname in fluorescentie?
-* Hoe gevoelig is de diamantsensor voor kleine variaties in de stroomsterkte door de Helmholtz-spoelen?
-* Kun je de opstelling kalibreren met bekende magnetische veldsterktes om er een echte, kwantitatieve magneetsensor van te maken?
-
-## Uitleg
+## Theorie
 
 Waarom verandert de hoeveelheid rood licht als je een magneet bij het diamantpoeder houdt? Dat kunnen we verklaren aan de hand van het onderstaande energieniveauschema van een NV-center.
 
@@ -148,46 +130,45 @@ Doordat de niveaus $m_s = 0$ en $m_s = -1$ dichter bij elkaar komen (het blauwe 
 
 Omdat elektronen vanuit $m_s = -1$ vaker de 'donkere' omweg via de singlet-toestand nemen, **neemt de totale hoeveelheid rood fluorescentielicht af** zodra je een magneet in de buurt houdt!
 
-### Samengevat
-
-| Situatie | Wat gebeurt er met de energieniveaus? | Effect op fluorescentie |
-| :--- | :--- | :--- |
-| **Geen magneetveld** | $m_s = 0$ is duidelijk gescheiden van $m_s = \pm 1$. Elektronen blijven vooral in de heldere $m_s = 0$ cyclus. | **Hoog** (veel rood licht) |
-| **Met magneetveld** | Zeeman-splitsing brengt $m_s = -1$ dichter bij $m_s = 0$. Meer elektronen komen in $m_s = -1$ en nemen de donkere omweg. | **Lager** (minder rood licht) |
-
 ## Conclusie
 
 Met dit experiment heb je aangetoond dat de fluorescentie van NV-centers in diamant afneemt onder invloed van een extern magnetisch veld. Omdat de mate van afname afhangt van de sterkte van het veld, vormt dit systeem de basis voor uiterst gevoelige **quantumsensoren**.
 
-## Verwerkingsvragen (6 vwo)
+## Verwerkingsvragen
 
 Beantwoord de onderstaande vragen om de natuurkunde achter dit experiment verder te doorgronden. De vragen lopen op in moeilijkheidsgraad.
 
-1. **Fotonenergie en Stokes-shift (Basis)**
+1. Waarom is het acrylplaatje, waarop de diamantjes zijn gelijmd, rood? 
+
+2. Beschrijf wat er in jouw meting gebeurde met de fluorescentie zodra je het magneetveld aanbracht.
+
+3. Hoeveel procent nam het signaal af bij het sterkste magneetveld dat je hebt gebruikt?
+
+4. **Fotonenergie en Stokes-shift (Basis)**
    De groene laser zendt licht uit met een golflengte van $\lambda_{\text{groen}} = 520\text{ nm}$. Het uitgezonden fluorescentielicht heeft een golflengte rond $\lambda_{\text{rood}} = 680\text{ nm}$.
    * Bereken het energieverschil in elektronvolt ($\text{eV}$) tussen een geabsorbeerd groen foton en een uitgezonden rood foton.
    * Waar blijft dit energieverschil?
 
-2. **Nulveld-splitsing en Zeeman-effect (Gemiddeld)**
+5. **Nulveld-splitsing en Zeeman-effect (Gemiddeld)**
    Zonder extern magneetveld ligt het energieniveau van $m_s = \pm 1$ een fractie hoger dan dat van $m_s = 0$. Dit heet de *zero-field splitting* en correspondeert met een frequentie van $D = 2{,}87\text{ GHz}$.
    * Bereken dit energieverschil in $\text{eV}$.
    * In een magnetisch veld schuift het $m_s = -1$ niveau omlaag met $\Delta E = \gamma \cdot h \cdot B$, waarbij de gyromagnetische verhouding $\gamma = 28{,}0\text{ GHz/T}$ is. Bij welke magnetische veldsterkte $B$ (in $\text{mT}$) kruist het $m_s = -1$ niveau het $m_s = 0$ niveau?
 
-3. **Optisch pompen en initialisatie (Gevorderd)**
-   Kijk nog eens goed naar de pijlen in het energiediagram (`NV-transitions.svg`). Stel dat we een NV-center zonder magneetveld langdurig beschijnen met de groene laser.
-   * Leg uit waarom na verloop van tijd vrijwel alle elektronen zich in de $m_s = 0$ grondtoestand zullen bevinden, zelfs als ze in het begin gelijkmatig verdeeld waren over $m_s = 0$, $m_s = +1$ en $m_s = -1$. *(Hint: vergelijk de terugvalroutes vanuit de aangeslagen toestanden).*
-
-4. **Diamantpoeder vs. één enkel kristal (Uitdagend)**
+5. **Diamantpoeder vs. één enkel kristal (Uitdagend)**
    In een diamantkristal heeft een NV-center vier mogelijke kristaloriëntaties (richtingen in het rooster). De mate van Zeeman-splitsing hangt uitsluitend af van de component van het magneetveld **langs de as** van het NV-center ($B_{\parallel}$).
    * In onze opstelling gebruiken we geen enkel kristal, maar **diamantpoeder** (miljoenen microscopisch kleine kristalletjes in willekeurige richtingen). Verklaar waarom we met diamantpoeder wél een duidelijke daling in fluorescentie kunnen meten zonder dat we de magneet heel nauwkeurig hoeven uit te lijnen, maar waarom de procentuele afname van het signaal kleiner is dan bij één perfect uitgelijnd kristal.
-
-5. **Temperatuureffecten en thermische energie (Uitdagend)**
-   In het voorbeeld van een meting (`meting.png`) zie je dat de basislijn na het weghalen van de magneet (vanaf punt $53$) iets hoger ligt dan vóór het aanbrengen van de magneet (rond punt $35$).
-   * Bedenk een natuurkundige verklaring voor deze geleidelijke stijging van de basislijn tijdens een meting.
-   * Vergelijk daarnaast de thermische energie $k_B T$ bij kamertemperatuur ($T = 293\text{ K}$) met de *zero-field splitting* uit vraag 2. Wat betekent dit voor de verdeling van de elektronen over de grondtoestanden wanneer de laser uit staat?
 
 ## Klaar?
 
 Ruim de opstelling netjes op (vergeet de magneten niet veilig op te bergen!) en ga verder met <a href="./nv2.html">het tweede NV-experiment</a>.
+
+### Suggesties voor vervolgonderzoek
+
+Wil je dit experiment verder uitbreiden (bijvoorbeeld voor een profielwerkstuk)? Dan kun je de volgende vragen onderzoeken:
+
+* Hoeveel groen laserlicht lekt er door $3\text{ mm}$ rood acrylaat heen (zonder diamantpoeder)? Is dit een bron van systematische fouten?
+* Wat is het precieze verband tussen de afstand van een neodymiummagneet tot het diamantpoeder en de afname in fluorescentie?
+* Hoe gevoelig is de diamantsensor voor kleine variaties in de stroomsterkte door de Helmholtz-spoelen?
+* Kun je de opstelling kalibreren met bekende magnetische veldsterktes om er een echte, kwantitatieve magneetsensor van te maken?
 
 *Practicumhandleiding QuantumLab TU Delft | Door: Rutger Ockhorst, Lodewijk Koopman en Mark Melotto (aanpassingen: Silvester Infante Ferreira) | Contact: qlab@tudelft.nl | Financiering: QDNL / Nationaal Groeifonds*
