@@ -118,6 +118,10 @@ In een negatief geladen $\text{NV}^{-}$-center gedragen de elektronen zich samen
 
 Zonder extern magneetveld liggen de energieniveaus van $m_s = +1$ en $m_s = -1$ op precies dezelfde hoogte.
 
+>#### negatief geladen
+>In een NV-center wijzen vijf elektronen richting het lege gat: drie ongebonden valentie-elektronen van de omliggende koolstofatomen en twee niet-bindende elektronen van het stikstofatoom (dat vijf valentie-elektronen heeft en er drie gebruikt voor bindingen). Omdat het energetisch gunstig is, vangt het defect vanuit het omringende diamantkristal nog een zesde elektron in, waardoor het centrum een netto negatieve lading ($\text{NV}^-$) krijgt. Alleen met dit even aantal van zes elektronen ontstaat het spin-$1$-systeem waarmee we het magnetisch veld kunnen uitlezen.
+
+
 ### Fluorescentie (groene en rode pijlen)
 * **Aanslaan (groene pijlen):** Het groene laserlicht brengt elektronen vanuit zowel $m_s = 0$ als $m_s = \pm 1$ omhoog naar een aangeslagen toestand. Hierbij blijft de spin behouden.
 * **Terugvallen (rode pijlen):** Vanuit de aangeslagen toestand vallen de elektronen terug naar de grondtoestand. Daarbij zenden ze een **rood foton** uit. Dit is het fluorescentielicht dat de sensor meet.
