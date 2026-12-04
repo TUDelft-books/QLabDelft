@@ -149,7 +149,6 @@ Beantwoord de onderstaande vragen om de natuurkunde achter dit experiment verder
 
 3. **Signaalanalyse en PPM (Basis)**
    * Lees in jouw meting de maximale daling in **PPM** af en reken deze waarde om naar een procentuele afname van het fluorescentiesignaal. Controleer je antwoord met de ruwe *counts* uit de bovenste grafiek.
-   * Waarom gebruikt de applet een *sigma-filter* met een sprong-drempel van $100\text{ PPM}$ in plaats van een gewoon voortschrijdend gemiddelde over alle laatste 8 punten? (zie: Hoe werkt het PPM-signaal in de applet?).
 
 4. **Fotonenergie en Stokes-shift (Basis)**
    De groene laser zendt licht uit met een golflengte van $\lambda_{\text{groen}} = 520\text{ nm}$. Het uitgezonden fluorescentielicht heeft een golflengte rond $\lambda_{\text{rood}} = 680\text{ nm}$.
