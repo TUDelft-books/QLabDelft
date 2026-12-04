@@ -9,6 +9,9 @@ Onderzoek kwalitatief hoe de intensiteit van het fluorescentielicht van NV-cente
 ## Theorie
 
 Diamant bestaat uit koolstofatomen in een kristalrooster. In dat rooster kunnen defecten voorkomen. Bij deze proef gebruiken we **NV-centers** (*nitrogen-vacancy* of stikstof-gat defecten): op één plek in het rooster zit een stikstofatoom naast een leeg gat. Diamanten met veel NV-centers hebben een roze kleur.
+<br>
+<img src="./media/nv/rooster.jpg" width="250"/>
+<br>
 
 Wanneer je met een groene laser ($520\text{ nm}$) op diamantpoeder met NV-centers schijnt, gaan de defecten **fluoresceren**: ze zenden rood licht uit ($650\text{--}750\text{ nm}$). Dit is zelfs met het blote oog zichtbaar, zoals op de onderstaande foto's te zien is.
 
