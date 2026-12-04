@@ -118,7 +118,7 @@ In een negatief geladen $\text{NV}^{-}$-center gedragen de elektronen zich samen
 
 Zonder extern magneetveld liggen de energieniveaus van $m_s = +1$ en $m_s = -1$ op precies dezelfde hoogte.
 
->#### negatief geladen
+>**negatief geladen**
 >In een NV-center wijzen vijf elektronen richting het lege gat: drie ongebonden valentie-elektronen van de omliggende koolstofatomen en twee niet-bindende elektronen van het stikstofatoom (dat vijf valentie-elektronen heeft en er drie gebruikt voor bindingen). Omdat het energetisch gunstig is, vangt het defect vanuit het omringende diamantkristal nog een zesde elektron in, waardoor het centrum een netto negatieve lading ($\text{NV}^-$) krijgt. Alleen met dit even aantal van zes elektronen ontstaat het spin-$1$-systeem waarmee we het magnetisch veld kunnen uitlezen.
 
 
