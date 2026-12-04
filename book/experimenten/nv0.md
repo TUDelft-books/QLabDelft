@@ -14,6 +14,7 @@ Wanneer je met een groene laser ($520\text{ nm}$) op diamantpoeder met NV-center
 
 <img src="./media/nv/Fluorescentie.jpg" width="450"/>
 <br>
+
 *(Links zonder laser, rechts beschenen met een groene laser gezien door een rood filter. Hieronder de fluorescerende diamantkorrels verder ingezoomd. )* 
 <br>
 <img src="./media/nv/diamant.jpg" width="450"/>
@@ -61,7 +62,7 @@ In het 3D-geprinte doosje zit aan de ene kant een rood plaatje acrylaat met daar
 5. Sluit de Arduino met de USB-kabel aan op de computer.
 6. Zet de laser aan met het zwarte knopje aan de zijkant van de rode USB-aansluiting (houd deze enkele seconden ingedrukt).
 
-<img src="./media/nv/newbox-open2.jpg" width="300"/>
+<img src="./media/nv/newbox-open2.jpeg" width="300"/>
 
 *(Tip: Haal de USB-kabel van de Arduino even los als je tussendoor het dekseltje opent. Zo voorkom je dat de sensor overbelicht raakt en lang moet stabiliseren.)*
 
@@ -77,8 +78,9 @@ We gebruiken een web-applet om de ruwe lichtintensiteit van de sensor (in willek
 1. Open de applet en geef de browser toestemming om verbinding te maken met de USB-poort van de Arduino.
 2. De continue meting begint meteen te lopen.
 3. **Opwarmtijd:** Laat de opstelling even aan staan (idealiter **5 minuten**) voordat je start met je echte metingen. Zowel de laser als de lichtsensor moeten eerst opwarmen en stabiliseren; in het begin zul je in de grafiek zien dat het signaal steeds blijft stijgen.
-3. Druk op "Zet Nulpunt" en refresh de grafieken na de opwarmtijd.
-4. Zodra je een stabiel fluorescentiesignaal hebt, laat je de meting eerst circa **20 seconden** lopen zonder magneetveld. Breng daarna het magneetveld aan volgens jouw opstelling:
+3. In de bovenste grafiek zie je de ruwe data van de sensor, in de onderste de gefilterde data. 
+4. Druk op "Zet Nulpunt" (om de onderste grafiek te kalibreren) en refresh de grafieken na de opwarmtijd (druk op de "Refresh" naast de grafieken).
+5. Zodra je een stabiel fluorescentiesignaal hebt, laat je de meting eerst circa **20 seconden** lopen zonder magneetveld. Breng daarna het magneetveld aan volgens jouw opstelling:
 
 #### Optie A: Losse neodymiummagneet
 1. Houd de magneet ongeveer 10 seconden dicht tegen de zijkant van het doosje (ter hoogte van het diamantpoeder, het streepje aan de zijkant, het dichtst bij de kant van de sensordraden) en haal hem daarna weer weg.
@@ -89,6 +91,8 @@ We gebruiken een web-applet om de ruwe lichtintensiteit van de sensor (in willek
 1. Zorg dat de externe voeding **uit** staat. Sluit de twee rode banaanstekkers aan op de pluspool ($+$) en de twee zwarte op de minpool ($-$).
 2. Zet de voeding kort aan (maximaal 10 tot 20 seconden, nooit langer dan 1 minuut!) en bekijk het effect op de grafiek.
 3. Varieer de stroomsterkte en bekijk hoe de sterkte van het magneetveld de fluorescentie beïnvloedt.
+
+> Wanner je de USB kabel unplugged, stopt de meting en blijven de laatste meetresultaten staan.
 
 ## Resultaten
 
@@ -103,7 +107,7 @@ Waarom verandert de hoeveelheid rood licht als je een magneet bij het diamantpoe
 <img src="./media/nv/NV-transitions.svg" width="400"/>
 *(Diagram door BonPhire, BY-SA 4.0, https://commons.wikimedia.org/wiki/File:NV-transitions.svg)*
 
-### 1. Spintoestanden in het NV-center
+### Spintoestanden in het NV-center
 In een negatief geladen $\text{NV}^{-}$-center gedragen de elektronen zich samen als een deeltje met spin $1$. Dit betekent dat het systeem drie mogelijke **triplet-toestanden** heeft, aangeduid met het spin-quantumgetal $m_s$:
 * $m_s = 0$ (de doorgetrokken lijn onderaan in het diagram)
 * $m_s = -1$ (de gestreepte lijn)
@@ -111,17 +115,17 @@ In een negatief geladen $\text{NV}^{-}$-center gedragen de elektronen zich samen
 
 Zonder extern magneetveld liggen de energieniveaus van $m_s = +1$ en $m_s = -1$ op precies dezelfde hoogte.
 
-### 2. Fluorescentie (groene en rode pijlen)
+### Fluorescentie (groene en rode pijlen)
 * **Aanslaan (groene pijlen):** Het groene laserlicht brengt elektronen vanuit zowel $m_s = 0$ als $m_s = \pm 1$ omhoog naar een aangeslagen toestand. Hierbij blijft de spin behouden.
 * **Terugvallen (rode pijlen):** Vanuit de aangeslagen toestand vallen de elektronen terug naar de grondtoestand. Daarbij zenden ze een **rood foton** uit. Dit is het fluorescentielicht dat de sensor meet.
 
-### 3. De 'donkere' omweg (grijze pijlen)
+### De 'donkere' omweg (grijze pijlen)
 Er is nog een tweede manier om terug te vallen naar de grondtoestand: via de tussengelegen **singlet-toestanden** (in het midden van het diagram).
 * Bij deze route komt **geen zichtbaar rood licht** vrij (niet-radiatief verval).
 * Deze donkere omweg is veel waarschijnlijker vanuit de $m_s = \pm 1$ toestanden (dikke grijze pijl) dan vanuit de $m_s = 0$ toestand (lichte grijze pijl).
 * Kortom: elektronen in $m_s = 0$ geven **veel rood licht**, terwijl elektronen in $m_s = \pm 1$ vaker via de donkere route terugvallen en dus **minder rood licht** geven.
 
-### 4. Het Zeeman-effect (rechtsonder in het diagram)
+### Het Zeeman-effect (rechtsonder in het diagram)
 Wanneer je een extern magnetisch veld aanbrengt, splitsen de energieniveaus van $m_s = +1$ en $m_s = -1$ op. Dit heet het **Zeeman-effect**:
 * De $m_s = +1$ toestand schuift omhoog in energie.
 * De $m_s = -1$ toestand schuift omlaag en komt steeds dichter bij de $m_s = 0$ grondtoestand te liggen.
@@ -134,7 +138,7 @@ Omdat elektronen vanuit $m_s = -1$ vaker de 'donkere' omweg via de singlet-toest
 
 Met dit experiment heb je aangetoond dat de fluorescentie van NV-centers in diamant afneemt onder invloed van een extern magnetisch veld. Omdat de mate van afname afhangt van de sterkte van het veld, vormt dit systeem de basis voor uiterst gevoelige **quantumsensoren**.
 
-## Verwerkingsvragen
+## Opdrachten
 
 Beantwoord de onderstaande vragen om de natuurkunde achter dit experiment verder te doorgronden. De vragen lopen op in moeilijkheidsgraad.
 
