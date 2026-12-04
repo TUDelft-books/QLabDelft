@@ -193,4 +193,4 @@ Wil je dit experiment verder uitbreiden (bijvoorbeeld voor een profielwerkstuk)?
 * Hoe gevoelig is de diamantsensor voor kleine variaties in de stroomsterkte door de Helmholtz-spoelen?
 * Kun je de opstelling kalibreren met bekende magnetische veldsterktes om er een echte, kwantitatieve magneetsensor van te maken?
 
-*Practicumhandleiding QuantumLab TU Delft | Door: Rutger Ockhorst, Lodewijk Koopman, Mark Melotto en Silvester Infante Ferreira | Contact: qlab@tudelft.nl | Financiering: QDNL / Nationaal Groeifonds*
+*Practicumhandleiding QuantumLab TU Delft | Origineel door: Rutger Ockhorst, Lodewijk Koopman en Mark Melotto | Contact: qlab@tudelft.nl | Financiering: QDNL / Nationaal Groeifonds*
