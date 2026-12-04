@@ -150,17 +150,17 @@ Beantwoord de onderstaande vragen om de natuurkunde achter dit experiment verder
 3. **Signaalanalyse en PPM**
    * Lees in jouw meting de maximale daling in **PPM** af en reken deze waarde om naar een procentuele afname van het fluorescentiesignaal. Controleer je antwoord met de ruwe *counts* uit de bovenste grafiek.
 
-4. **Fotonenergie en Stokes-shift**
+4. **Fotonenergie en Stokes-shift**<br>
    De groene laser zendt licht uit met een golflengte van $\lambda_{\text{groen}} = 520\text{ nm}$. Het uitgezonden fluorescentielicht heeft een golflengte rond $\lambda_{\text{rood}} = 680\text{ nm}$.
    * Bereken het energieverschil in elektronvolt ($\text{eV}$) tussen een geabsorbeerd groen foton en een uitgezonden rood foton.
    * Waar blijft dit energieverschil?
 
-5. **Nulveld-splitsing en Zeeman-effect (Uitdagend)**
+5. **Nulveld-splitsing en Zeeman-effect (Uitdagend)**<br>
    Zonder extern magneetveld ligt het energieniveau van $m_s = \pm 1$ een fractie hoger dan dat van $m_s = 0$. Dit heet de *zero-field splitting* en correspondeert met een frequentie van $f = 2{,}87\text{ GHz}$.
    * Bereken dit energieverschil in $\text{eV}$.
    * In een magnetisch veld schuift het $m_s = -1$ niveau omlaag met $\Delta E = \gamma \cdot h \cdot B$, waarbij de gyromagnetische verhouding $\gamma = 28{,}0\text{ GHz/T}$ is. Bij welke magnetische veldsterkte $B$ (in $\text{mT}$) kruist het $m_s = -1$ niveau het $m_s = 0$ niveau?
 
-6. **Diamantpoeder vs. één enkel kristal (Uitdagend)**
+6. **Diamantpoeder vs. één enkel kristal (Uitdagend)**<br>
    In een diamantkristal heeft een NV-center vier mogelijke kristaloriëntaties (richtingen in het rooster). De mate van Zeeman-splitsing hangt uitsluitend af van de component van het magneetveld **langs de as** van het NV-center ($B_{\parallel}$).
    * In onze opstelling gebruiken we geen enkel kristal, maar **diamantpoeder** (miljoenen microscopisch kleine kristalletjes in willekeurige richtingen). Verklaar waarom we met diamantpoeder wél een duidelijke daling in fluorescentie kunnen meten zonder dat we de magneet heel nauwkeurig hoeven uit te lijnen, maar waarom de procentuele afname van het signaal kleiner is dan bij één perfect uitgelijnd kristal.
 
