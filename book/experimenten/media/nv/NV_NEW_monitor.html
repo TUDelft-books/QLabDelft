@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NV Monitor</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    margin:20px;
+    background:#fafafa;
+}
+.controls{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+button,input{
+    margin:2px;
+    padding:8px;
+}
+input[type="number"]{
+    width:70px;
+}
+input[type="text"]{
+    width:220px;
+}
+input[type="number"]:disabled{
+    opacity:0.5;
+    background:#eee;
+}
+.checkbox-label{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    cursor:pointer;
+    user-select:none;
+}
+.firmware-panel{
+    display:none;
+    background:#fff;
+    border:1px solid #ccc;
+    border-radius:6px;
+    padding:12px 15px;
+    margin:10px 0 15px 0;
+    max-width:600px;
+}
+.firmware-panel.open{
+    display:block;
+}
+.firmware-row{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+    margin-bottom:8px;
+}
+.firmware-hint{
+    font-size:12px;
+    color:#555;
+    margin:4px 0 10px 0;
+}
+.progress-wrap{
+    width:100%;
+    height:10px;
+    background:#e9ecef;
+    border-radius:5px;
+    overflow:hidden;
+    margin-top:8px;
+    display:none;
+}
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#2b7de9;
+    transition:width 0.1s linear;
+}
+.firmware-status{
+    font-size:13px;
+    margin-top:6px;
+    font-weight:bold;
+    color:#333;
+}
+.stats{
+    margin:10px 0;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    font-weight:bold;
+}
+.stats span{
+    font-weight:normal;
+}
+.chart-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:20px;
+    margin-bottom:8px;
+}
+.chart-header h3{
+    margin:0;
+}
+.refresh-btn{
+    padding:4px 10px;
+    font-size:13px;
+    cursor:pointer;
+}
+.chart-container{
+    position:relative;
+    width:100%;
+    max-width:600px;
+    margin-bottom:30px;
+}
+canvas{
+    background:white;
+    border:1px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<h2>NV Fluorescentie Monitor</h2>
+
+<div class="controls">
+    <button id="connectBtn">Verbind Arduino</button>
+    <button id="setZeroBtn">Zet Nulpunt</button>
+    <button id="toggleFirmwareBtn">Update Firmware</button>
+
+    <label>
+        Max Punten:
+        <input type="number" id="maxPointsInput" value="60" min="30" max="300" step="10">
+    </label>
+
+    <label>
+        Mediaan Filter:
+        <input type="number" id="medianPoints" value="3" min="1" max="51">
+    </label>
+
+    <label>
+        Signaal Smoothing:
+        <input type="number" id="smoothPoints" value="8" min="1" max="200">
+    </label>
+
+    <label title="Sprongen groter dan deze PPM-waarde worden niet uitgesmeerd">
+        Sprong-drempel (PPM):
+        <input type="number" id="jumpThreshold" value="100" min="0" max="100000" step="10">
+    </label>
+
+    <label class="checkbox-label">
+        <input type="checkbox" id="movingRefMode">
+        Meelopend nulpunt
+    </label>
+
+    <label>
+        Referentie Avg:
+        <input type="number" id="avgPoints" value="50" min="1" max="1000" disabled>
+    </label>
+</div>
+
+<div id="firmwarePanel" class="firmware-panel">
+    <strong>Firmware Update (Arduino Uno R4 Minima - WebUSB DFU)</strong>
+    <div class="firmware-hint">
+        Exporteer in Arduino IDE via <em>Schets &rarr; Gecompileerde binaire bestanden exporteren</em> en zet het <strong>.bin</strong>-bestand op de webserver (of kies hieronder een lokaal .bin-bestand).
+    </div>
+    <div class="firmware-row">
+        <label>
+            Server URL (.bin):
+            <input type="text" id="firmwareUrl" value="firmware.bin" placeholder="bijv. firmware.bin">
+        </label>
+        <label>
+            Of lokaal .bin:
+            <input type="file" id="firmwareFile" accept=".bin">
+        </label>
+    </div>
+    <div class="firmware-row">
+        <button id="enterBootloaderBtn">1. Start Bootloader (1200bps reset)</button>
+        <button id="flashFirmwareBtn">2. Upload &amp; Flash Firmware</button>
+    </div>
+    <div id="progressWrap" class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+    </div>
+    <div id="firmwareStatus" class="firmware-status">Klaar voor update.</div>
+</div>
+
+<div class="stats">
+    <div>Intensity: <span id="intensity">-</span></div>
+    <div>Reference: <span id="reference">-</span> <span id="refModeLabel">(Vast)</span></div>
+    <div>PPM: <span id="ppm">-</span></div>
+</div>
+
+<div class="chart-header">
+    <h3>Ruwe Intensiteit</h3>
+    <button id="refreshRawBtn" class="refresh-btn" title="Grafiek leegmaken en opnieuw starten">↻ Refresh</button>
+</div>
+<div class="chart-container">
+    <canvas id="rawChart"></canvas>
+</div>
+
+<div class="chart-header">
+    <h3>PPM Verandering</h3>
+    <button id="refreshPpmBtn" class="refresh-btn" title="Grafiek leegmaken en opnieuw starten">↻ Refresh</button>
+</div>
+<div class="chart-container">
+    <canvas id="ppmChart"></canvas>
+</div>
+
+<script>
+
+let port = null;
+let reader = null;
+let isReading = false;
+
+let rawData = [];
+let filteredData = [];
+let ppmData = [];
+
+let fixedReference = null;
+let initialSamplesCount = 0;
+let lastSmoothedValue = null;
+let rawTimeCounter = 0;
+let ppmTimeCounter = 0;
+
+const MAX_HISTORY = 2000;
+
+function getMaxPoints()
+{
+    const val = parseInt(document.getElementById('maxPointsInput').value);
+    if(isNaN(val)) return 60;
+    return Math.min(300, Math.max(30, val));
+}
+
+const rawChart = new Chart(
+    document.getElementById('rawChart'),
+    {
+        type:'scatter',
+        data:{
+            datasets:[{
+                label:'Raw Counts',
+                data:[],
+                pointRadius:2,
+                showLine:false
+            }]
+        },
+        options:{
+            animation:false,
+            responsive:true,
+            scales:{
+                x:{
+                    bounds:'data',
+                    title:{display:true,text:'Punt'}
+                },
+                y:{title:{display:true,text:'Counts'}}
+            }
+        }
+    }
+);
+
+const ppmChart = new Chart(
+    document.getElementById('ppmChart'),
+    {
+        type:'scatter',
+        data:{
+            datasets:[{
+                label:'PPM',
+                data:[],
+                pointRadius:2,
+                backgroundColor:'red',
+                borderColor:'red',
+                showLine:false
+            }]
+        },
+        options:{
+            animation:false,
+            responsive:true,
+            scales:{
+                x:{
+                    bounds:'data',
+                    title:{
+                        display:true,
+                        text:'Punt'
+                    }
+                },
+                y:{
+                    min:-50,
+                    max:50,
+                    title:{
+                        display:true,
+                        text:'PPM'
+                    }
+                }
+            }
+        }
+    }
+);
+
+function movingAverage(array, n)
+{
+    if(array.length === 0) return 0;
+
+    const slice = array.slice(-n);
+    let sum = 0;
+
+    for(const v of slice)
+        sum += v;
+
+    return sum / slice.length;
+}
+
+// Edge-preserving Sigma-filter: middelt alleen punten die binnen jumpThresholdPpm van het nieuwste punt liggen
+function sigmaAverage(array, n, refBase, jumpThresholdPpm)
+{
+    if(array.length === 0) return 0;
+
+    const current = array[array.length - 1];
+    if(jumpThresholdPpm <= 0 || !refBase || refBase === 0)
+        return current;
+
+    const slice = array.slice(-n);
+    let sum = 0;
+    let count = 0;
+
+    for(const v of slice)
+    {
+        const diffPpm = 1000000 * Math.abs(v - current) / refBase;
+        if(diffPpm <= jumpThresholdPpm)
+        {
+            sum += v;
+            count++;
+        }
+    }
+
+    return count > 0 ? sum / count : current;
+}
+
+function median(array, n)
+{
+    if(array.length === 0) return 0;
+
+    const slice = array.slice(-n).sort((a, b) => a - b);
+    const mid = Math.floor(slice.length / 2);
+
+    if(slice.length % 2 === 0)
+        return (slice[mid - 1] + slice[mid]) / 2;
+
+    return slice[mid];
+}
+
+function updateRefModeUI()
+{
+    const isMoving = document.getElementById('movingRefMode').checked;
+    document.getElementById('avgPoints').disabled = !isMoving;
+    document.getElementById('refModeLabel').textContent = isMoving ? '(Meelopend)' : '(Vast)';
+}
+
+document.getElementById('movingRefMode').addEventListener('change', function()
+{
+    updateRefModeUI();
+    if(!this.checked && lastSmoothedValue !== null)
+    {
+        fixedReference = lastSmoothedValue;
+    }
+});
+
+document.getElementById('maxPointsInput').addEventListener('change', function()
+{
+    const maxPts = getMaxPoints();
+    this.value = maxPts;
+
+    while(rawChart.data.datasets[0].data.length > maxPts)
+        rawChart.data.datasets[0].data.shift();
+
+    while(ppmChart.data.datasets[0].data.length > maxPts)
+        ppmChart.data.datasets[0].data.shift();
+
+    rawChart.update('none');
+    ppmChart.update('none');
+});
+
+function processValue(value)
+{
+    const maxPts           = getMaxPoints();
+    const medianWindow     = Math.max(1, parseInt(document.getElementById('medianPoints').value) || 3);
+    const smoothWindow     = Math.max(1, parseInt(document.getElementById('smoothPoints').value) || 8);
+    const avgWindow        = Math.max(1, parseInt(document.getElementById('avgPoints').value) || 50);
+    const jumpThresholdRaw = parseFloat(document.getElementById('jumpThreshold').value);
+    const jumpThresholdPpm = isNaN(jumpThresholdRaw) ? 100 : Math.max(0, jumpThresholdRaw);
+    const isMoving         = document.getElementById('movingRefMode').checked;
+
+    // Ruwe data opslaan met geheugenbeperking
+    rawData.push(value);
+    if(rawData.length > MAX_HISTORY)
+        rawData.shift();
+
+    // 1. Mediaanfilter tegen losse 1-punts uitschieters (spikes)
+    const medianValue = median(rawData, Math.min(medianWindow, rawData.length));
+
+    filteredData.push(medianValue);
+    if(filteredData.length > MAX_HISTORY)
+        filteredData.shift();
+
+    // 2. Sigma-filter: middelt ruis weg, maar behoudt steile wanden bij echte sprongen
+    const refBase = fixedReference || medianValue;
+    const smoothedValue = sigmaAverage(
+        filteredData,
+        Math.min(smoothWindow, filteredData.length),
+        refBase,
+        jumpThresholdPpm
+    );
+    lastSmoothedValue = smoothedValue;
+
+    // 3. Referentie bepalen (vast nulpunt of meelopend gemiddelde)
+    let reference;
+    if(isMoving)
+    {
+        reference = movingAverage(
+            filteredData,
+            Math.min(avgWindow, filteredData.length)
+        );
+    }
+    else
+    {
+        // Bij opstarten: middel de eerste 'smoothWindow' punten en vergrendel daarna automatisch
+        if(fixedReference === null || initialSamplesCount < smoothWindow)
+        {
+            fixedReference = smoothedValue;
+            initialSamplesCount++;
+        }
+        reference = fixedReference;
+    }
+
+    const ppm = reference !== 0
+        ? 1000000 * (smoothedValue - reference) / reference
+        : 0;
+
+    ppmData.push(ppm);
+    if(ppmData.length > MAX_HISTORY)
+        ppmData.shift();
+
+    document.getElementById('intensity').textContent = value.toFixed(0);
+    document.getElementById('reference').textContent = reference.toFixed(1);
+    document.getElementById('ppm').textContent       = ppm.toFixed(0);
+
+    rawChart.data.datasets[0].data.push({
+        x: rawTimeCounter++,
+        y: value
+    });
+
+    ppmChart.data.datasets[0].data.push({
+        x: ppmTimeCounter++,
+        y: ppm
+    });
+
+    while(rawChart.data.datasets[0].data.length > maxPts)
+        rawChart.data.datasets[0].data.shift();
+
+    while(ppmChart.data.datasets[0].data.length > maxPts)
+        ppmChart.data.datasets[0].data.shift();
+
+    const absPpm = Math.abs(ppm);
+    const currentRange = Math.max(
+        Math.abs(ppmChart.options.scales.y.min),
+        Math.abs(ppmChart.options.scales.y.max)
+    );
+
+    if(absPpm > currentRange * 0.90)
+    {
+        const newRange = Math.ceil(absPpm * 1.5);
+        ppmChart.options.scales.y.min = -newRange;
+        ppmChart.options.scales.y.max =  newRange;
+    }
+
+    rawChart.update('none');
+    ppmChart.update('none');
+}
+
+document.getElementById('refreshRawBtn').addEventListener('click', function()
+{
+    rawChart.data.datasets[0].data = [];
+    rawTimeCounter = 0;
+    rawChart.update('none');
+});
+
+document.getElementById('refreshPpmBtn').addEventListener('click', function()
+{
+    ppmChart.data.datasets[0].data = [];
+    ppmTimeCounter = 0;
+    ppmChart.options.scales.y.min = -50;
+    ppmChart.options.scales.y.max = 50;
+    ppmChart.update('none');
+});
+
+document.getElementById('setZeroBtn').addEventListener('click', function()
+{
+    document.getElementById('movingRefMode').checked = false;
+    updateRefModeUI();
+
+    if(lastSmoothedValue !== null)
+    {
+        fixedReference = lastSmoothedValue;
+        initialSamplesCount = Infinity;
+        document.getElementById('reference').textContent = fixedReference.toFixed(1);
+        document.getElementById('ppm').textContent = '0';
+    }
+    else
+    {
+        fixedReference = null;
+        initialSamplesCount = 0;
+    }
+
+    ppmChart.options.scales.y.min = -50;
+    ppmChart.options.scales.y.max = 50;
+    ppmChart.update('none');
+});
+
+async function disconnectSerial()
+{
+    isReading = false;
+    try
+    {
+        if(reader)
+        {
+            await reader.cancel();
+            reader.releaseLock();
+            reader = null;
+        }
+    }
+    catch(e) { console.warn(e); }
+
+    try
+    {
+        if(port)
+        {
+            await port.close();
+            port = null;
+        }
+    }
+    catch(e) { console.warn(e); }
+
+    document.getElementById('connectBtn').textContent = 'Verbind Arduino';
+}
+
+document.getElementById('connectBtn').addEventListener('click', async function()
+{
+    try
+    {
+        if(port)
+        {
+            await disconnectSerial();
+            return;
+        }
+
+        if(!("serial" in navigator))
+        {
+            alert("WebSerial wordt niet ondersteund door deze browser.");
+            return;
+        }
+
+        port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 115200 });
+        document.getElementById('connectBtn').textContent = 'Verbreek Arduino';
+
+        reader = port.readable.getReader();
+        isReading = true;
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while(isReading)
+        {
+            const {value, done} = await reader.read();
+
+            if(done)
+                break;
+
+            buffer += decoder.decode(value, {stream: true});
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+
+            for(const line of lines)
+            {
+                const v = parseFloat(line.trim());
+                if(!isNaN(v))
+                    processValue(v);
+            }
+        }
+    }
+    catch(err)
+    {
+        if(isReading)
+        {
+            console.error(err);
+            alert(err);
+        }
+        await disconnectSerial();
+    }
+});
+
+// --- WebUSB DFU Firmware Upload voor Arduino Uno R4 Minima ---
+
+document.getElementById('toggleFirmwareBtn').addEventListener('click', function()
+{
+    document.getElementById('firmwarePanel').classList.toggle('open');
+});
+
+function setFirmwareStatus(msg, percent = null)
+{
+    document.getElementById('firmwareStatus').textContent = msg;
+    const wrap = document.getElementById('progressWrap');
+    const bar  = document.getElementById('progressBar');
+    if(percent === null)
+    {
+        wrap.style.display = 'none';
+    }
+    else
+    {
+        wrap.style.display = 'block';
+        bar.style.width = Math.min(100, Math.max(0, percent)) + '%';
+    }
+}
+
+// Stap 1: 1200-bps touch om de Uno R4 Minima in DFU-bootloader modus te zetten
+document.getElementById('enterBootloaderBtn').addEventListener('click', async function()
+{
+    try
+    {
+        if(!("serial" in navigator))
+        {
+            alert("WebSerial wordt niet ondersteund door deze browser.");
+            return;
+        }
+
+        let targetPort = port;
+        if(targetPort)
+        {
+            setFirmwareStatus("Lopende seriële verbinding sluiten...");
+            isReading = false;
+            if(reader)
+            {
+                try { await reader.cancel(); reader.releaseLock(); } catch(e) {}
+                reader = null;
+            }
+            try { await targetPort.close(); } catch(e) {}
+            port = null;
+            document.getElementById('connectBtn').textContent = 'Verbind Arduino';
+        }
+        else
+        {
+            targetPort = await navigator.serial.requestPort();
+        }
+
+        setFirmwareStatus("Bootloader triggeren (1200 bps touch)...");
+        await targetPort.open({ baudRate: 1200 });
+        await targetPort.setSignals({ dataTerminalReady: false });
+        await new Promise(r => setTimeout(r, 150));
+        await targetPort.close();
+
+        setFirmwareStatus("Bootloader actief (LED op Arduino pulseert). Klik nu op '2. Upload & Flash Firmware'.");
+    }
+    catch(err)
+    {
+        console.error(err);
+        setFirmwareStatus("Tip: als de Arduino al in bootloader-modus staat (of druk 2x snel op RESET), klik direct op stap 2.");
+    }
+});
+
+async function dfuGetStatus(device, ifaceNum)
+{
+    const res = await device.controlTransferIn({
+        requestType: 'class',
+        recipient: 'interface',
+        request: 3, // DFU_GETSTATUS
+        value: 0,
+        index: ifaceNum
+    }, 6);
+
+    if(!res.data || res.data.byteLength < 6)
+        throw new Error("Ongeldig DFU status antwoord.");
+
+    const status = res.data.getUint8(0);
+    const pollTimeout = res.data.getUint8(1) | (res.data.getUint8(2) << 8) | (res.data.getUint8(3) << 16);
+    const state = res.data.getUint8(4);
+    return { status, pollTimeout, state };
+}
+
+async function dfuClearStatus(device, ifaceNum)
+{
+    await device.controlTransferOut({
+        requestType: 'class',
+        recipient: 'interface',
+        request: 4, // DFU_CLRSTATUS
+        value: 0,
+        index: ifaceNum
+    });
+}
+
+async function dfuAbort(device, ifaceNum)
+{
+    await device.controlTransferOut({
+        requestType: 'class',
+        recipient: 'interface',
+        request: 6, // DFU_ABORT
+        value: 0,
+        index: ifaceNum
+    });
+}
+
+async function dfuDownloadBlock(device, ifaceNum, blockNum, data)
+{
+    await device.controlTransferOut({
+        requestType: 'class',
+        recipient: 'interface',
+        request: 1, // DFU_DNLOAD
+        value: blockNum,
+        index: ifaceNum
+    }, data);
+}
+
+// Stap 2: WebUSB DFU flash uitvoeren
+document.getElementById('flashFirmwareBtn').addEventListener('click', async function()
+{
+    let usbDevice = null;
+    try
+    {
+        if(!("usb" in navigator))
+        {
+            alert("WebUSB wordt niet ondersteund door deze browser (gebruik Chrome of Edge).");
+            return;
+        }
+
+        // Direct in de click-handler het USB DFU apparaat opvragen (Arduino VID = 0x2341)
+        usbDevice = await navigator.usb.requestDevice({
+            filters: [{ vendorId: 0x2341 }]
+        });
+
+        setFirmwareStatus("Firmware ophalen...", 0);
+
+        // Haal .bin op van lokaal bestand of webserver URL
+        let firmwareBuffer;
+        const localFileInput = document.getElementById('firmwareFile');
+        if(localFileInput.files && localFileInput.files.length > 0)
+        {
+            firmwareBuffer = await localFileInput.files[0].arrayBuffer();
+        }
+        else
+        {
+            const url = document.getElementById('firmwareUrl').value.trim();
+            if(!url)
+                throw new Error("Vul een geldige Firmware URL in of kies een lokaal .bin bestand.");
+
+            const response = await fetch(url, { cache: 'no-store' });
+            if(!response.ok)
+                throw new Error("Kan firmware niet downloaden (" + response.status + " " + response.statusText + ")");
+
+            firmwareBuffer = await response.arrayBuffer();
+        }
+
+        const firmwareBytes = new Uint8Array(firmwareBuffer);
+        if(firmwareBytes.length === 0)
+            throw new Error("Het firmware-bestand is leeg.");
+
+        setFirmwareStatus("Verbinden met DFU bootloader...", 2);
+        await usbDevice.open();
+
+        if(usbDevice.configuration === null)
+            await usbDevice.selectConfiguration(1);
+
+        // Zoek de USB DFU interface (Class 0xFE, Subclass 0x01)
+        let dfuIface = null;
+        let dfuAlt = null;
+        for(const iface of usbDevice.configuration.interfaces)
+        {
+            for(const alt of iface.alternates)
+            {
+                if(alt.interfaceClass === 0xFE && alt.interfaceSubclass === 0x01)
+                {
+                    dfuIface = iface;
+                    dfuAlt = alt;
+                    break;
+                }
+            }
+            if(dfuIface) break;
+        }
+
+        if(!dfuIface)
+            throw new Error("Geen DFU-interface gevonden. Staat de Arduino Uno R4 Minima in bootloader-modus?");
+
+        const ifaceNum = dfuIface.interfaceNumber;
+        await usbDevice.claimInterface(ifaceNum);
+        await usbDevice.selectAlternateInterface(ifaceNum, dfuAlt.alternateSetting);
+
+        // Lees wTransferSize uit de DFU Functional Descriptor (type 0x21)
+        let transferSize = 64;
+        if(dfuAlt.extra && dfuAlt.extra.byteLength >= 7)
+        {
+            let offset = 0;
+            while(offset + 2 <= dfuAlt.extra.byteLength)
+            {
+                const len  = dfuAlt.extra.getUint8(offset);
+                const type = dfuAlt.extra.getUint8(offset + 1);
+                if(len === 0) break;
+                if(type === 0x21 && offset + 7 <= dfuAlt.extra.byteLength)
+                {
+                    transferSize = dfuAlt.extra.getUint16(offset + 5, true);
+                    break;
+                }
+                offset += len;
+            }
+        }
+
+        // Zorg dat DFU state machine schoon in dfuIDLE (state 2) staat
+        let st = await dfuGetStatus(usbDevice, ifaceNum);
+        if(st.state === 10) // dfuERROR
+        {
+            await dfuClearStatus(usbDevice, ifaceNum);
+            st = await dfuGetStatus(usbDevice, ifaceNum);
+        }
+        if(st.state !== 2) // niet dfuIDLE
+        {
+            await dfuAbort(usbDevice, ifaceNum);
+            st = await dfuGetStatus(usbDevice, ifaceNum);
+        }
+
+        // Verstuur firmware in blokken
+        const totalBytes = firmwareBytes.length;
+        let blockNum = 0;
+        for(let offset = 0; offset < totalBytes; offset += transferSize)
+        {
+            const chunk = firmwareBytes.slice(offset, Math.min(offset + transferSize, totalBytes));
+            await dfuDownloadBlock(usbDevice, ifaceNum, blockNum, chunk);
+
+            st = await dfuGetStatus(usbDevice, ifaceNum);
+            if(st.pollTimeout > 0)
+                await new Promise(r => setTimeout(r, st.pollTimeout));
+
+            while(st.state === 3 || st.state === 4) // dfuDNLOAD_SYNC of dfuDNBUSY
+            {
+                st = await dfuGetStatus(usbDevice, ifaceNum);
+                if(st.pollTimeout > 0)
+                    await new Promise(r => setTimeout(r, st.pollTimeout));
+            }
+
+            if(st.status !== 0)
+                throw new Error("DFU schrijffout (status " + st.status + ")");
+
+            blockNum++;
+            const pct = Math.round(((offset + chunk.length) / totalBytes) * 95);
+            setFirmwareStatus("Flashen: " + pct + "% (" + (offset + chunk.length) + " / " + totalBytes + " bytes)", pct);
+        }
+
+        // Manifestation: leeg pakket om het schrijven af te ronden en de Arduino te herstarten
+        setFirmwareStatus("Afronden en herstarten...", 98);
+        try
+        {
+            await dfuDownloadBlock(usbDevice, ifaceNum, blockNum, new Uint8Array(0));
+            st = await dfuGetStatus(usbDevice, ifaceNum);
+            if(st.pollTimeout > 0)
+                await new Promise(r => setTimeout(r, st.pollTimeout));
+
+            while(st.state === 6 || st.state === 7) // dfuMANIFEST_SYNC of dfuMANIFEST
+            {
+                st = await dfuGetStatus(usbDevice, ifaceNum);
+                if(st.pollTimeout > 0)
+                    await new Promise(r => setTimeout(r, st.pollTimeout));
+            }
+
+            try { await usbDevice.reset(); } catch(e) {}
+        }
+        catch(manifestErr)
+        {
+            // Bij de Uno R4 Minima herstart het bordje vaak direct tijdens manifestation,
+            // waardoor de USB-verbinding verbreekt — dat betekent dat de flash geslaagd is.
+            console.log("Apparaat herstart na flash:", manifestErr);
+        }
+
+        try { await usbDevice.close(); } catch(e) {}
+
+        setFirmwareStatus("Klaar! Firmware succesvol geüpload. Klik op 'Verbind Arduino' om te meten.", 100);
+    }
+    catch(err)
+    {
+        console.error(err);
+        setFirmwareStatus("Fout: " + err.message, null);
+        if(usbDevice)
+        {
+            try { await usbDevice.close(); } catch(e) {}
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
