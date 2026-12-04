@@ -52,15 +52,15 @@ In het 3D-geprinte doosje zit aan de ene kant een rood plaatje acrylaat met daar
 <img src="./media/nv/coil-box-closed.jpeg" width="220"/> 
 <img src="./media/nv/coil-box-open.jpeg" width="220"/>
 
-2. Klem de groene laser in de houder in het doosje en richt deze op het diamantpoeder (zie ook de open opstelling hieronder). Sluit de USB-kabel van de laser aan op de computer, maar **zet de laser nog niet aan** (het zwarte knopje op de USB-stekker).
-3. Doe het dekseltje goed op het doosje zodat er zo min mogelijk omgevingslicht binnenkomt. Let op dat de draadjes niet knel komen te zitten.
-4. Sluit de draden van de lichtsensor aan op de Arduino *(zorg dat de USB-kabel van de Arduino nog los is)*:
+1. Klem de groene laser in de houder in het doosje en richt deze op het diamantpoeder (zie ook de open opstelling hieronder). Sluit de USB-kabel van de laser aan op de computer, maar **zet de laser nog niet aan** (het zwarte knopje op de USB-stekker).
+2. Doe het dekseltje goed op het doosje zodat er zo min mogelijk omgevingslicht binnenkomt. Let op dat de draadjes niet knel komen te zitten.
+3. Sluit de draden van de lichtsensor aan op de Arduino *(zorg dat de USB-kabel van de Arduino nog los is)*:
    * **Geel** $\rightarrow$ `SCL` (of `A5` bij een UNO)
    * **Blauw** $\rightarrow$ `SDA` (of `A4` bij een UNO)
    * **Zwart** $\rightarrow$ `GND`
    * **Rood** $\rightarrow$ `5V`
-5. Sluit de Arduino met de USB-kabel aan op de computer.
-6. Zet de laser aan met het zwarte knopje aan de zijkant van de rode USB-aansluiting (houd deze enkele seconden ingedrukt).
+4. Sluit de Arduino met de USB-kabel aan op de computer.
+5. Zet de laser aan met het zwarte knopje aan de zijkant van de rode USB-aansluiting (houd deze enkele seconden ingedrukt).
 
 <img src="./media/nv/newbox-open2.jpeg" width="300"/>
 
@@ -78,9 +78,10 @@ We gebruiken een web-applet om de ruwe lichtintensiteit van de sensor (in willek
 1. Open de applet en geef de browser toestemming om verbinding te maken met de USB-poort van de Arduino.
 2. De continue meting begint meteen te lopen.
 3. **Opwarmtijd:** Laat de opstelling even aan staan (idealiter **5 minuten**) voordat je start met je echte metingen. Zowel de laser als de lichtsensor moeten eerst opwarmen en stabiliseren; in het begin zul je in de grafiek zien dat het signaal steeds blijft stijgen.
-3. In de bovenste grafiek zie je de ruwe data van de sensor, in de onderste de gefilterde data. 
-4. Druk op "Zet Nulpunt" (om de onderste grafiek te kalibreren) en refresh de grafieken na de opwarmtijd (druk op de "Refresh" naast de grafieken).
-5. Zodra je een stabiel fluorescentiesignaal hebt, laat je de meting eerst circa **20 seconden** lopen zonder magneetveld. Breng daarna het magneetveld aan volgens jouw opstelling:
+4. In de bovenste grafiek zie je de ruwe data van de sensor, in de onderste de gefilterde data.
+5. Druk op "Zet Nulpunt" (zet een nieuwe stabiele waarde als 0 ppm voor de onderste grafiek).
+6. Refresh de grafieken na de opwarmtijd (druk op de "Refresh" naast de grafieken).
+7. Zodra je een stabiel fluorescentiesignaal hebt, laat je de meting eerst circa **20 seconden** lopen zonder magneetveld. Breng daarna het magneetveld aan volgens jouw opstelling:
 
 #### Optie A: Losse neodymiummagneet
 1. Houd de magneet ongeveer 10 seconden dicht tegen de zijkant van het doosje (ter hoogte van het diamantpoeder, het streepje aan de zijkant, het dichtst bij de kant van de sensordraden) en haal hem daarna weer weg.
@@ -92,7 +93,7 @@ We gebruiken een web-applet om de ruwe lichtintensiteit van de sensor (in willek
 2. Zet de voeding kort aan (maximaal 10 tot 20 seconden, nooit langer dan 1 minuut!) en bekijk het effect op de grafiek.
 3. Varieer de stroomsterkte en bekijk hoe de sterkte van het magneetveld de fluorescentie beïnvloedt.
 
-> Wanner je de USB kabel unplugged, stopt de meting en blijven de laatste meetresultaten staan.
+> Wanner je de USB kabel loskoppelt, stopt de meting en blijven de laatste meetresultaten staan.
 
 ## Resultaten
 
@@ -100,7 +101,23 @@ Hieronder zie je een voorbeeld van een typische meting. Op de verticale as staat
 
 <img src="./media/nv/meting.png" width="450"/>
 
-## Theorie
+> ### Hoe werkt het PPM-signaal in de applet?
+> 
+> De verandering in fluorescentie door een magneet is bij kamertemperatuur subtiel: vaak neemt het signaal met minder dan $1\%$ af. Om zulke kleine veranderingen > goed zichtbaar te maken, berekent de onderste grafiek de relatieve verandering in **PPM** (*parts per million*, oftewel miljoensten) ten opzichte van een referentiewaarde:
+> 
+> $$\text{PPM} = \frac{I - I_{\text{ref}}}{I_{\text{ref}}} \times 10^6$$
+> 
+> Hierin is $I$ de gefilterde lichtintensiteit en $I_{\text{ref}}$ het gekozen nulpunt. 
+> * Een daling van $1\%$ komt overeen met $-10\,000\text{ PPM}$ (en $0{,}1\%$ met $1000\text{ PPM}$). 
+> * In de voorbeeldmeting hierboven zakt de intensiteit van het nulpunt ($41\,633\text{ counts}$) naar ongeveer $41\,340\text{ counts}$. Dat is een relatieve > verandering van $\frac{41\,340 - 41\,633}{41\,633} \times 10^6 \approx -7000\text{ PPM}$ (oftewel $-0{,}7\%$).
+> 
+> Om ruis te onderdrukken zonder dat snelle veranderingen vervagen, bewerkt de applet het ruwe sensorsignaal in drie stappen:
+> 
+> 1. **Mediaanfilter (standaard 3 punten):** Van de laatste 3 metingen kiest de applet de middelste waarde. Losse uitschieters (*spikes*) door elektronische ruis worden zo direct weggefilterd.
+> 2. **Slimme middeling / *Sigma-filter* (standaard 8 punten, drempel $100\text{ PPM}$):** De applet middelt de laatste 8 metingen om kleine ruis glad te strijken, maar neemt *alleen* punten mee die minder dan $100\text{ PPM}$ afwijken van de nieuwste meting. Zodra je een magneet bij het doosje houdt en het signaal plotseling zakt, wordt die sprong daardoor **niet** langzaam uitgesmeerd, maar blijft de steile stap direct zichtbaar.
+> 3. **Referentiewaarde ($I_{\text{ref}}$):** Standaard werkt de applet met een **vast nulpunt** (ingesteld bij de start of zodra je op *Zet Nulpunt* klikt). Vink je *Meelopend nulpunt* aan, dan schuift $I_{\text{ref}}$ langzaam mee als een voortschrijdend gemiddelde (standaard over 50 punten). Dat is handig als de laser nog langzaam opwarmt, maar bij een langdurige meting met een magneet kruipt de PPM-waarde dan ook weer langzaam terug naar nul.
+
+## Uitleg
 
 Waarom verandert de hoeveelheid rood licht als je een magneet bij het diamantpoeder houdt? Dat kunnen we verklaren aan de hand van het onderstaande energieniveauschema van een NV-center.
 
@@ -146,7 +163,9 @@ Beantwoord de onderstaande vragen om de natuurkunde achter dit experiment verder
 
 2. Beschrijf wat er in jouw meting gebeurde met de fluorescentie zodra je het magneetveld aanbracht.
 
-3. Hoeveel procent nam het signaal af bij het sterkste magneetveld dat je hebt gebruikt?
+3. **Signaalanalyse en PPM (Basis)**
+   * Lees in jouw meting de maximale daling in **PPM** af en reken deze waarde om naar een procentuele afname van het fluorescentiesignaal. Controleer je antwoord met de ruwe *counts* uit de bovenste grafiek.
+   * Waarom gebruikt de applet een *sigma-filter* met een sprong-drempel van $100\text{ PPM}$ in plaats van een gewoon voortschrijdend gemiddelde over alle laatste 8 punten? (zie: Hoe werkt het PPM-signaal in de applet?).
 
 4. **Fotonenergie en Stokes-shift (Basis)**
    De groene laser zendt licht uit met een golflengte van $\lambda_{\text{groen}} = 520\text{ nm}$. Het uitgezonden fluorescentielicht heeft een golflengte rond $\lambda_{\text{rood}} = 680\text{ nm}$.
@@ -158,7 +177,7 @@ Beantwoord de onderstaande vragen om de natuurkunde achter dit experiment verder
    * Bereken dit energieverschil in $\text{eV}$.
    * In een magnetisch veld schuift het $m_s = -1$ niveau omlaag met $\Delta E = \gamma \cdot h \cdot B$, waarbij de gyromagnetische verhouding $\gamma = 28{,}0\text{ GHz/T}$ is. Bij welke magnetische veldsterkte $B$ (in $\text{mT}$) kruist het $m_s = -1$ niveau het $m_s = 0$ niveau?
 
-5. **Diamantpoeder vs. één enkel kristal (Uitdagend)**
+6. **Diamantpoeder vs. één enkel kristal (Uitdagend)**
    In een diamantkristal heeft een NV-center vier mogelijke kristaloriëntaties (richtingen in het rooster). De mate van Zeeman-splitsing hangt uitsluitend af van de component van het magneetveld **langs de as** van het NV-center ($B_{\parallel}$).
    * In onze opstelling gebruiken we geen enkel kristal, maar **diamantpoeder** (miljoenen microscopisch kleine kristalletjes in willekeurige richtingen). Verklaar waarom we met diamantpoeder wél een duidelijke daling in fluorescentie kunnen meten zonder dat we de magneet heel nauwkeurig hoeven uit te lijnen, maar waarom de procentuele afname van het signaal kleiner is dan bij één perfect uitgelijnd kristal.
 
