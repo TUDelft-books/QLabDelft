@@ -78,7 +78,7 @@ We gebruiken een web-applet om de ruwe lichtintensiteit van de sensor (in willek
 1. Open de applet en geef de browser toestemming om verbinding te maken met de USB-poort van de Arduino.
 2. De continue meting begint meteen te lopen.
 3. **Opwarmtijd:** Laat de opstelling even aan staan (idealiter **5 minuten**) voordat je start met je echte metingen. Zowel de laser als de lichtsensor moeten eerst opwarmen en stabiliseren; in het begin zul je in de grafiek zien dat het signaal steeds blijft stijgen.
-4. In de bovenste grafiek zie je de ruwe data van de sensor, in de onderste de gefilterde data.
+4. In de bovenste grafiek zie je de ruwe data van de sensor, in de onderste de gefilterde data (ppm = parts-per-million).
 5. Druk op "Zet Nulpunt" (zet een nieuwe stabiele waarde als 0 ppm voor de onderste grafiek).
 6. Refresh de grafieken na de opwarmtijd (druk op de "Refresh" naast de grafieken).
 7. Zodra je een stabiel fluorescentiesignaal hebt, laat je de meting eerst circa **20 seconden** lopen zonder magneetveld. Breng daarna het magneetveld aan volgens jouw opstelling:
@@ -100,22 +100,6 @@ We gebruiken een web-applet om de ruwe lichtintensiteit van de sensor (in willek
 Hieronder zie je een voorbeeld van een typische meting. Op de verticale as staat de intensiteit van de fluorescentie (*Counts*). Op een gegeven moment wordt gedurende ongeveer 10 seconden een magneet bij het diamantpoeder gehouden.
 
 <img src="./media/nv/meting.png" width="450"/>
-
-> ### Hoe werkt het PPM-signaal in de applet?
-> 
-> De verandering in fluorescentie door een magneet is bij kamertemperatuur subtiel: vaak neemt het signaal met minder dan $1\%$ af. Om zulke kleine veranderingen > goed zichtbaar te maken, berekent de onderste grafiek de relatieve verandering in **PPM** (*parts per million*, oftewel miljoensten) ten opzichte van een referentiewaarde:
-> 
-> $$\text{PPM} = \frac{I - I_{\text{ref}}}{I_{\text{ref}}} \times 10^6$$
-> 
-> Hierin is $I$ de gefilterde lichtintensiteit en $I_{\text{ref}}$ het gekozen nulpunt. 
-> * Een daling van $1\%$ komt overeen met $-10\,000\text{ PPM}$ (en $0{,}1\%$ met $1000\text{ PPM}$). 
-> * In de voorbeeldmeting hierboven zakt de intensiteit van het nulpunt ($41\,633\text{ counts}$) naar ongeveer $41\,340\text{ counts}$. Dat is een relatieve > verandering van $\frac{41\,340 - 41\,633}{41\,633} \times 10^6 \approx -7000\text{ PPM}$ (oftewel $-0{,}7\%$).
-> 
-> Om ruis te onderdrukken zonder dat snelle veranderingen vervagen, bewerkt de applet het ruwe sensorsignaal in drie stappen:
-> 
-> 1. **Mediaanfilter (standaard 3 punten):** Van de laatste 3 metingen kiest de applet de middelste waarde. Losse uitschieters (*spikes*) door elektronische ruis worden zo direct weggefilterd.
-> 2. **Slimme middeling / *Sigma-filter* (standaard 8 punten, drempel $100\text{ PPM}$):** De applet middelt de laatste 8 metingen om kleine ruis glad te strijken, maar neemt *alleen* punten mee die minder dan $100\text{ PPM}$ afwijken van de nieuwste meting. Zodra je een magneet bij het doosje houdt en het signaal plotseling zakt, wordt die sprong daardoor **niet** langzaam uitgesmeerd, maar blijft de steile stap direct zichtbaar.
-> 3. **Referentiewaarde ($I_{\text{ref}}$):** Standaard werkt de applet met een **vast nulpunt** (ingesteld bij de start of zodra je op *Zet Nulpunt* klikt). Vink je *Meelopend nulpunt* aan, dan schuift $I_{\text{ref}}$ langzaam mee als een voortschrijdend gemiddelde (standaard over 50 punten). Dat is handig als de laser nog langzaam opwarmt, maar bij een langdurige meting met een magneet kruipt de PPM-waarde dan ook weer langzaam terug naar nul.
 
 ## Uitleg
 
@@ -184,6 +168,22 @@ Beantwoord de onderstaande vragen om de natuurkunde achter dit experiment verder
 ## Klaar?
 
 Ruim de opstelling netjes op (vergeet de magneten niet veilig op te bergen!) en ga verder met <a href="./nv2.html">het tweede NV-experiment</a>.
+
+> ### Theorie PPM-signaal
+> 
+> De verandering in fluorescentie door een magneet is bij kamertemperatuur subtiel: vaak neemt het signaal met minder dan $1\%$ af. Om zulke kleine veranderingen > goed zichtbaar te maken, berekent de onderste grafiek de relatieve verandering in **PPM** (*parts per million*, oftewel miljoensten) ten opzichte van een referentiewaarde:
+> 
+> $$\text{PPM} = \frac{I - I_{\text{ref}}}{I_{\text{ref}}} \times 10^6$$
+> 
+> Hierin is $I$ de gefilterde lichtintensiteit en $I_{\text{ref}}$ het gekozen nulpunt. 
+> * Een daling van $1\%$ komt overeen met $-10\,000\text{ PPM}$ (en $0{,}1\%$ met $1000\text{ PPM}$). 
+> * In de voorbeeldmeting hierboven zakt de intensiteit van het nulpunt ($41\,633\text{ counts}$) naar ongeveer $41\,340\text{ counts}$. Dat is een relatieve > verandering van $\frac{41\,340 - 41\,633}{41\,633} \times 10^6 \approx -7000\text{ PPM}$ (oftewel $-0{,}7\%$).
+> 
+> Om ruis te onderdrukken zonder dat snelle veranderingen vervagen, bewerkt de applet het ruwe sensorsignaal in drie stappen:
+> 
+> 1. **Mediaanfilter (standaard 3 punten):** Van de laatste 3 metingen kiest de applet de middelste waarde. Losse uitschieters (*spikes*) door elektronische ruis worden zo direct weggefilterd.
+> 2. **Slimme middeling / *Sigma-filter* (standaard 8 punten, drempel $100\text{ PPM}$):** De applet middelt de laatste 8 metingen om kleine ruis glad te strijken, maar neemt *alleen* punten mee die minder dan $100\text{ PPM}$ afwijken van de nieuwste meting. Zodra je een magneet bij het doosje houdt en het signaal plotseling zakt, wordt die sprong daardoor **niet** langzaam uitgesmeerd, maar blijft de steile stap direct zichtbaar.
+> 3. **Referentiewaarde ($I_{\text{ref}}$):** Standaard werkt de applet met een **vast nulpunt** (ingesteld bij de start of zodra je op *Zet Nulpunt* klikt). Vink je *Meelopend nulpunt* aan, dan schuift $I_{\text{ref}}$ langzaam mee als een voortschrijdend gemiddelde (standaard over 50 punten). Dat is handig als de laser nog langzaam opwarmt, maar bij een langdurige meting met een magneet kruipt de PPM-waarde dan ook weer langzaam terug naar nul.
 
 ### Suggesties voor vervolgonderzoek
 
