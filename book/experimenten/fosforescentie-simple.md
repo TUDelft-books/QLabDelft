@@ -143,6 +143,7 @@ In de link is een simulatiespel te vinden met als doel het kansproces te demonst
 
 
 
+## Extra
 ### Wiskundige afleiding van de machtswet
 
 De machtswet kan worden afgeleid uit de kansrekening van het spelmodel. Eerst bepalen we de kans op een succesvolle verplaatsing tijdens één worp. Vervolgens vertalen we deze kans naar een differentiaalvergelijking. Door deze vergelijking op te lossen vinden we een machtswet voor het verval.
@@ -324,7 +325,8 @@ De lichtintensiteit volgt dus een machtswet met exponent $-2$.
 
 Bij echte glow-in-the-dark-materialen, zoals ZnS:Cu (koper-geactiveerd zinksulfide), wordt vaak een exponent tussen 1 en 2 gemeten. Dat komt doordat in echte materialen meerdere soorten energievallen en relaxatieprocessen tegelijk een rol spelen, terwijl het spelmodel een vereenvoudigde beschrijving geeft.
 
-## Extra
+
+
 
 ### Rekenen met de machtswet
 Uit de machtswet $I(t) = \frac{a}{(t + t_0)^b}$ is vrij eenvoudig de halfwaardetijd te berekenen: 
