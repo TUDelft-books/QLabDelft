@@ -106,22 +106,14 @@ Hieronder zie je een voorbeeld van een typische meting. Op de verticale as staat
 Waarom verandert de hoeveelheid rood licht als je een magneet bij het diamantpoeder houdt? Dat kunnen we verklaren aan de hand van het onderstaande energieniveauschema van een NV-center.
 
 <img src="./media/nv/NV-transitions.svg" width="400"/>
-<br>
-
 *(Diagram door BonPhire, BY-SA 4.0, https://commons.wikimedia.org/wiki/File:NV-transitions.svg)*
 
-### Spintoestanden en energieniveaus
-In een negatief geladen $\text{NV}^{-}$-center wijzen zes elektronen richting het gat: vier daarvan vormen gepaarde setjes (waarbij hun spins elkaar opheffen), en de overige twee ongepaarde elektronen richten hun spins parallel aan elkaar. Samen gedragen zij zich als één systeem met **spin $1$**. 
+### Spintoestanden in het NV-center
+In een NV-center wijzen vijf elektronen richting het lege gat: drie ongebonden elektronen van de omliggende koolstofatomen en twee niet-bindende elektronen van het stikstofatoom. Omdat het energetisch gunstig is, vangt het defect vanuit het kristal nog een zesde elektron in, waardoor het een negatieve lading ($\text{NV}^-$) krijgt.
 
-In de quantummechanica kan een spin-$1$-systeem maar drie discrete oriëntaties (quantumtoestanden) aannemen ten opzichte van de as van het NV-center, aangeduid met het spin-quantumgetal $m_s$:
-* $m_s = 0$ (geen spincomponent langs de as van het NV-center; de doorgetrokken lijn onderaan in het diagram)
-* $m_s = -1$ (spin tegengesteld aan de as; de gestreepte lijn)
-* $m_s = +1$ (spin langs de as; de gestippelde lijn)
+Vier van die zes elektronen vormen gepaarde setjes, maar de overige twee ongepaarde elektronen werken samen als een systeem met **spin $1$**. Je kunt ze voorstellen als twee gekoppelde kompasnaaldjes langs de as van het NV-center. Wijzen ze allebei dezelfde kant op, dan versterken hun magnetische velden elkaar: beide "omhoog" geeft **$m_s = +1$** (de gestippelde lijn in het diagram) en beide "omlaag" geeft **$m_s = -1$** (de gestreepte lijn). Wijst het ene naaldje omhoog en het andere omlaag (in een quantummechanische superpositie), dan heffen hun magnetische polen elkaar langs de as precies op. Netto is er dan geen noord- of zuidpool langs de as: dat is de toestand **$m_s = 0$** (de doorgetrokken lijn onderaan).
 
-Omdat een elektron negatief geladen is, wijst zijn magnetische noordpool precies tegengesteld aan zijn spinrichting. Zonder extern magneetveld maakt die oriëntatie niet uit en liggen de energieniveaus van $m_s = +1$ en $m_s = -1$ op precies dezelfde hoogte.
-
->**negatief geladen**
->In een NV-center wijzen vijf elektronen richting het lege gat: drie ongebonden valentie-elektronen van de omliggende koolstofatomen en twee niet-bindende elektronen van het stikstofatoom (dat vijf valentie-elektronen heeft en er drie gebruikt voor bindingen). Omdat het energetisch gunstig is, vangt het defect vanuit het omringende diamantkristal nog een zesde elektron in, waardoor het centrum een netto negatieve lading ($\text{NV}^-$) krijgt. Alleen met dit even aantal van zes elektronen ontstaat het spin-$1$-systeem waarmee we het magnetisch veld kunnen uitlezen.
+Zonder magneet in de buurt is er niets dat aan deze magnetische polen trekt. Daardoor maakt het niet uit of beide naaldjes omhoog ($m_s = +1$) of omlaag ($m_s = -1$) wijzen: hun energieniveaus liggen op precies dezelfde hoogte.
 
 ### Fluorescentie (groene en rode pijlen)
 * **Aanslaan (groene pijlen):** Het groene laserlicht brengt elektronen vanuit zowel $m_s = 0$ als $m_s = \pm 1$ omhoog naar een aangeslagen toestand. Hierbij blijft de spin behouden.
@@ -133,13 +125,13 @@ Er is nog een tweede manier om terug te vallen naar de grondtoestand: via de tus
 * Deze donkere omweg is veel waarschijnlijker vanuit de $m_s = \pm 1$ toestanden (dikke grijze pijl) dan vanuit de $m_s = 0$ toestand (lichte grijze pijl).
 * Kortom: elektronen in $m_s = 0$ geven **veel rood licht**, terwijl elektronen in $m_s = \pm 1$ vaker via de donkere route terugvallen en dus **minder rood licht** geven.
 
-### Het Zeeman-effect: waarom een magneet de energie verschuift
-Zodra je een extern magnetisch veld aanbrengt, gaan de magnetische momenten van de spintoestanden reageren op dat veld. Net als bij een kompasnaald hangt de magnetische energie nu af van de stand van de spin:
-* Bij **$m_s = -1$** wijst het magnetisch moment met het magneetveld mee. Dit is energetisch gunstig: het energieniveau schuift **omlaag** en komt steeds dichter bij de $m_s = 0$ grondtoestand te liggen.
-* Bij **$m_s = +1$** staat het magnetisch moment tegen het magneetveld in. Dit kost energie: het energieniveau schuift **omhoog**.
-* Bij **$m_s = 0$** is er geen magnetisch moment langs de as, waardoor dit energieniveau op dezelfde hoogte blijft liggen.
+### Het Zeeman-effect (rechtsonder in het diagram)
+Zodra je een extern magnetisch veld aanbrengt, gaan de gekoppelde kompasnaaldjes reageren op dat veld. Net als bij een echte kompasnaald hangt de magnetische energie nu af van hun richting ten opzichte van het magneetveld:
+* De **$m_s = +1$** toestand staat tegen het veld in en schuift **omhoog** in energie.
+* De **$m_s = -1$** toestand wijst met het veld mee en schuift **omlaag**, steeds dichter naar het $m_s = 0$ niveau toe.
+* De **$m_s = 0$** toestand heeft netto geen magnetisch moment langs de as en blijft daardoor op dezelfde hoogte liggen.
 
-Deze opsplitsing van energieniveaus door een magneetveld heet het **Zeeman-effect** (rechtsonder in het diagram). Doordat de niveaus $m_s = 0$ en $m_s = -1$ dichter bij elkaar komen (het blauwe vak), ontstaat er een **menging (superpositie)** tussen beide toestanden. Hoe sterker het magnetisch veld, hoe groter de kans dat een elektron zich in de $m_s = -1$ toestand bevindt — en dus via de 'donkere' omweg terugvalt zonder rood licht uit te zenden.
+Deze opsplitsing van energieniveaus door een magneetveld heet het **Zeeman-effect**. Doordat de niveaus $m_s = 0$ en $m_s = -1$ dichter bij elkaar komen (het blauwe vak rechtsonder in het diagram), ontstaat er een **menging (superpositie)** tussen deze twee toestanden. Hoe sterker het magnetisch veld, hoe groter de kans dat een elektron zich in de $m_s = -1$ toestand bevindt.
 
 Omdat elektronen vanuit $m_s = -1$ vaker de 'donkere' omweg via de singlet-toestand nemen, **neemt de totale hoeveelheid rood fluorescentielicht af** zodra je een magneet in de buurt houdt!
 
