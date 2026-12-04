@@ -147,15 +147,15 @@ Beantwoord de onderstaande vragen om de natuurkunde achter dit experiment verder
 
 2. Beschrijf wat er in jouw meting gebeurde met de fluorescentie zodra je het magneetveld aanbracht.
 
-3. **Signaalanalyse en PPM (Basis)**
+3. **Signaalanalyse en PPM**
    * Lees in jouw meting de maximale daling in **PPM** af en reken deze waarde om naar een procentuele afname van het fluorescentiesignaal. Controleer je antwoord met de ruwe *counts* uit de bovenste grafiek.
 
-4. **Fotonenergie en Stokes-shift (Basis)**
+4. **Fotonenergie en Stokes-shift**
    De groene laser zendt licht uit met een golflengte van $\lambda_{\text{groen}} = 520\text{ nm}$. Het uitgezonden fluorescentielicht heeft een golflengte rond $\lambda_{\text{rood}} = 680\text{ nm}$.
    * Bereken het energieverschil in elektronvolt ($\text{eV}$) tussen een geabsorbeerd groen foton en een uitgezonden rood foton.
    * Waar blijft dit energieverschil?
 
-5. **Nulveld-splitsing en Zeeman-effect (Gemiddeld)**
+5. **Nulveld-splitsing en Zeeman-effect (Uitdagend)**
    Zonder extern magneetveld ligt het energieniveau van $m_s = \pm 1$ een fractie hoger dan dat van $m_s = 0$. Dit heet de *zero-field splitting* en correspondeert met een frequentie van $f = 2{,}87\text{ GHz}$.
    * Bereken dit energieverschil in $\text{eV}$.
    * In een magnetisch veld schuift het $m_s = -1$ niveau omlaag met $\Delta E = \gamma \cdot h \cdot B$, waarbij de gyromagnetische verhouding $\gamma = 28{,}0\text{ GHz/T}$ is. Bij welke magnetische veldsterkte $B$ (in $\text{mT}$) kruist het $m_s = -1$ niveau het $m_s = 0$ niveau?
@@ -192,5 +192,9 @@ Wil je dit experiment verder uitbreiden (bijvoorbeeld voor een profielwerkstuk)?
 * Wat is het precieze verband tussen de afstand van een neodymiummagneet tot het diamantpoeder en de afname in fluorescentie?
 * Hoe gevoelig is de diamantsensor voor kleine variaties in de stroomsterkte door de Helmholtz-spoelen?
 * Kun je de opstelling kalibreren met bekende magnetische veldsterktes om er een echte, kwantitatieve magneetsensor van te maken?
+
+### Uitwerkingen
+Download hier de uitwerkingen van de opgaven:
+{Download}`Uitwerkingen<./media/nv/uitwerkingen_nv.pdf>`
 
 *Practicumhandleiding QuantumLab TU Delft | Origineel door: Rutger Ockhorst, Lodewijk Koopman en Mark Melotto | Contact: qlab@tudelft.nl | Financiering: QDNL / Nationaal Groeifonds*
