@@ -18,7 +18,7 @@ Met deze opstelling kan de werking van Quantum cryptografie (BB84-protocol) word
 <br>
 Met deze opstelling kan met behulp van **verstrengelde fotonen** de Bell-test (CHSH-test) worden uitgevoerd. 
 
-**[Diamant NV sensor](nv.ipynb)**
+**[Diamant NV sensor: Het Zeeman effect](nv.md)**
 <br>
 Met dit experiment wordt gebruik gemaakt van diamant poeder met NV-centers. Door deze in een hoger energieniveau te brengen met een groene laser en het geëmitteerde rode licht te meten, kan vervolgens met een magnetisch veld Zeeman splitsing worden aangetoond. 
 

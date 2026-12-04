@@ -20,8 +20,7 @@ parts:
       - file: experimenten/mach.md
       - file: experimenten/malus.md
       - file: experimenten/michelson.md
-      - file: experimenten/nv.ipynb
-      - file: experimenten/nv0.md
+      - file: experimenten/nv.md
       - file: experimenten/nv2.md
       - file: experimenten/planck.md
       - file: experimenten/planck-simple.md
