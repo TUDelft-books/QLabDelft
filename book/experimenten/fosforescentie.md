@@ -122,21 +122,20 @@ Het elektron zat in de grondtoestand in gepaarde toestand: het ene elektron had 
 
 Wanneer het elektron vanuit $T_1$ terug wil keren naar de grondtoestand $S_0$, is er een probleem: het heeft nu dezelfde spin als het achtergebleven elektron in $S_0$. Twee elektronen met dezelfde spin in dezelfde toestand is in strijd met het *Pauli-uitsluitingsprincipe*. We noemen deze overgang daarom een **verboden overgang**. De kans dat het elektron via een spinflip (mogelijk gemaakt door spin-baankoppeling) toch terugvalt, is daardoor extreem klein. Dit lange "wachten" op de spinflip (en in halfgeleiders het ontsnappen uit energievallen) zorgt ervoor dat fosforescentie zo lang kan aanhouden.
 
-### Waarom welk verband
+### Modellen: Waarom welk verband
 Het terugvallen van aangeslagen elektronen en daarbij het vrijkomen van fotonen is een kansproces. We verwachten daarom een afnemend exponentieel verband, waarbij 50% van de fotonen is teruggevallen bij de fosforescentie-halfwaardetijd van het molecuul. 
 Echter materiaaleigenschappen van het molecuul zorgen ervoor dat niet alle elektronen een even grote kans hebben. 
 In een fosforescerende halfgeleider zoals wij dat hebben kunnen de elektronen in twee banden zitten: De *valentieband* (grondtoestand) met de *gaten* en de *geleidingsband* (aangeslagen-toestand) met de aangeslagen, ontsnapte elektronen (een *gat* is een ontbrekend elektron in een rooster). Het aantal gaten voor elektronen om naar terug te vallen is beperkt. Dit zorgt ervoor dat de eerste elektronen meer kans hebben op een plekje dan de latere elektronen. Hieruit volgt een verval volgens een (tweede orde) machtswet in plaats van een exponentiële functie. Dit wordt onderaan wiskundig toegelicht, net als een simulatiespel van deze twee banden.  
 Daarnaast zitten de aangeslagen elektronen in zogenaamde energy-"traps" (vallen) van verschillende diepte. In een perfect molecuul/kristalrooster hebben alle traps dezelfde diepte en zijn er oneindig veel gaten, wat leidt tot exponentieel verval. Maar in dit geval zorgen traps van verschillende diepte voor een (ontelbare) optelsom van exponentiële functies: De machtswet. Het laatste deel (de staart) van de machtswet komt overeen met de staart van de halfwaardetijd-fit. De staart en daarmee de gevonden halfwaardetijd van de halfwaardetijd-fit geeft (ook) informatie over hoelang de fosforescentie "doorwerkt".
 De combinatie van deze fysische factoren zorgt voor het machtswet-model $I(t) = \frac{a}{(t + t_0)^b}$, waarbij de $b$ in de praktijk kan variëren tussen de 0,2 en 2. 
 
-## Fysisch model en mathematisch model
-### Simulatiespel van het fosforescentie verval model
+## Simulatiespel van het fosforescentie verval model
 In de link is een simulatiespel te vinden met als doel het kansproces te demonstreren dat achter het fosforescentie verval model zit (de zogenaamde tweede orde kinetiek).
 <br><br>
 <a href="./media/fluorescentie-simple/spel_perfect4.html" target="_blank">open de simulatie</a>
 <br><br>
 
-#### Speluitleg
+### Speluitleg
 * Er zijn 30 aangeslagen elektronen en 30 gaten om naar terug te keren.
 * Er wordt gegooid met twee 30-kantige dobbelstenen: de ene dobbelsteen bepaalt het aangeslagen elektron dat mag recombineren (bijvoorbeeld het 12e elektron). De andere dobbelsteen bepaalt het gat waarnaar het elektron mag terugkeren (bijvoorbeeld het 28e gat). Aan beide voorwaarden moet voldaan worden voor een geslaagde recombinatie.
 * Druk op **"Gooi"** om handmatig te gooien, of op **"Auto"** om de computer voor jou te laten gooien (en op **"Stop Auto"** als het te lang doorgaat).
