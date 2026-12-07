@@ -17,6 +17,7 @@ Bij fosforescentie blijft, in tegenstelling tot bij fluorescentie, een materiaal
 * De leerling kan beschrijven hoe spin en het Pauli-uitsluitingsprincipe leiden tot het vertraagde verval bij fosforescentie.
 * De leerling kan met behulp van een eenvoudige opstelling met een Arduino meetgegevens verzamelen van een fosforescerend materiaal.
 * De leerling kan een vervalcurve analyseren en een exponentiële fit of machtswet-fit uitvoeren.
+* De leerling kan uit meetgegevens de halfwaardetijd bepalen.
 * De leerling kan uitleggen waarom fosforescentie in niet-ideale kristallen beter beschreven wordt door een machtswet dan door een enkelvoudig exponentieel verval.
 * De leerling kan reflecteren op de betrouwbaarheid van verschillende fitmethodes en op de invloed van het begin- en staartgedeelte van de meetcurve.
 
