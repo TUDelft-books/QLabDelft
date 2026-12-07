@@ -7,9 +7,9 @@ practicumhandleiding
     :align: center 
 ```
 ## Inleiding
-In het kort werkt dit experiment als volgt: We plaatsen een fosforescerende materiaal in een doosje en belichten dit met UV licht. Vervolgens meten we met een foto-diode (fototransistor) en een Arduino elke tijdstap (0,2 (s)) de hoeveelheid licht en geven dit weer in een grafiek. Hieruit kunnen we de halfwaardetijd bepalen van het fosforescerende materiaal.
+In het kort werkt dit experiment als volgt: We plaatsen een fosforescerend materiaal in een doosje en belichten dit met UV licht. Vervolgens meten we met een foto-diode (fototransistor) en een Arduino elke tijdstap (0,2 s) de hoeveelheid licht en geven dit weer in een grafiek. Hieruit kunnen we de halfwaardetijd bepalen van het fosforescerende materiaal.
 <br>
-Bij fosforescentie blijft, in tegenstelling tot bij fluorescentie, een materiaal vrij lang nagloeien. Bij fluorescentie is dit nanoseconden, bij fosforescentie duurt dit millisecondes tot uren. Dit proces is eenvoudig(er) meetbaar. Waarom fosforescentie zoveel langer duurt, heeft te maken met *spin* en is te vinden in de theorie aan het einde.
+Bij fosforescentie blijft, in tegenstelling tot bij fluorescentie, een materiaal vrij lang nagloeien. Bij fluorescentie is dit nanoseconden, bij fosforescentie duurt dit milliseconden tot uren. Dit proces is eenvoudig(er) meetbaar. Waarom fosforescentie zoveel langer duurt, heeft te maken met *spin* en is te vinden in de theorie aan het einde.
 
 ### Leerdoelen
 * De leerling kan het verschil uitleggen tussen fluorescentie en fosforescentie, inclusief het begrip halfwaardetijd.
@@ -57,26 +57,26 @@ Met de link hieronder wordt via javascript code in een webpagina de spanning die
 
 <br>
 <a href="./media/fluorescentie-simple/measure-versie12.html" target="_blank">Open de webpagina om te meten</a>
-<br><br>
+<br>
 
 1) Open het doosje door een beetje op de voorkant van de onderzijde te drukken en tegelijk de bovenkant omhoog te draaien naar achteren.
-2) Bekijk de binnenkant: Beneden bevindt zich fosforescerend, zelfklevend papier. Aan de binnenkant van de deksel bevinden zich links een matte UVled en rechts de fototransistor.
+2) Bekijk de binnenkant: In het doosje bevindt zich een fosforescerend sample. Aan de binnenkant van de deksel bevinden zich links een matte UVled en rechts de fototransistor.
 3) Sluit het doosje.
 4) Sluit de USB poort aan. 
 5) Open bovenstaande link met een **Chrome** of Edge browser en 
 6) Druk op **"Verbinden"** om de verbinding te maken met de Arduino en geef de USB poort toestemming.  
 7) De meting begint vanzelf. Als de doos dicht is, is de spanning laag (bijna 0V), als de doos open is dan is de spanning hoog (bijna 5V). Probeer maar.
-8) Sluit de doos, stel de meettijd in op 30 seconden en druk op **"UV aan & start meeting"**. De UV lamp in de doos schijnt standaard 5 seconden op het sample. 
+8) Sluit de doos, stel de meettijd in op 30 seconden en druk op **"UV aan & start meting"**. De UV lamp in de doos schijnt standaard 5 seconden op het sample. 
 9) Na 5 seconden reset de grafiek en meet hij verder en stopt vanzelf aan het einde van de meettijd.
-10) Lees de halfwaardetijd op minstens 2 verschillende plaatsen zo nauwkeurig mogelijk af en noteer deze ergens. Bij voorbeeld aan het begin en vanaf 3 seconden oid. Is dit hetzelfde?
+10) Lees de halfwaardetijd op minstens 2 verschillende plaatsen zo nauwkeurig mogelijk af en noteer deze ergens. Bijvoorbeeld aan het begin en vanaf 3 seconden of iets dergelijks. Is dit hetzelfde?
 11) Herhaal de meting nog tweemaal. Zijn de resultaten reproduceerbaar?
 12) Druk op de Halfwaardetijd-fit knop. Herken je de functie? De B staat voor achtergrond. Het programma probeert een fit te maken, maar deze is niet erg goed. 
 13) Probeer nu met de Handmatige halfwaardecurve knop een betere fit te krijgen:
 14) Druk op de Handmatige halfwaardecurve knop en stel met de schuiven de achtergrond in en ook $I_0$. Probeer vervolgens met de laatste schuif de fit zo goed mogelijk passen te krijgen. (Als de grafiek raar zoomt kun je dat herstellen door 2x op de halfwaardetijd-fit knop te drukken).
-15) Hoe groot is de best passende halfwaarde tijd? Komt die overeen met de waardes die je vond bij **10**?
+15) Hoe groot is de best passende halfwaardetijd? Komt die overeen met de waardes die je vond bij **10**?
 16) Zoals je hebt gemerkt is de fit niet geweldig passend. Probeer nu de Machtswet-fit eens...die past perfect! Meer hierover in de theorie. Noteer nu eerst de (fit-)variabelen.
-17) Doe nu een een langere meeting, van een minuut of langer: Wat valt je op aan de halfwaardetijd-fit als je de eerste 10 seconden negeert? 
-18) Herhaal het experiment eventueel met een andere sample.
+17) Doe nu een langere meting, van een minuut of langer: Wat valt je op aan de halfwaardetijd-fit als je de eerste 10 seconden negeert? 
+18) Herhaal het experiment eventueel met een ander sample.
 
 Als alternatief is het ook mogelijk de html-pagina hieronder te downloaden en vervolgens te openen in een **Chrome** of Edge browser.
 {Download}`software<./media/fluorescentie-simple/measure-versie12.html>`
@@ -124,9 +124,9 @@ Wanneer het elektron vanuit $T_1$ terug wil keren naar de grondtoestand $S_0$, i
 
 ### Waarom welk verband
 Het terugvallen van aangeslagen elektronen en daarbij het vrijkomen van fotonen is een kansproces. We verwachten daarom een afnemend exponentieel verband, waarbij 50% van de fotonen is teruggevallen bij de fosforescentie-halfwaardetijd van het molecuul. 
-Echter materiaal eigenschappen van het molecuul zorgen ervoor dat niet alle elektronen een even grote kans hebben. 
+Echter materiaaleigenschappen van het molecuul zorgen ervoor dat niet alle elektronen een even grote kans hebben. 
 In een fosforescerende halfgeleider zoals wij dat hebben kunnen de elektronen in twee banden zitten: De *valentieband* (grondtoestand) met de *gaten* en de *geleidingsband* (aangeslagen-toestand) met de aangeslagen, ontsnapte elektronen (een *gat* is een ontbrekend elektron in een rooster). Het aantal gaten voor elektronen om naar terug te vallen is beperkt. Dit zorgt ervoor dat de eerste elektronen meer kans hebben op een plekje dan de latere elektronen. Hieruit volgt een verval volgens een (tweede orde) machtswet in plaats van een exponentiële functie. Dit wordt onderaan wiskundig toegelicht, net als een simulatiespel van deze twee banden.  
-Daarnaast zitten de aangeslagen elektronen in zogenaamde energy-"traps" (vallen) van verschillende diepte. In een perfect molecuul/kristalrooster hebben alle traps dezelfde diepte en zijn er oneindig veel gaten, wat leidt tot exponentieel verval. Maar in de dit geval zorgen traps van verschillende diepte voor een (ontelbare) optelsom van exponentiële functies: De machtswet. Het laatste deel (de staart) van de machtswet komt overeen met de staart van de halfwaardetijd-fit. De staart en daarmee de gevonden halfwaardetijd van de halfwaardetijd-fit geeft (ook) informatie over hoelang de fosforescentie "doorwerkt".
+Daarnaast zitten de aangeslagen elektronen in zogenaamde energy-"traps" (vallen) van verschillende diepte. In een perfect molecuul/kristalrooster hebben alle traps dezelfde diepte en zijn er oneindig veel gaten, wat leidt tot exponentieel verval. Maar in dit geval zorgen traps van verschillende diepte voor een (ontelbare) optelsom van exponentiële functies: De machtswet. Het laatste deel (de staart) van de machtswet komt overeen met de staart van de halfwaardetijd-fit. De staart en daarmee de gevonden halfwaardetijd van de halfwaardetijd-fit geeft (ook) informatie over hoelang de fosforescentie "doorwerkt".
 De combinatie van deze fysische factoren zorgt voor het machtswet-model $I(t) = \frac{a}{(t + t_0)^b}$, waarbij de b in de praktijk kan variëren tussen de 0,2 en 2. 
 
 ## Fysisch model en mathematisch model
@@ -154,11 +154,11 @@ De machtswet kan worden afgeleid uit de kansrekening van het spelmodel. Eerst be
 
 #### 1. Kans op een succesvolle verplaatsing
 
-We bekijken het model met twee rijen van elk $S=30$ vakjes. In rij H (aangeslagen toestand) bevinden zich $n_H$ elektronen.
+We bekijken het model met twee rijen van elk $S=30$ vakjes. In rij H (aangeslagen-toestand) bevinden zich $n_H$ elektronen.
 
 Tijdens één worp moet aan twee onafhankelijke voorwaarden worden voldaan:
 
-1. De rode dobbelsteen moet een bezet vakje in rij H (aangeslagen toestand) aanwijzen.
+1. De rode dobbelsteen moet een bezet vakje in rij H (aangeslagen-toestand) aanwijzen.
 2. De groene dobbelsteen moet een leeg vakje in rij L (grondtoestand) aanwijzen.
 
 De kans op een bezet vakje in H is
@@ -237,7 +237,7 @@ $$
 -kt+C.
 $$
 
-Met de beginvoorwaarde $$n_H(0)$$ volgt:
+Met de beginvoorwaarde $n_H(0)$ volgt:
 
 $$
 \frac{1}{n_H(t)}-\frac{1}{n_H(0)}
@@ -247,7 +247,7 @@ $$
 
 #### 4. Herschrijven naar een machtswet
 
-We lossen deze vergelijking op naar $$n_H(t)$$:
+We lossen deze vergelijking op naar $n_H(t)$:
 
 $$
 \frac{1}{n_H(t)}
@@ -295,7 +295,7 @@ $$
 
 #### 5. Lichtintensiteit
 
-De gemeten lichtintensiteit is evenredig met de snelheid waarmee de aangeslagen toestanden verdwijnen:
+De gemeten lichtintensiteit is evenredig met de snelheid waarmee de aangeslagen-toestanden verdwijnen:
 
 $$
 I(t)\propto -\frac{dn_H}{dt}.
@@ -349,7 +349,7 @@ wegstrepen a en omdraaien of kruislings-vermenigvuldigen levert:
 <br>
 $2t_0^b = (t+t_0)^b$
 <br>
-links en rechts de b-macht wortel nemen:
+links en rechts de b-demachtswortel nemen:
 <br>
 $2^{1/b}\cdot t_0 = t+t_0$
 <br>
@@ -362,36 +362,13 @@ en netter:
 $t = t_0(2^{1/b}-1)$
 <br>
 
-Bijvoorbeeld als je de volgende waarden hebt gevonden: $t_0 = 0.253$ en $b = 0.718$, dan geldt:
+Bijvoorbeeld als je de volgende waarden hebt gevonden: $t_0 = 0,253$ en $b = 0,718$, dan geldt:
 <br>
- $t_{1/2} = 0.253 \cdot (2^{1/0.718} - 1) = 0.41 s$.
+ $t_{1/2} = 0,253 \cdot (2^{1/0.718} - 1) = 0,41 s$.
 <br><br>
 *Bij een exponentieel verval is de halfwaardetijd constant. Bij een machtswet is dat niet zo. De hierboven berekende $t_{1/2}$​ is alleen de tijd die nodig is om van de beginintensiteit naar de halve beginintensiteit te gaan. Daarna worden de opeenvolgende "halfwaardetijden" steeds groter. Dit is dus heel anders dan bij radioactief verval.*
 <br><br>
 Je kunt nu zelf narekenen dat voor het tijdstip dat je bijvoorbeeld 1% over hebt, geldt:
-% Afleiding van de vervaltijd t_x voor een Power Law
-
-% De basisformule voor intensiteit
-%$I(t) = \frac{a}{(t + t_0)^b}
-
-% Stap 1: De beginintensiteit bepalen (t = 0)
-%$I_0 = I(0) = \frac{a}{(0 + t_0)^b} = \frac{a}{t_0^b}$
-
-% Stap 2: De conditie voor fractie x opstellen
-%$\frac{a}{(t_x + t_0)^b} = x \cdot \frac{a}{t_0^b}$
-
-% Stap 3: De constante a elimineren en de vergelijking omdraaien
-%$(t_x + t_0)^b = \frac{t_0^b}{x}$
-
-% Stap 4: De macht b isoleren door te verheffen tot de macht 1/b
-%$t_x + t_0 = \left( \frac{t_0^b}{x} \right)^{1/b}$
-
-% Stap 5: Vereenvoudigen en t_x oplossen
-%$t_x + t_0 = t_0 \cdot \left( \frac{1}{x} \right)^{1/b}$
-%$t_x = t_0 \cdot \left( \frac{1}{x} \right)^{1/b} - t_0$
-
-% Stap 6: De definitieve formule (buiten haakjes halen)
-%$t_x = t_0 \cdot \left( \left[ \frac{1}{x} \right]^{1/b} - 1 \right)$
 
 $t_{1\%} = 0,253 \cdot \left( \left[ \frac{1}{0,01} \right]^{1/0,718} - 1 \right) = 153 \text{ s}$
 
@@ -413,7 +390,7 @@ Wil je de opstelling zelf bouwen voor in de klas? Hieronder staan de volledige o
 * **Kabels:** Dupont jumper cables M-F, 20 of 30 cm, 4 stuks
 * **Microcontroller:** Arduino Uno of Leonardo + case, USB-kabel en voorgeprogrammeerde software ({Download}`software<./media/fluorescentie-simple/ReadVoltageNew.ino>`)
 * **Afwerking:** stukje zwart ducktape
-* **Sample:** zelfklevend fosforescerend materiaal (accu folie) of glow-in-the-dark PLA.
+* **Sample:** glow-in-the-dark PLA of zelfklevend fosforescerend materiaal (accu folie)
 
 In de tabel staat hoe je de kabels moet aansluiten **van links naar rechts** t.o.v. de voorkant van het doosje (zie foto). **Let niet op de kleuren!**
 
@@ -428,7 +405,6 @@ Het schakelschema staat hieronder. De kleuren van de kabels zijn een voorbeeld -
 
 ```{figure} ./media/fluorescentie-simple/schema-nummer.jpeg
     :width: 700
-    :name: schema_nummer
     :align: left
 ```
 <br>
