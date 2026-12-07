@@ -36,11 +36,11 @@ Met dit experiment worden elektronen door grafiet geschoten. Hierbij treedt diff
 
 **[Fosforescentie experiment](fosforescentie.md)**
 <br>
-Met dit experiment wordt fosforescentie onderzocht en de halfwaardetijd bepaald van een aantal stoffen, door middel van het tellen van fotonen, die zichtbaar zijn als pulsen.
-
-**[Fosforescentie vereenvoudigd](fosforescentie-simple.md)**
-<br>
 Met dit experiment wordt fosforescentie onderzocht en de halfwaardetijd bepaald van een aantal stoffen, middels een eenvoudige opstelling.
+
+**[Fosforescentie 2e experiment](fosforescentie2.md)**
+<br>
+Met dit tweede experiment wordt fosforescentie onderzocht en de halfwaardetijd bepaald van een aantal stoffen, door middel van het tellen van fotonen, die zichtbaar zijn als pulsen.
 
 **[Franck en Hertz](frank.md)** 
 <br>
