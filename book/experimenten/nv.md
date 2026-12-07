@@ -80,7 +80,7 @@ We gebruiken een web-applet om de ruwe lichtintensiteit van de sensor (in willek
 
 1. Open de applet en geef de browser toestemming om verbinding te maken met de USB-poort van de Arduino.
 2. De continue meting begint meteen te lopen.
-3. **Opwarmtijd:** Laat de opstelling even aan staan (idealiter **5 minuten**) voordat je start met je echte metingen. Zowel de laser als de lichtsensor moeten eerst opwarmen en stabiliseren; in het begin zul je in de grafiek zien dat het signaal steeds blijft stijgen.
+3. **Opwarmtijd:** Laat de opstelling even aan staan (idealiter enkele minuten) voordat je start met je echte metingen. Zowel de laser als de lichtsensor moeten eerst opwarmen en stabiliseren; in het begin zul je in de grafiek zien dat het signaal steeds blijft stijgen.
 4. In de bovenste grafiek zie je de ruwe data van de sensor, in de onderste de gefilterde data (ppm = parts-per-million).
 5. Druk op "Zet Nulpunt" (zet een nieuwe stabiele waarde als 0 ppm voor de onderste grafiek).
 6. Refresh de grafieken na de opwarmtijd (druk op de "Refresh" naast de grafieken).
