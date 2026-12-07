@@ -1,4 +1,4 @@
-# Fosforescentie
+# Fosforescentie 2
 
 ## Inleiding
 In dit experiment wordt onderzocht hoe fosforescentie werkt en wordt de halfwaardetijd van diverse fosforescerende stoffen bepaald. Bij fosforescentie blijft, in tegenstelling tot bij fluorescentie, een materiaal vrij lang nagloeien.

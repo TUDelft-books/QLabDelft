@@ -1,4 +1,4 @@
-# Fosforescentie vereenvoudigd
+# Fosforescentie 1
 practicumhandleiding
 
 ```{figure} ./media/fluorescentie-simple/doosje-open.jpeg
@@ -9,7 +9,7 @@ practicumhandleiding
 ## Inleiding
 In het kort werkt dit experiment als volgt: We plaatsen een fosforescerende materiaal in een doosje en belichten dit met UV licht. Vervolgens meten we met een foto-diode (fototransistor) en een Arduino elke tijdstap (0,2 (s)) de hoeveelheid licht en geven dit weer in een grafiek. Hieruit kunnen we de halfwaardetijd bepalen van het fosforescerende materiaal.
 <br>
-Bij fosforescentie blijft, in tegenstelling tot bij fluorescentie, een materiaal vrij lang nagloeien. Bij fluorescentie is dit nanosecondes, bij fosforescentie duurt dit millisecondes tot uren. Dit proces is eenvoudig(er) meetbaar. Waarom fosforescentie zoveel langer duurt, heeft te maken met *spin* en is te vinden in de theorie aan het einde.
+Bij fosforescentie blijft, in tegenstelling tot bij fluorescentie, een materiaal vrij lang nagloeien. Bij fluorescentie is dit nanoseconden, bij fosforescentie duurt dit millisecondes tot uren. Dit proces is eenvoudig(er) meetbaar. Waarom fosforescentie zoveel langer duurt, heeft te maken met *spin* en is te vinden in de theorie aan het einde.
 
 ### Leerdoelen
 * De leerling kan het verschil uitleggen tussen fluorescentie en fosforescentie, inclusief het begrip halfwaardetijd.
@@ -24,14 +24,13 @@ Bij fosforescentie blijft, in tegenstelling tot bij fluorescentie, een materiaal
 <img src="./media/fluorescentie-simple/doosje.jpeg" style="width: 50%;">
 <br>
 
-* Doosje (3D geprint), lichtdicht, met in het deksel 4x 1mm gaatje geboord. Download hier de 3D bestanden (STL): {Download}`software<./media/fluorescentie-simple/Small box with hinged lid -aangepast-versie-with-holes.stl>`
-* Fototransistor (Kingbright l-53p3c) (korte poot is collector, aangesloten op 5V, lange poot op AO)
-* Weerstand 470kOhm (aangesloten op A0 en GND).  (In A0 zitten dus 2 pootjes!).
-* UV led (mat, ander uiterlijk dan fototransistor ivm verwarring)
-* Dupont jumper cables M-F 20 of 30cm 4 stuks.
-* Arduino Uno of Leonardo + case en kabel De Arduino is vooraf geprogrammeerd. De Arduino code is hier eventueel te downloaden. {Download}`software<./media/fluorescentie-simple/ReadVoltageNew.ino>`
-* Stukje zwart ducktape
-* Fluorescerend materiaal (accufolie??)
+* Fosforescentiedoosje
+* Weerstand van $470\text{ k}\Omega$ (aangesloten op A0 en GND; in A0 zitten dus 2 pootjes!)
+* Aansluitkabels (4 stuks)
+* Arduino Uno of Leonardo + case en USB-kabel (vooraf geprogrammeerd)
+* Fosforescerend sample (qlab in glow-in-the-dark PLA)
+
+*(Voor docenten/TOA's: de volledige bouwinstructies, componentnummers en het 3D-printbestand staan onderaan in de sectie **Bouwbeschrijving**.)*
 
 **Sluit (zonodig) de 4 kabels van het doosje op de juiste manier aan. Vergeet daarbij niet de weerstand!**
 
@@ -48,14 +47,7 @@ Het schakelschema staat hieronder. De kleuren van de kabels zijn een voorbeeld -
 
 ```{figure} ./media/fluorescentie-simple/schema-nummer.jpeg
     :width: 700
-    :name: schema
-    :align: left
-```
-<br>
-
-```{figure} ./media/fluorescentie-simple/schema.png
-    :width: 700
-    :name: schema
+    :name: schema_nummer
     :align: left
 ```
 
@@ -63,60 +55,72 @@ Het schakelschema staat hieronder. De kleuren van de kabels zijn een voorbeeld -
 ## Meten
 Met de link hieronder wordt via javascript code in een webpagina de spanning die de Arduino meet weergegeven. De gemeten spanning is een maat voor de hoeveelheid licht die op de fototransistor valt. 
 
+<br>
+<a href="./media/fluorescentie-simple/measure-versie12.html" target="_blank">Open de webpagina om te meten</a>
+<br><br>
+
 1) Open het doosje door een beetje op de voorkant van de onderzijde te drukken en tegelijk de bovenkant omhoog te draaien naar achteren.
 2) Bekijk de binnenkant: Beneden bevindt zich fosforescerend, zelfklevend papier. Aan de binnenkant van de deksel bevinden zich links een matte UVled en rechts de fototransistor.
 3) Sluit het doosje.
 4) Sluit de USB poort aan. 
-5) Open onderstaande link met een **Chrome** of Edge browser en 
+5) Open bovenstaande link met een **Chrome** of Edge browser en 
 6) Druk op **"Verbinden"** om de verbinding te maken met de Arduino en geef de USB poort toestemming.  
 7) De meting begint vanzelf. Als de doos dicht is, is de spanning laag (bijna 0V), als de doos open is dan is de spanning hoog (bijna 5V). Probeer maar.
 8) Sluit de doos, stel de meettijd in op 30 seconden en druk op **"UV aan & start meeting"**. De UV lamp in de doos schijnt standaard 5 seconden op het sample. 
 9) Na 5 seconden reset de grafiek en meet hij verder en stopt vanzelf aan het einde van de meettijd.
 10) Lees de halfwaardetijd op minstens 2 verschillende plaatsen zo nauwkeurig mogelijk af en noteer deze ergens. Bij voorbeeld aan het begin en vanaf 3 seconden oid. Is dit hetzelfde?
-11) Druk op de Halfwaardetijd-fit knop. Herken je de functie? De B staat voor achtergrond. Het programma probeert een fit te maken, maar deze is niet erg goed. 
-12) Probeer nu met de Handmatige halfwaardecurve knop een betere fit te krijgen:
-13) Druk op de Handmatige halfwaardecurve knop en stel met de schuiven de achtergrond in en ook $I_0$. Probeer vervolgens met de laatste schuif de fit zo goed mogelijk passen te krijgen. (Als de grafiek raar zoomt kun je dat herstellen door 2x op de halfwaardetijd-fit knop te drukken).
-14) Hoe groot is de best passende halfwaarde tijd? Komt die overeen met de waardes die je vond bij **10**?
-15) Zoals je hebt gemerkt is de fit niet geweldig passend. Probeer nu de Machtswet-fit eens...die past perfect! Meer hierover in de theorie. Noteer nu eerst de (fit-)variabelen.
-16) Doe nu een een langere meeting, van een minuut of langer: Wat valt je op aan de halfwaardetijd-fit als je de eerste 10 seconden negeert? 
-17) Herhaal het experiment eventueel met een andere sample.
-
-
-<br>
-<a href="./media/fluorescentie-simple/measure-versie12.html" target="_blank">Open measuring applet</a>
-<br><br>
+11) Herhaal de meting nog tweemaal. Zijn de resultaten reproduceerbaar?
+12) Druk op de Halfwaardetijd-fit knop. Herken je de functie? De B staat voor achtergrond. Het programma probeert een fit te maken, maar deze is niet erg goed. 
+13) Probeer nu met de Handmatige halfwaardecurve knop een betere fit te krijgen:
+14) Druk op de Handmatige halfwaardecurve knop en stel met de schuiven de achtergrond in en ook $I_0$. Probeer vervolgens met de laatste schuif de fit zo goed mogelijk passen te krijgen. (Als de grafiek raar zoomt kun je dat herstellen door 2x op de halfwaardetijd-fit knop te drukken).
+15) Hoe groot is de best passende halfwaarde tijd? Komt die overeen met de waardes die je vond bij **10**?
+16) Zoals je hebt gemerkt is de fit niet geweldig passend. Probeer nu de Machtswet-fit eens...die past perfect! Meer hierover in de theorie. Noteer nu eerst de (fit-)variabelen.
+17) Doe nu een een langere meeting, van een minuut of langer: Wat valt je op aan de halfwaardetijd-fit als je de eerste 10 seconden negeert? 
+18) Herhaal het experiment eventueel met een andere sample.
 
 Als alternatief is het ook mogelijk de html-pagina hieronder te downloaden en vervolgens te openen in een **Chrome** of Edge browser.
 {Download}`software<./media/fluorescentie-simple/measure-versie12.html>`
 
 ## Opdrachten
-Bestudeer de theorie als je dat nog niet gedaan hebt en beantwoord vervolgens de volgende vragen:
-1) Leg uit waarom het verval van glow-in-the-dark materiaal niet exponentieel is.
-2) Leg uit waarom men normaal gesproken onderzoek doet naar fosforescentie bij temperaturen waarbij stikstof vloeibaar is.
-3) Leg uit wat (je denkt dat) er gebeurt met de halfwaardetijd wanneer je je sample eerst heel erg warm maakt voordat je gaat meten.
-4) Onderzoek met het simulatiespel onderaan het kansproces en bepaal een aantal maal de (gemiddelde) halfwaarde"tijd" (aantal). 
+Bestudeer de theorie (onderaan) als je dat nog niet gedaan hebt en beantwoord vervolgens de volgende vragen:
+
+1) Is de halfwaardetijd tijdens fosforescentie de hele tijd hetzelfde? Kun je daarom spreken van één halfwaardetijd bij fosforescentie?
+2) Leg uit wat (je denkt dat) er gebeurt met de halfwaardetijd wanneer je je sample eerst heel erg warm maakt voordat je gaat meten.
+3) Leg uit waarom men normaal gesproken onderzoek doet naar fosforescentie bij temperaturen waarbij stikstof vloeibaar is.
+4) Leg uit of je denkt dat temperatuurinvloed bij radioactieve stoffen anders is.
+
+Lees de theorie *"Waarom welk verband"* en vervolgens *"Simulatiespel van het fosforescentie-vervalmodel"*. Speel de simulatie een aantal maal en beantwoord daarna de volgende vragen:
+
+5) Wat is telkens de halfwaarde"tijd" / het halfwaarde"aantal"?
+6) Waarom is niet de halfwaardetijd-fit (exponentiële fit), maar juist de machtswet-fit de beste wiskundige beschrijving van het vervalproces van fosforescentie?
+
+*Als je tijd over hebt:*
+7) Bereken met behulp van de theorie onderaan (*Rekenen met de machtswet*) de eerste halfwaardetijd van jouw eigen machtswet-fit.
 
 ## Theoretische achtergrond
 ### Waarom fosforescentie langer duurt dan fluorescentie
-Fluorescentie wordt uitgebreid behandeld in de NLT-module **Quantum Ready!**. Hieronder zie je een fluorescentie-energiediagram uit deze module. Een foton brengt een molecuul in de aangeslagen toestand: Het elektron komt in een hoger energieniveau. Vervolgens komt er wat energie vrij *Q* via een stralingsvrije overgang. Tenslotte valt het elektron terug naar de grondtoestand onder het uitzenden van een foton (met minder energie en dus een andere kleur dan het oorspronkelijke foton). Dit is over het algemeen een proces dat nanosecondes duurt. 
+Fluorescentie wordt uitgebreid behandeld in de NLT-module **Quantum Ready!**. Hieronder zie je een fluorescentie-energiediagram uit deze module. Een foton brengt een molecuul in de aangeslagen toestand: het elektron komt in een hoger energieniveau. Vervolgens komt er wat energie vrij ($Q$) via een stralingsvrije overgang. Tenslotte valt het elektron terug naar de grondtoestand onder het uitzenden van een foton (met minder energie en dus een andere kleur dan het oorspronkelijke foton). Dit is over het algemeen een proces dat nanoseconden duurt.
 
 ```{figure} ./media/fluorescentie-simple/energiediagram1.png
     :width: 400
     :name: energiediagram
     :align: center 
 Uit de NLT-module Quantum Ready
-``` 
-Bij fosforescentie gebeurt iets vergelijkbaars, echter dit proces duurt milisecondes tot uren. Hieronder staat het energiediagram (ook wel Jablonski diagram genoemd) weergegeven, wat daaronder verder wordt toegelicht. 
+```
+
+Bij fosforescentie gebeurt iets vergelijkbaars, maar dit proces duurt milliseconden tot uren. Hieronder staat het energiediagram (ook wel Jablonski-diagram genoemd) weergegeven, dat daaronder verder wordt toegelicht.
 
 ```{figure} ./media/fluorescentie/Jablonski.png
     :width: 400
     :name: Jablonski
     :align: center 
 By Curtis Mobley, from: https://www.oceanopticsbook.info/view/scattering/level-2/theory-fluorescence-and-phosphorescence
-``` 
+```
 
-Een foton brengt een molecuul in de aangeslagen toestand, waarbij een elektron in een hoger energie niveau komt. 
-Het elektron zat in de grondtoestand in gepaarde toestand: Het ene elektron had een spin-up, het andere spin-down. Dit noemen we een singlet toestand $S_0$. (Het spin-impulsmoment is hierbij nul). Als het ene elektron in een hoger niveau komt, blijft zijn spin behouden/ hetzelfde ($S_1$). Via een intersystem-crossing waarbij wat energie vrij komt, komt het elektron in een triplet toestand $T_1$ terecht, maar dan is de spin van het elektron geflipt! (Het kostte wat energie om he te flippen, maar die kwam vrij). Wanneer het elektron nu wil terugkeren naar de grondtoestand $S_0$ is er een probleem: Hij heeft dezelfde spin als het oorspronkelijk gepaarde elektron. Dit is in strijd is met het *Pauli‑uitsluitingsprincipe*. We noemen dit daarom een **verboden overgang**. Het elektron moet wachten tot het voldoende energie heeft om de spinflip te maken, voordat het kan terugvallen naar de grondtoestand $S_0$. (Deze energie kan niet uit een foton komen, maar komt uit de spin-baan koppeling.) Dit "wachten" op de spinflip zorgt ervoor dat fosforescentie zolang kan bestaan.
+Een foton brengt een molecuul in de aangeslagen toestand, waarbij een elektron in een hoger energieniveau komt.
+Het elektron zat in de grondtoestand in gepaarde toestand: het ene elektron had een spin-up, het andere een spin-down. Dit noemen we een singlettoestand $S_0$ (het totale spin-impulsmoment is hierbij nul). Als één elektron in een hoger niveau komt, blijft zijn spin in eerste instantie behouden ($S_1$). Via een *intersystem crossing* – waarbij het energieverschil stralingsvrij vrijkomt als warmte/roostertrillingen – kan het elektron in een lager gelegen triplettoestand $T_1$ terechtkomen, waarbij de spin van het elektron is geflipt.
+
+Wanneer het elektron vanuit $T_1$ terug wil keren naar de grondtoestand $S_0$, is er een probleem: het heeft nu dezelfde spin als het achtergebleven elektron in $S_0$. Twee elektronen met dezelfde spin in dezelfde toestand is in strijd met het *Pauli-uitsluitingsprincipe*. We noemen deze overgang daarom een **verboden overgang**. De kans dat het elektron via een spinflip (mogelijk gemaakt door spin-baankoppeling) toch terugvalt, is daardoor extreem klein. Dit lange "wachten" op de spinflip (en in halfgeleiders het ontsnappen uit energievallen) zorgt ervoor dat fosforescentie zo lang kan aanhouden.
 
 ### Waarom welk verband
 Het terugvallen van aangeslagen elektronen en daarbij het vrijkomen van fotonen is een kansproces. We verwachten daarom een afnemend exponentieel verband, waarbij 50% van de fotonen is teruggevallen bij de fosforescentie-halfwaardetijd van het molecuul. 
@@ -131,16 +135,16 @@ In de link is een simulatiespel te vinden met als doel het kansproces te demonst
 <br><br>
 <a href="./media/fluorescentie-simple/spel_perfect4.html" target="_blank">open de simulatie</a>
 <br><br>
+
 #### Speluitleg
 * Er zijn 30 aangeslagen elektronen en 30 gaten om naar terug te keren.
-* Er wordt gegooid met twee 30 kantige dobbelstenen: De ene dobbelsteen definieert het precieze aangeslagen elektron dat mag recombineren met een gat (bijvoorbeeld het 12e elektron mag vertrekken). De andere dobbelsteen definieert het gat waarnaar het elektron mag terugkeren (bijvoorbeeld het 28e gat). Aan beide voorwaarden moet voldaan worden voor een geslaagde recombinatie. 
-* Druk op "Gooi" en je kunt handmatig gooien.
-* Druk op "Auto" en de computer gooit voor jou.
-* Druk op "Stop Auto" als "Auto" te lang doorgaat.
-* Druk op "Machtswetfit" om een machtswet te fitten. Vergelijk dit met "Exponentiële fit".
-* Druk "Reset"
-* Probeer nu de infinity of ∞‑modus. Nu heeft de grondtoestand oneindig veel plek en wordt er gegooid met 1 dobbelsteen. Probeer weer de "Machtswetfit" en de "Exponentiële fit". Welke past nu het best en waarom?
-
+* Er wordt gegooid met twee 30-kantige dobbelstenen: de ene dobbelsteen bepaalt het aangeslagen elektron dat mag recombineren (bijvoorbeeld het 12e elektron). De andere dobbelsteen bepaalt het gat waarnaar het elektron mag terugkeren (bijvoorbeeld het 28e gat). Aan beide voorwaarden moet voldaan worden voor een geslaagde recombinatie.
+* Druk op **"Gooi"** om handmatig te gooien, of op **"Auto"** om de computer voor jou te laten gooien (en op **"Stop Auto"** als het te lang doorgaat).
+* Druk op **"Machtswetfit"** om een eerste-orde machtswet op het aantal deeltjes te fitten, en vergelijk dit met **"Exponentiële fit"**. *(Let op: bij een eerste-orde machtswet voor het aantal deeltjes hoort een tweede-orde machtswet voor de lichtintensiteit – denk aan radioactiviteit: de activiteit is de afgeleide van het aantal deeltjes naar de tijd.)*
+* Druk op **"Reset"**.
+* Zet nu de **$\infty$-modus** aan. In deze modus heeft de grondtoestand oneindig veel plek en wordt er nog maar met 1 dobbelsteen gegooid.
+* Gooi opnieuw (**"Auto"**) en probeer beide fits. Welke past nu het best en waarom?
+* Herhaal de vorige 3 stappen nog een paar keer. Wat is je conclusie?
 
 
 ## Extra
@@ -397,6 +401,44 @@ Wil je de halfwaardetijd uit de machtswet laten berekenen door de computer, gebr
 <br>
 <a href="./media/fluorescentie-simple/halfwaardetijd.html" target="_blank">Open calculating applet</a>
 <br><br>
+
+
+## Bouwbeschrijving
+Wil je de opstelling zelf bouwen voor in de klas? Hieronder staan de volledige onderdelen en bestanden:
+
+* **Doosje (3D-geprint):** lichtdicht, met in het deksel $4 \times 1\text{ mm}$ gaatjes geboord. Download hier het 3D-bestand (STL): {Download}`software<./media/fluorescentie-simple/Small box with hinged lid -aangepast-versie-with-holes.stl>`
+* **Fototransistor:** Kingbright L-53P3C (korte poot is collector, aangesloten op 5V; lange poot op A0)
+* **Weerstand:** $470\text{ k}\Omega$ (aangesloten op A0 en GND)
+* **UV-led:** mat (ander uiterlijk dan de fototransistor ter voorkoming van verwarring)
+* **Kabels:** Dupont jumper cables M-F, 20 of 30 cm, 4 stuks
+* **Microcontroller:** Arduino Uno of Leonardo + case, USB-kabel en voorgeprogrammeerde software ({Download}`software<./media/fluorescentie-simple/ReadVoltageNew.ino>`)
+* **Afwerking:** stukje zwart ducktape
+* **Sample:** zelfklevend fosforescerend materiaal (accu folie) of glow-in-the-dark PLA.
+
+In de tabel staat hoe je de kabels moet aansluiten **van links naar rechts** t.o.v. de voorkant van het doosje (zie foto). **Let niet op de kleuren!**
+
+<img src="./media/fluorescentie-simple/doosje-kabels.jpeg" style="width: 50%;">
+<br>
+
+| doosje | 1 | 2 | 3 | 4 |
+|-----|-----|-----|-----|-----|
+| Arduino | GND | 6~ | 5V | A0 |
+
+Het schakelschema staat hieronder. De kleuren van de kabels zijn een voorbeeld - bij je doosje **zijn de kleuren anders!**
+
+```{figure} ./media/fluorescentie-simple/schema-nummer.jpeg
+    :width: 700
+    :name: schema_nummer
+    :align: left
+```
+<br>
+
+```{figure} ./media/fluorescentie-simple/schema.png
+    :width: 700
+    :name: schema
+    :align: left
+```
+
 
 
 ## Bronnen
