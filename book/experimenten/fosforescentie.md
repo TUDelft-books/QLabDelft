@@ -1,4 +1,4 @@
-# Fosforescentie 1
+# Fosforescentie
 practicumhandleiding
 
 ```{figure} ./media/fluorescentie-simple/doosje-open.jpeg
@@ -89,13 +89,13 @@ Bestudeer de theorie (onderaan) als je dat nog niet gedaan hebt en beantwoord ve
 3) Leg uit waarom men normaal gesproken onderzoek doet naar fosforescentie bij temperaturen waarbij stikstof vloeibaar is.
 4) Leg uit of je denkt dat temperatuurinvloed bij radioactieve stoffen anders is.
 
-Lees de theorie *"Waarom welk verband"* en vervolgens *"Simulatiespel van het fosforescentie-vervalmodel"*. Speel de simulatie een aantal maal en beantwoord daarna de volgende vragen:
+> Lees de theorie *"Waarom welk verband"* en vervolgens *"Simulatiespel van het fosforescentie-vervalmodel"*. Speel de simulatie een aantal maal en beantwoord daarna de volgende vragen:
 
 5) Wat is telkens de halfwaarde"tijd" / het halfwaarde"aantal"?
 6) Waarom is niet de halfwaardetijd-fit (exponentiële fit), maar juist de machtswet-fit de beste wiskundige beschrijving van het vervalproces van fosforescentie?
 
 *Als je tijd over hebt:*
-7) Bereken met behulp van de theorie onderaan (*Rekenen met de machtswet*) de eerste halfwaardetijd van jouw eigen machtswet-fit.
+7) Bereken met behulp van de extra theorie onderaan (*Rekenen met de machtswet*) de eerste halfwaardetijd van jouw eigen machtswet-fit.
 
 ## Theoretische achtergrond
 ### Waarom fosforescentie langer duurt dan fluorescentie
