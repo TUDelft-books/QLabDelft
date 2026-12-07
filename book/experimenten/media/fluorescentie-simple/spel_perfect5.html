@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fosforescentie Verval Model</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [["$","$"],["\\(","\\)"]] } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f4f6f8;
+      color: #222;
+      margin: 20px;
+    }
+    h1 { margin-bottom: 6px; }
+    .subtitle {
+      text-align: center;
+      max-width: 760px;
+      margin-top: 0;
+      color: #444;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+    .status-text {
+      font-weight: bold;
+      margin-top: 14px;
+      margin-bottom: 4px;
+    }
+
+    .row-wrapper {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 760px;
+    }
+
+    /* Boards Layout */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(10, 34px);
+      gap: 5px;
+      margin: 8px 0;
+      transition: all 0.3s ease;
+    }
+
+    /* Reservoir Grid voor Infinity Modus (300 vakjes: 30 x 10) */
+    .board.infinity-grid {
+      grid-template-columns: repeat(30, 1fr);
+      gap: 3px;
+      width: 100%;
+      max-width: 610px;
+      padding: 10px;
+      background: linear-gradient(180deg, #e6ffe6 0%, #c2f0c2 100%);
+      border: 1px solid #77cc77;
+      border-radius: 8px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.06), 0 4px 10px rgba(0,128,0,0.1);
+    }
+
+    .square {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border: 1px solid #444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      box-sizing: border-box;
+      background: #fff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .square-num {
+      position: absolute;
+      top: 1px;
+      left: 3px;
+      font-size: 8px;
+      color: rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .square-inf {
+      aspect-ratio: 1;
+      border: 1px solid #88cc88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #ffffff;
+      box-sizing: border-box;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .row-h { background: #ffd6d6; }
+    .row-l { background: #d6ffd6; }
+
+    /* Highlighting bij worpen */
+    .highlight-hit {
+      outline: 3px solid #16a34a;
+      box-shadow: 0 0 10px rgba(22, 163, 74, 0.65);
+      transform: scale(1.1);
+      z-index: 3;
+    }
+    .highlight-miss {
+      outline: 3px solid #dc2626;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.6);
+      transform: scale(1.08);
+      z-index: 3;
+    }
+    .highlight-warn {
+      outline: 3px solid #d97706;
+      box-shadow: 0 0 8px rgba(217, 119, 6, 0.55);
+      transform: scale(1.06);
+      z-index: 3;
+    }
+
+    .coin {
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle at 35% 35%, #666, #222);
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    }
+    .coin-inf {
+      width: 100%;
+      height: 100%;
+      background: #008000;
+      border-radius: 50%;
+      box-shadow: 0 0 4px #00cc00;
+    }
+    @keyframes coinPop {
+      0%   { transform: scale(0.2); opacity: 0.3; }
+      70%  { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .coin-pop {
+      animation: coinPop 0.28s ease-out;
+    }
+
+    /* 30-zijdige dobbelsteen styling & animatie */
+    .die-container {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: opacity 0.25s ease;
+    }
+    .die-container.infinity-disabled {
+      opacity: 0.72;
+    }
+    .d30-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.2));
+      transform-origin: 50% 50%;
+    }
+
+    @keyframes rollDie {
+      0%   { transform: rotate(0deg) scale(1); }
+      20%  { transform: rotate(-120deg) scale(0.8); }
+      55%  { transform: rotate(105deg) scale(1.12); }
+      80%  { transform: rotate(-18deg) scale(0.96); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    @keyframes pulseDie {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.08) rotate(12deg); }
+      100% { transform: scale(1); }
+    }
+    .d30-svg.rolling {
+      animation: rollDie 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .d30-svg.pulsing {
+      animation: pulseDie 0.11s ease-out;
+    }
+
+    .die-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+    .die-label {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .die-h .die-label { color: #700000; }
+    .die-l .die-label { color: #004d00; }
+
+    .die-value {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.05;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.85);
+    }
+    .die-h .die-value { color: #800000; }
+    .die-l .die-value { color: #005500; }
+
+    /* Feedback & Controls */
+    #throw-feedback {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: #e9ecef;
+      color: #333;
+      text-align: center;
+    }
+    #throw-feedback.fb-hit { background: #dcfce7; color: #166534; }
+    #throw-feedback.fb-miss { background: #fee2e2; color: #991b1b; }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      max-width: 760px;
+      margin-top: 12px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      padding: 7px 13px;
+      cursor: pointer;
+      border-radius: 5px;
+      border: 1px solid #888;
+      background: #fff;
+      font-weight: bold;
+      font-size: 13px;
+      transition: background 0.15s ease;
+    }
+    button:hover:not(:disabled) { background: #e2e8f0; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .toggle-on { background: #1e293b; color: #fff; border-color: #1e293b; }
+    .toggle-on:hover:not(:disabled) { background: #334155; }
+
+    .fit-results {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+      width: 100%;
+      font-size: 14px;
+    }
+    .fit-badge-power { color: #1d4ed8; font-weight: 600; }
+    .fit-badge-exp { color: #15803d; font-weight: 600; }
+
+    .formulas {
+      font-size: 13px;
+      color: #444;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .stats-bar {
+      font-weight: bold;
+      font-size: 14px;
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    #chart-container {
+      width: 100%;
+      max-width: 760px;
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 16px;
+      box-sizing: border-box;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Fosforescentie Verval Model</h1>
+  <p class="subtitle">
+    Simulatie van terugvallende elektronen van de aangeslagen toestand (H) naar de grondtoestand (L) met twee 30-zijdige dobbelstenen [Malgieri, 2018].<br>
+    Vergelijk <strong>machtswet-verval</strong> (normaal: 2 dobbelstenen) met <strong>exponentieel verval</strong> (∞‑modus: oneindig veel plekken in L, 1 dobbelsteen).
+  </p>
+
+  <!-- H -->
+  <div class="status-text">Aangeslagen toestand (H) — 30 plekken</div>
+  <div class="row-wrapper">
+    <div id="board-h" class="board"></div>
+    <div class="die-container die-h" title="30-zijdige dobbelsteen voor aangeslagen toestand H">
+      <!-- 10-hoekige projectie van een 30-zijdige dobbelsteen (romboëdrisch triacontaëder) -->
+      <svg id="svg-die-h" viewBox="0 0 100 100" class="d30-svg">
+        <polygon points="50,4 77,13 94,36 94,64 77,87 50,96 23,87 6,64 6,36 23,13" fill="#ffcccc" stroke="#b30000" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="50,24 72,38 50,52 28,38" fill="#ffe6e6" stroke="#b30000" stroke-width="1.1"/>
+        <polygon points="50,52 72,38 72,64 50,78" fill="#ffb3b3" stroke="#b30000" stroke-width="1.1"/>
+        <polygon points="50,52 28,38 28,64 50,78" fill="#ff9999" stroke="#b30000" stroke-width="1.1"/>
+        <polygon points="50,4 77,13 72,38 50,24" fill="#ffd9d9" stroke="#b30000" stroke-width="1"/>
+        <polygon points="50,4 23,13 28,38 50,24" fill="#ffc2c2" stroke="#b30000" stroke-width="1"/>
+        <polygon points="77,13 94,36 94,64 72,64 72,38" fill="#ffadad" stroke="#b30000" stroke-width="1"/>
+        <polygon points="23,13 6,36 6,64 28,64 28,38" fill="#ff8f8f" stroke="#b30000" stroke-width="1"/>
+        <polygon points="72,64 94,64 77,87 50,96 50,78" fill="#ffa3a3" stroke="#b30000" stroke-width="1"/>
+        <polygon points="28,64 6,64 23,87 50,96 50,78" fill="#ff8585" stroke="#b30000" stroke-width="1"/>
+      </svg>
+      <div class="die-content">
+        <div class="die-label">d30 H</div>
+        <div id="dieH" class="die-value">–</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- L -->
+  <div class="status-text" id="label-l">Grondtoestand (L) — 30 plekken</div>
+  <div class="row-wrapper">
+    <div id="board-l" class="board"></div>
+    <div id="die-l-wrapper" class="die-container die-l" title="30-zijdige dobbelsteen voor grondtoestand L">
+      <svg id="svg-die-l" viewBox="0 0 100 100" class="d30-svg">
+        <polygon points="50,4 77,13 94,36 94,64 77,87 50,96 23,87 6,64 6,36 23,13" fill="#ccffcc" stroke="#007300" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="50,24 72,38 50,52 28,38" fill="#e6ffe6" stroke="#007300" stroke-width="1.1"/>
+        <polygon points="50,52 72,38 72,64 50,78" fill="#b3ffb3" stroke="#007300" stroke-width="1.1"/>
+        <polygon points="50,52 28,38 28,64 50,78" fill="#99ff99" stroke="#007300" stroke-width="1.1"/>
+        <polygon points="50,4 77,13 72,38 50,24" fill="#d9ffd9" stroke="#007300" stroke-width="1"/>
+        <polygon points="50,4 23,13 28,38 50,24" fill="#c2ffc2" stroke="#007300" stroke-width="1"/>
+        <polygon points="77,13 94,36 94,64 72,64 72,38" fill="#adffad" stroke="#007300" stroke-width="1"/>
+        <polygon points="23,13 6,36 6,64 28,64 28,38" fill="#8fff8f" stroke="#007300" stroke-width="1"/>
+        <polygon points="72,64 94,64 77,87 50,96 50,78" fill="#a3ffa3" stroke="#007300" stroke-width="1"/>
+        <polygon points="28,64 6,64 23,87 50,96 50,78" fill="#85ff85" stroke="#007300" stroke-width="1"/>
+      </svg>
+      <div class="die-content">
+        <div class="die-label">d30 L</div>
+        <div id="dieL" class="die-value">–</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="throw-feedback">Druk op <strong>Gooi</strong> (of spatiebalk) om te starten.</div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="btn-row">
+      <button id="throwBtn" onclick="manualThrow()">Gooi</button>
+      <button id="autoBtn" onclick="autoToggle()">Auto</button>
+      <button id="speedBtn" onclick="toggleSpeed()" title="Wissel tussen rustig en snel automatisch gooien">Snelheid: Normaal</button>
+      <button onclick="resetGame()">Reset</button>
+      <button onclick="fitReciprocalPlot()">Machtswet-fit</button>
+      <button onclick="fitExponentialPlot()">Exponentiële fit</button>
+      <button id="infBtn" onclick="toggleInfinity()" title="1e‑orde verval: alleen H‑dobbelsteen (reset het spel)">∞‑modus</button>
+    </div>
+
+    <div class="fit-results">
+      <div id="fit-info-power" class="fit-badge-power"></div>
+      <div id="fit-info-exp" class="fit-badge-exp"></div>
+    </div>
+
+    <div class="formulas">
+      Machtswet (aantal deeltjes, $b=1$): $N_H(n)=\frac{a}{n+n_0}$ &nbsp;|&nbsp;
+      Exponentieel model (∞‑modus): $N_H(n)=N_0 e^{-kn}$
+    </div>
+
+    <div class="stats-bar" id="worp-info">
+      Worpen: 0 — Resterende elektronen: 30 | 1e halvering (≤15): – | 2e halvering (≤7): –
+    </div>
+  </div>
+
+  <div id="chart-container"><canvas id="decayChart"></canvas></div>
+
+<script>
+/* ----------------------- DATA ----------------------- */
+const S = 30;
+let rowH = new Array(S).fill(true);
+let rowL = new Array(S).fill(false);
+let throwCount = 0;
+let history = [{ x: 0, y: S }];
+let chart;
+
+let firstHalfThrow = null;
+let secondHalfThrow = null;
+
+let autoRunning = false;
+let autoIntervalId = null;
+let fastMode = false;
+let isRolling = false;
+let infinityMode = false;
+
+/* ----------------------- UI ----------------------- */
+function createBoard() {
+  const bh = document.getElementById('board-h');
+  const bl = document.getElementById('board-l');
+  const labelL = document.getElementById('label-l');
+  const dieLWrap = document.getElementById('die-l-wrapper');
+  bh.innerHTML = '';
+  bl.innerHTML = '';
+
+  for (let i = 0; i < S; i++) {
+    bh.innerHTML += `<div id="h-${i}" class="square row-h" title="Plek ${i + 1}"><span class="square-num">${i + 1}</span>${rowH[i] ? '<div class="coin"></div>' : ''}</div>`;
+  }
+
+  if (infinityMode) {
+    bl.classList.add('infinity-grid');
+    labelL.innerText = "Grondtoestand (L) — Oneindig reservoir";
+    dieLWrap.classList.add('infinity-disabled');
+  } else {
+    bl.classList.remove('infinity-grid');
+    labelL.innerText = "Grondtoestand (L) — 30 plekken";
+    dieLWrap.classList.remove('infinity-disabled');
+  }
+
+  const squareClass = infinityMode ? 'square-inf' : 'square row-l';
+  const coinClass = infinityMode ? 'coin-inf' : 'coin';
+
+  for (let i = 0; i < rowL.length; i++) {
+    const numSpan = infinityMode ? '' : `<span class="square-num">${i + 1}</span>`;
+    bl.innerHTML += `<div id="l-${i}" class="${squareClass}" title="Gat ${i + 1}">${numSpan}${rowL[i] ? `<div class="${coinClass}"></div>` : ''}</div>`;
+  }
+
+  document.getElementById('dieH').textContent = '–';
+  document.getElementById('dieL').textContent = infinityMode ? '∞' : '–';
+}
+
+function clearHighlights() {
+  document.querySelectorAll('.highlight-hit, .highlight-miss, .highlight-warn').forEach(el => {
+    el.classList.remove('highlight-hit', 'highlight-miss', 'highlight-warn');
+  });
+}
+
+function updateUI(lastHitL = -1) {
+  for (let i = 0; i < S; i++) {
+    const el = document.getElementById(`h-${i}`);
+    if (el) {
+      el.innerHTML = `<span class="square-num">${i + 1}</span>${rowH[i] ? '<div class="coin"></div>' : ''}`;
+    }
+  }
+  const coinClass = infinityMode ? 'coin-inf' : 'coin';
+  for (let i = 0; i < rowL.length; i++) {
+    const el = document.getElementById(`l-${i}`);
+    if (el) {
+      const numSpan = infinityMode ? '' : `<span class="square-num">${i + 1}</span>`;
+      const popClass = (i === lastHitL) ? ' coin-pop' : '';
+      el.innerHTML = `${numSpan}${rowL[i] ? `<div class="${coinClass}${popClass}"></div>` : ''}`;
+    }
+  }
+
+  const remaining = rowH.filter(x => x).length;
+  if (firstHalfThrow === null && remaining <= 15) firstHalfThrow = throwCount;
+  if (secondHalfThrow === null && remaining <= 7) secondHalfThrow = throwCount;
+
+  const h1Text = firstHalfThrow !== null ? `worp ${firstHalfThrow}` : '–';
+  const h2Text = secondHalfThrow !== null ? `worp ${secondHalfThrow}` : '–';
+
+  document.getElementById('worp-info').innerText =
+    `Worpen: ${throwCount} — Resterende elektronen: ${remaining} | 1e halvering (≤15): ${h1Text} | 2e halvering (≤7): ${h2Text}`;
+
+  chart.data.datasets[0].data = history;
+  chart.update('none');
+}
+
+/* ----------------------- HELPERS ----------------------- */
+function randomFreeL() {
+  const free = [];
+  for (let i = 0; i < rowL.length; i++) if (!rowL[i]) free.push(i);
+  if (free.length === 0) return -1;
+  return free[Math.floor(Math.random() * free.length)];
+}
+
+function setFeedback(text, type) {
+  const fb = document.getElementById('throw-feedback');
+  fb.innerHTML = text;
+  fb.className = '';
+  if (type === 'hit') fb.classList.add('fb-hit');
+  if (type === 'miss') fb.classList.add('fb-miss');
+}
+
+/* ----------------------- DOBBELSTEEN ANIMATIE ----------------------- */
+function animateRoll(finalH, finalL, onComplete) {
+  isRolling = true;
+  document.getElementById('throwBtn').disabled = true;
+
+  const svgH = document.getElementById('svg-die-h');
+  const svgL = document.getElementById('svg-die-l');
+  const valH = document.getElementById('dieH');
+  const valL = document.getElementById('dieL');
+
+  svgH.classList.remove('rolling', 'pulsing');
+  void svgH.offsetWidth;
+  svgH.classList.add('rolling');
+
+  if (!infinityMode) {
+    svgL.classList.remove('rolling', 'pulsing');
+    void svgL.offsetWidth;
+    svgL.classList.add('rolling');
+  }
+
+  let ticks = 0;
+  const maxTicks = 6;
+  const timer = setInterval(() => {
+    ticks++;
+    if (ticks < maxTicks) {
+      valH.textContent = Math.floor(Math.random() * S) + 1;
+      if (!infinityMode) {
+        valL.textContent = Math.floor(Math.random() * S) + 1;
+      }
+    } else {
+      clearInterval(timer);
+      valH.textContent = finalH;
+      valL.textContent = infinityMode ? '∞' : finalL;
+      isRolling = false;
+      if (!autoRunning) {
+        document.getElementById('throwBtn').disabled = false;
+      }
+      onComplete();
+    }
+  }, 45);
+}
+
+/* ----------------------- SPELLOGICA ----------------------- */
+function resolveTurn(r, w) {
+  clearHighlights();
+  throwCount++;
+
+  const elH = document.getElementById(`h-${r}`);
+  const elL = document.getElementById(`l-${w}`);
+  let landedL = -1;
+
+  if (infinityMode) {
+    if (rowH[r]) {
+      rowH[r] = false;
+      const Lspot = randomFreeL();
+      if (Lspot !== -1) {
+        rowL[Lspot] = true;
+        landedL = Lspot;
+      }
+      updateUI(landedL);
+      if (elH) elH.classList.add('highlight-hit');
+      const newElL = document.getElementById(`l-${landedL}`);
+      if (newElL) newElL.classList.add('highlight-hit');
+      setFeedback(`Raak! Elektron op plek ${r + 1} valt terug naar het reservoir.`, 'hit');
+    } else {
+      updateUI();
+      if (elH) elH.classList.add('highlight-miss');
+      setFeedback(`Mis: plek ${r + 1} in H is al leeg.`, 'miss');
+    }
+  } else {
+    if (rowH[r] && !rowL[w]) {
+      rowH[r] = false;
+      rowL[w] = true;
+      landedL = w;
+      updateUI(landedL);
+      if (elH) elH.classList.add('highlight-hit');
+      if (elL) elL.classList.add('highlight-hit');
+      setFeedback(`Raak! Elektron ${r + 1} (H) recombineert met gat ${w + 1} (L).`, 'hit');
+    } else if (!rowH[r]) {
+      updateUI();
+      if (elH) elH.classList.add('highlight-miss');
+      if (elL) elL.classList.add('highlight-warn');
+      setFeedback(`Mis: plek ${r + 1} in H is al leeg (gat ${w + 1} in L deed er niet meer toe).`, 'miss');
+    } else {
+      updateUI();
+      if (elH) elH.classList.add('highlight-warn');
+      if (elL) elL.classList.add('highlight-miss');
+      setFeedback(`Mis: elektron ${r + 1} is aanwezig, maar gat ${w + 1} in L is al bezet.`, 'miss');
+    }
+  }
+
+  history.push({ x: throwCount, y: rowH.filter(x => x).length });
+  chart.data.datasets[0].data = history;
+  chart.update('none');
+}
+
+function manualThrow() {
+  if (isRolling || autoRunning) return;
+  if (rowH.every(x => !x)) {
+    setFeedback('Alle 30 elektronen zijn teruggevallen! Klik op <strong>Reset</strong> voor een nieuwe meting.', '');
+    return;
+  }
+
+  const r = Math.floor(Math.random() * S);
+  const w = Math.floor(Math.random() * S);
+
+  animateRoll(r + 1, w + 1, () => {
+    resolveTurn(r, w);
+  });
+}
+
+function fastTurn() {
+  if (rowH.every(x => !x)) return;
+  const r = Math.floor(Math.random() * S);
+  const w = Math.floor(Math.random() * S);
+
+  document.getElementById('dieH').textContent = r + 1;
+  document.getElementById('dieL').textContent = infinityMode ? '∞' : (w + 1);
+
+  if (!fastMode) {
+    const svgH = document.getElementById('svg-die-h');
+    const svgL = document.getElementById('svg-die-l');
+    svgH.classList.remove('rolling', 'pulsing');
+    void svgH.offsetWidth;
+    svgH.classList.add('pulsing');
+    if (!infinityMode) {
+      svgL.classList.remove('rolling', 'pulsing');
+      void svgL.offsetWidth;
+      svgL.classList.add('pulsing');
+    }
+  }
+
+  resolveTurn(r, w);
+}
+
+/* ----------------------- MODUS & SNELHEID ----------------------- */
+function resetStateForCurrentMode() {
+  if (autoIntervalId) {
+    clearInterval(autoIntervalId);
+    autoIntervalId = null;
+  }
+  autoRunning = false;
+  isRolling = false;
+  document.getElementById('autoBtn').textContent = 'Auto';
+  document.getElementById('throwBtn').disabled = false;
+
+  rowH = new Array(S).fill(true);
+  rowL = new Array(infinityMode ? 300 : S).fill(false);
+  throwCount = 0;
+  firstHalfThrow = null;
+  secondHalfThrow = null;
+  history = [{ x: 0, y: S }];
+
+  document.getElementById('fit-info-power').innerText = '';
+  document.getElementById('fit-info-exp').innerText = '';
+
+  if (chart.data.datasets.length > 1) {
+    chart.data.datasets.splice(1);
+  }
+
+  clearHighlights();
+  createBoard();
+  updateUI();
+}
+
+function toggleInfinity() {
+  infinityMode = !infinityMode;
+  const b = document.getElementById('infBtn');
+  b.classList.toggle('toggle-on', infinityMode);
+  b.textContent = infinityMode ? '∞‑modus (aan)' : '∞‑modus';
+
+  resetStateForCurrentMode();
+  setFeedback(
+    infinityMode
+      ? 'Spel gereset in <strong>∞‑modus</strong>: elk vrijgekomen elektron vindt altijd een lege plek in L (1 dobbelsteen).'
+      : 'Spel gereset in <strong>normale modus</strong>: L heeft 30 beperkte plekken (2 dobbelstenen).',
+    ''
+  );
+}
+
+function toggleSpeed() {
+  fastMode = !fastMode;
+  const btn = document.getElementById('speedBtn');
+  btn.textContent = fastMode ? 'Snelheid: Snel' : 'Snelheid: Normaal';
+  btn.classList.toggle('toggle-on', fastMode);
+
+  if (autoRunning) {
+    clearInterval(autoIntervalId);
+    startAutoInterval();
+  }
+}
+
+/* ----------------------- AUTO ----------------------- */
+function startAutoInterval() {
+  const intervalMs = fastMode ? 22 : 140;
+  autoIntervalId = setInterval(() => {
+    fastTurn();
+    if (rowH.every(x => !x)) {
+      clearInterval(autoIntervalId);
+      autoIntervalId = null;
+      autoRunning = false;
+      document.getElementById('autoBtn').textContent = 'Auto';
+      document.getElementById('throwBtn').disabled = false;
+      setFeedback(`Klaar! Alle elektronen zijn teruggevallen na ${throwCount} worpen.`, 'hit');
+    }
+  }, intervalMs);
+}
+
+function autoToggle() {
+  if (isRolling) return;
+  const btn = document.getElementById('autoBtn');
+  if (!autoRunning) {
+    if (rowH.every(x => !x)) {
+      setFeedback('Alle 30 elektronen zijn al teruggevallen! Klik op <strong>Reset</strong>.', '');
+      return;
+    }
+    autoRunning = true;
+    btn.textContent = 'Stop Auto';
+    document.getElementById('throwBtn').disabled = true;
+    startAutoInterval();
+  } else {
+    autoRunning = false;
+    btn.textContent = 'Auto';
+    document.getElementById('throwBtn').disabled = false;
+    if (autoIntervalId) clearInterval(autoIntervalId);
+  }
+}
+
+/* ----------------------- RESET ----------------------- */
+function resetGame() {
+  resetStateForCurrentMode();
+  setFeedback('Spel gereset. Druk op <strong>Gooi</strong> (of spatiebalk) om te starten.', '');
+}
+
+/* ----------------------- FITS (beide op originele y-schaal) ----------------------- */
+function fitReciprocal(points) {
+  const valid = points.filter(p => p.y > 0);
+  if (valid.length < 3) return { ok: false, msg: 'Te weinig meetpunten' };
+  const x = valid.map(p => p.x);
+  const y = valid.map(p => p.y);
+
+  const maxX = Math.max(...x);
+  const t0Max = Math.max(5, 0.8 * maxX);
+  const N = 150;
+  const mean = y.reduce((s, v) => s + v, 0) / y.length;
+  const sst = y.reduce((s, v) => s + (v - mean) * (v - mean), 0);
+
+  function score(t0) {
+    let sum_yu = 0, sum_u2 = 0;
+    for (let i = 0; i < x.length; i++) {
+      const u = 1 / (x[i] + t0);
+      sum_yu += y[i] * u;
+      sum_u2 += u * u;
+    }
+    if (sum_u2 <= 0) return { a: NaN, sse: Infinity, r2: NaN };
+    const a = sum_yu / sum_u2;
+    let sse = 0;
+    for (let i = 0; i < x.length; i++) {
+      const pred = a / (x[i] + t0);
+      const e = y[i] - pred;
+      sse += e * e;
+    }
+    const r2 = (sst > 0) ? (1 - sse / sst) : 1;
+    return { a, sse, r2 };
+  }
+
+  let best = { sse: Infinity, a: NaN, t0: NaN, r2: NaN };
+  for (let k = 0; k < N; k++) {
+    const t0 = 0.05 + (k / (N - 1)) * t0Max;
+    const { a, sse, r2 } = score(t0);
+    if (sse < best.sse) best = { sse, a, t0, r2 };
+  }
+  if (!isFinite(best.sse)) return { ok: false, msg: 'Fit mislukt' };
+  return { ok: true, a: best.a, t0: best.t0, r2: best.r2 };
+}
+
+function buildReciprocalDataset(a, t0, nMin, nMax) {
+  const data = [];
+  const step = Math.max(0.2, (nMax - nMin) / 300);
+  for (let n = nMin; n <= nMax + 1e-9; n += step) {
+    const y = a / (n + t0);
+    if (isFinite(y)) data.push({ x: n, y });
+  }
+  return {
+    label: 'Machtswet: a/(n + n0)',
+    data,
+    borderColor: '#1d4ed8',
+    borderWidth: 2.2,
+    pointRadius: 0,
+    showLine: true
+  };
+}
+
+function fitReciprocalPlot() {
+  chart.data.datasets = chart.data.datasets.filter(ds => !(ds._isRecipFit === true));
+  const res = fitReciprocal(history);
+  if (!res.ok) {
+    document.getElementById('fit-info-power').innerText = 'Machtswet-fit mislukt: ' + res.msg;
+    return;
+  }
+  const nMin = Math.min(...history.map(p => p.x));
+  const nMax = Math.max(...history.map(p => p.x));
+  const ds = buildReciprocalDataset(res.a, res.t0, nMin, nMax);
+  ds._isRecipFit = true;
+  chart.data.datasets.push(ds);
+  chart.update('none');
+  document.getElementById('fit-info-power').innerText =
+    `Machtswet-fit: a = ${res.a.toFixed(1)}, n0 = ${res.t0.toFixed(2)}, R² = ${res.r2.toFixed(4)}`;
+}
+
+function fitExponential(points) {
+  const valid = points.filter(p => p.y > 0);
+  if (valid.length < 3) return { ok: false, msg: 'Te weinig meetpunten' };
+  const x = valid.map(p => p.x);
+  const y = valid.map(p => p.y);
+
+  const mean = y.reduce((s, v) => s + v, 0) / y.length;
+  const sst = y.reduce((s, v) => s + (v - mean) * (v - mean), 0);
+
+  // Kleinste-kwadraten optimalisatie direct op y = A * exp(-k * x) voor eerlijke R²
+  const maxX = Math.max(...x);
+  const kMax = Math.max(0.2, 8 / Math.max(1, maxX));
+  const N = 200;
+
+  let best = { sse: Infinity, A: NaN, k: NaN, r2: NaN };
+  for (let idx = 0; idx < N; idx++) {
+    const k = 0.0005 + (idx / (N - 1)) * kMax;
+    let sum_yu = 0, sum_u2 = 0;
+    for (let i = 0; i < x.length; i++) {
+      const u = Math.exp(-k * x[i]);
+      sum_yu += y[i] * u;
+      sum_u2 += u * u;
+    }
+    if (sum_u2 <= 0) continue;
+    const A = sum_yu / sum_u2;
+    let sse = 0;
+    for (let i = 0; i < x.length; i++) {
+      const pred = A * Math.exp(-k * x[i]);
+      const e = y[i] - pred;
+      sse += e * e;
+    }
+    if (sse < best.sse) {
+      const r2 = (sst > 0) ? (1 - sse / sst) : 1;
+      best = { sse, A, k, r2 };
+    }
+  }
+
+  if (!isFinite(best.sse)) return { ok: false, msg: 'Fit mislukt' };
+  return { ok: true, A: best.A, k: best.k, r2: best.r2 };
+}
+
+function buildExponentialDataset(A, k, nMin, nMax) {
+  const data = [];
+  const step = Math.max(0.2, (nMax - nMin) / 300);
+  for (let n = nMin; n <= nMax + 1e-9; n += step) {
+    const y = A * Math.exp(-k * n);
+    if (isFinite(y)) data.push({ x: n, y });
+  }
+  return {
+    label: 'Exponentieel: N0·e^(-k·n)',
+    data,
+    borderColor: '#15803d',
+    borderWidth: 2.2,
+    pointRadius: 0,
+    showLine: true,
+    borderDash: [6, 4]
+  };
+}
+
+function fitExponentialPlot() {
+  chart.data.datasets = chart.data.datasets.filter(ds => !(ds._isExpFit === true));
+  const res = fitExponential(history);
+  if (!res.ok) {
+    document.getElementById('fit-info-exp').innerText = 'Exponentiële fit mislukt: ' + res.msg;
+    return;
+  }
+  const nMin = Math.min(...history.map(p => p.x));
+  const nMax = Math.max(...history.map(p => p.x));
+  const ds = buildExponentialDataset(res.A, res.k, nMin, nMax);
+  ds._isExpFit = true;
+  chart.data.datasets.push(ds);
+  chart.update('none');
+  document.getElementById('fit-info-exp').innerText =
+    `Exponentiële fit: N0 = ${res.A.toFixed(2)}, k = ${res.k.toFixed(4)}, R² = ${res.r2.toFixed(4)}`;
+}
+
+/* ----------------------- CHART + HALVERINGSLIJNEN ----------------------- */
+const halfLifeLinesPlugin = {
+  id: 'halfLifeLines',
+  afterDatasetsDraw(chartInstance) {
+    const { ctx, chartArea, scales } = chartInstance;
+    if (!chartArea || !scales.y) return;
+
+    const levels = [
+      { yVal: 15, label: '50% (N_H = 15)' },
+      { yVal: 7.5, label: '25% (N_H = 7,5)' }
+    ];
+
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(100, 116, 139, 0.55)';
+    ctx.fillStyle = 'rgba(71, 85, 105, 0.85)';
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'right';
+
+    levels.forEach(lvl => {
+      const yPixel = scales.y.getPixelForValue(lvl.yVal);
+      if (yPixel >= chartArea.top && yPixel <= chartArea.bottom) {
+        ctx.beginPath();
+        ctx.moveTo(chartArea.left, yPixel);
+        ctx.lineTo(chartArea.right, yPixel);
+        ctx.stroke();
+        ctx.fillText(lvl.label, chartArea.right - 6, yPixel - 4);
+      }
+    });
+    ctx.restore();
+  }
+};
+
+const ctx = document.getElementById('decayChart').getContext('2d');
+chart = new Chart(ctx, {
+  type: 'line',
+  data: {
+    datasets: [
+      {
+        label: 'Simulatie N_H(n)',
+        data: history,
+        borderColor: '#dc2626',
+        backgroundColor: 'rgba(220, 38, 38, 0.1)',
+        borderWidth: 2,
+        pointRadius: 1.5,
+        tension: 0.1
+      }
+    ]
+  },
+  options: {
+    animation: false,
+    scales: {
+      x: { type: 'linear', title: { display: true, text: 'Aantal worpen (n)' } },
+      y: { min: 0, max: S, title: { display: true, text: 'Aantal aangeslagen elektronen N_H' } }
+    }
+  },
+  plugins: [halfLifeLinesPlugin]
+});
+
+/* ----------------------- SPATIEBALK SNELTOETS ----------------------- */
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
+    e.preventDefault();
+    manualThrow();
+  }
+});
+
+/* ----------------------- INIT ----------------------- */
+createBoard();
+</script>
+
+</body>
+</html>
