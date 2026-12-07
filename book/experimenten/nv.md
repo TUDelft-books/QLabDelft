@@ -71,7 +71,7 @@ In het 3D-geprinte doosje zit aan de ene kant een rood plaatje acrylaat met daar
 
 *(Optioneel voor docenten/gevorderden: De Arduino is al voorgeprogrammeerd, maar de code is hier te downloaden: {Download}`Arduino code<./media/nv/NV-NEW-meten.ino>` of de {Download}`.bin file (Uno Minima)<./media/nv/NV-meten-dec2026v4.ino.bin>`.)*
 
-### Meten
+## Meten
 
 We gebruiken een web-applet om de ruwe lichtintensiteit van de sensor (in willekeurige eenheden / *counts*) live uit te lezen.
 
@@ -98,7 +98,7 @@ We gebruiken een web-applet om de ruwe lichtintensiteit van de sensor (in willek
 
 > Wanner je de USB kabel loskoppelt, stopt de meting en blijven de laatste meetresultaten staan.
 
-## Resultaten
+### Resultaten
 
 Hieronder zie je een voorbeeld van een typische meting. Op de verticale as staat de intensiteit van de fluorescentie (*Counts*). Op een gegeven moment wordt gedurende ongeveer 10 seconden een magneet bij het diamantpoeder gehouden.
 
