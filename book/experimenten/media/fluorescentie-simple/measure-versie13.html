@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fosforescentie Meetapp</title>
+  <!-- Chart.js + Hammer.js + zoom plugin (vaste versies voor stabiliteit) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+  <!-- MathJax (LaTeX) -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --border: #d8dee6;
+      --text: #1f2937;
+      --muted: #64748b;
+      --teal: #0d9488;
+      --purple: #7c3aed;
+      --red: #dc2626;
+      --accent-dark: #1e293b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 18px 20px 32px;
+    }
+
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    header .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .banner-warn {
+      display: none;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+    }
+
+    .row-divider {
+      border-top: 1px solid #eef2f6;
+      padding-top: 8px;
+    }
+
+    .control-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    input[type="number"] {
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+      width: 5.2em;
+    }
+    input[type="number"]:focus {
+      outline: 2px solid rgba(59, 130, 246, 0.3);
+      border-color: #3b82f6;
+    }
+    input[type="range"] {
+      cursor: pointer;
+      accent-color: #334155;
+    }
+
+    button {
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 5px;
+      border: 1px solid #94a3b8;
+      background: #fff;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 13px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #64748b;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    button.btn-small {
+      padding: 4px 9px;
+      font-size: 12.5px;
+    }
+
+    /* Primaire actieknoppen */
+    #connectButton {
+      background: #67e8f9;
+      border-color: #0891b2;
+      color: #083344;
+    }
+    #connectButton:hover:not(:disabled) { background: #22d3ee; }
+
+    #uvOnButton {
+      background: #bef264;
+      border-color: #65a30d;
+      color: #1a2e05;
+    }
+    #uvOnButton:hover:not(:disabled) { background: #a3e635; }
+
+    /* Toggle actieve staten */
+    .btn-on {
+      background: #e8f0fe;
+      border-color: #3b82f6;
+      color: #1e40af;
+    }
+    .half-btn.btn-on {
+      background: #f3e8ff;
+      border-color: #7c3aed;
+      color: #5b21b6;
+    }
+    .power-btn.btn-on {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+    .manual-on {
+      background: #f3e8ff;
+      border-color: #7c3aed;
+      color: #5b21b6;
+    }
+    .pin-on {
+      background: #e2e8f0;
+      border-color: #475569;
+      color: #0f172a;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+    .status-pill.connected { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .status-pill.uv-active { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+    .status-pill.measuring { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .status-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .progress-wrap {
+      display: none;
+      flex: 1;
+      min-width: 140px;
+      max-width: 240px;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #3b82f6;
+      transition: width 0.2s linear;
+    }
+    .progress-bar.uv { background: #84cc16; }
+
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .fit-formula { color: #475569; font-size: 13px; }
+    .fit-result {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .fit-result.half { color: #6d28d9; }
+    .fit-result.power { color: #b91c1c; }
+
+    /* Uitklapbare handmatige sliders */
+    #manualSliderPanel {
+      display: none;
+      margin-top: 6px;
+      padding: 8px 12px;
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-radius: 6px;
+      gap: 12px 18px;
+    }
+    #manualSliderPanel.open {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    #manualSliderPanel input[type="range"] { width: 145px; accent-color: #7c3aed; }
+
+    /* Grafiek kaart */
+    .chart-card {
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+    .toolbar-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      color: #334155;
+      cursor: pointer;
+    }
+    .toolbar-group input[type="number"] {
+      width: 4.4em;
+      padding: 3px 5px;
+      font-size: 12.5px;
+    }
+    .toolbar-group input[type="range"] {
+      width: 85px;
+    }
+
+    .cursor-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 12.5px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 4px 10px;
+      min-height: 27px;
+    }
+    #cursorReadout {
+      font-weight: 600;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    .zoom-hint {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 460px;
+    }
+    canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      cursor: crosshair;
+    }
+
+    .chart-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #eef2f6;
+    }
+
+    /* Details blokken */
+    details.panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+    }
+    details.panel summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      user-select: none;
+    }
+    details.panel[open] summary {
+      margin-bottom: 8px;
+    }
+
+    #status {
+      white-space: pre-wrap;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 6px;
+      max-height: 11em;
+      overflow: auto;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .ref-params {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s ease;
+    }
+    .ref-params.dimmed {
+      opacity: 0.45;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 10px; }
+      .canvas-wrap { height: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Fosforescentie Meetapp</h1>
+      <span class="subtitle">Arduino-meting van nagloei-intensiteit en halfwaardetijd</span>
+    </header>
+
+    <div id="browserWarning" class="banner-warn">
+      <strong>Let op:</strong> Deze browser ondersteunt geen USB-verbinding met de Arduino (Web Serial API). Gebruik <strong>Google Chrome</strong> of <strong>Microsoft Edge</strong> om live te meten. Je kunt hier wel een eerder opgeslagen CSV-bestand inladen om te analyseren.
+    </div>
+
+    <!-- Meting & UV-bediening -->
+    <div class="card controls-stack">
+      <div class="control-row">
+        <button id="connectButton">Verbinden</button>
+        <button id="playPauseButton">Stop</button>
+        <button id="resetButton">Reset</button>
+        <button id="pinButton" title="Bewaar de huidige meting lichtgrijs op de achtergrond om met een nieuw sample te vergelijken">Pin meting</button>
+        <span id="connPill" class="status-pill"><span class="dot"></span><span id="connPillText">Niet verbonden</span></span>
+      </div>
+
+      <div class="control-row row-divider">
+        <label>Meettijd (s):
+          <input type="number" id="measureSeconds" min="0" step="1" placeholder="auto" title="Leeg laten = meting loopt door tot je op Stop drukt">
+        </label>
+        <label>UV-duur (s):
+          <input type="number" id="uvSeconds" min="1" max="60" value="5">
+        </label>
+        <button id="uvOnButton">UV aan &amp; start meting</button>
+        <div id="countdownWrap" class="progress-wrap" aria-hidden="true">
+          <div id="countdownBar" class="progress-bar"></div>
+        </div>
+        <span id="countdownText" class="muted"></span>
+      </div>
+    </div>
+
+    <!-- Grafiek -->
+    <div class="card chart-card">
+      <div class="chart-toolbar">
+        <div class="toolbar-group">
+          <label title="Toon stippellijnen bij 50%, 25% en 12,5% om de halfwaardetijd af te lezen">
+            <input type="checkbox" id="toggleHalfLines" checked>
+            <strong>Halfwaardelijnen</strong> (50% / 25% / 12,5%)
+          </label>
+          <span id="refParamsWrap" class="ref-params">
+            <label title="100%-beginspanning; wordt automatisch bepaald uit het begin van de meting">
+              100%:
+              <input type="number" id="refV100Input" min="0.01" max="10" step="0.01" placeholder="auto">
+              <span>V</span>
+            </label>
+            <label title="Achtergrondspanning B (standaard 0 V)">
+              B:
+              <input type="number" id="refBInput" min="-1" max="5" step="0.01" value="0.00">
+              <span>V</span>
+            </label>
+            <button id="refAutoBtn" class="btn-small" title="Bepaal 100% opnieuw automatisch uit het begin van de meting">Auto</button>
+          </span>
+        </div>
+
+        <div class="toolbar-group">
+          <label title="Grootte van de meetpunten">
+            Puntgrootte:
+            <input type="range" id="pointSize" min="0" max="8" step="0.5" value="4">
+            <span id="pointSizeVal" class="mono">4</span>
+          </label>
+          <button id="zoomOutBtn" class="btn-small" title="Uitzoomen">−</button>
+          <button id="zoomInBtn" class="btn-small" title="Inzoomen">+</button>
+          <button id="resetZoomBtn" class="btn-small" title="Volledige meting tonen (of dubbelklik op de grafiek)">Reset zoom</button>
+        </div>
+      </div>
+
+      <div class="cursor-bar">
+        <span id="cursorReadout">Cursor: beweeg over de grafiek om coördinaten af te lezen</span>
+        <span class="zoom-hint">Zoom: Ctrl + scroll &bull; Verschuiven: sleep &bull; Dubbelklik: reset zoom</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="chartCanvas"></canvas>
+      </div>
+
+      <div class="chart-footer">
+        <div class="toolbar-group">
+          <button id="exportButton" class="btn-small">Export CSV</button>
+          <button id="saveVisibleCsvButton" class="btn-small">Zichtbaar deel CSV</button>
+          <button id="importCsvButton" class="btn-small">CSV inladen</button>
+          <input type="file" id="csvFileInput" accept=".csv,.txt" style="display:none;">
+        </div>
+        <div class="toolbar-group">
+          <button id="savePngButton" class="btn-small">Grafiek opslaan (PNG)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curvefits -->
+    <div class="card controls-stack">
+      <div class="control-row">
+        <label title="Laat de eerste seconden buiten beschouwing bij beide fits (handig voor een eerlijke vergelijking en stap 17)">
+          <strong>Fit vanaf (s):</strong>
+          <input type="number" id="fitFromInput" min="0" step="0.5" value="0" style="width:4.5em;">
+        </label>
+        <span class="muted">Beide fits en hun $R^2$ worden over hetzelfde meetbereik berekend.</span>
+      </div>
+
+      <!-- Halfwaardetijd-fit -->
+      <div class="control-row row-divider">
+        <button id="fitHalfLifeButton" class="half-btn">Halfwaardetijd-fit</button>
+        <span class="fit-formula">$I(t)=I_0\left(\tfrac12\right)^{t/t_{1/2}} + B$</span>
+        <span id="halfLifeResult" class="fit-result half"></span>
+      </div>
+
+      <!-- Handmatige halfwaardecurve -->
+      <div class="control-row">
+        <button id="toggleManualHalfLife">Handmatige halfwaardecurve</button>
+        <span class="muted">Stel $B$, $I_0$ en $t_{1/2}$ zelf in met schuiven.</span>
+      </div>
+      <div id="manualSliderPanel">
+        <label>$B$ (achtergrond, V):
+          <input type="range" id="manualBG" min="-0.50" max="5.00" step="0.01" value="0.00">
+          <input type="number" id="manualBGNum" min="-0.50" max="5.00" step="0.01" value="0.00">
+        </label>
+        <label>$I_0$ (V):
+          <input type="range" id="manualI0" min="0.01" max="5.00" step="0.01" value="1.00">
+          <input type="number" id="manualI0Num" min="0.01" max="5.00" step="0.01" value="1.00">
+        </label>
+        <label>$t_{1/2}$ (s):
+          <input type="range" id="manualTH" min="0.1" max="120.0" step="0.1" value="5.0">
+          <input type="number" id="manualTHNum" min="0.1" max="120.0" step="0.1" value="5.0">
+        </label>
+      </div>
+
+      <!-- Machtswet-fit -->
+      <div class="control-row row-divider">
+        <button id="fitPowerButton" class="power-btn">Machtswet-fit</button>
+        <span class="fit-formula">$I(t)=\dfrac{a}{(t+t_0)^b}$</span>
+        <span id="fitResult" class="fit-result power"></span>
+      </div>
+    </div>
+
+    <!-- Geavanceerde instellingen (ingeklapt voor rustig beeld) -->
+    <details class="panel">
+      <summary>Geavanceerde Arduino-instellingen</summary>
+      <div class="control-row">
+        <label>Baudrate:
+          <input type="number" id="baudRate" value="9600" min="300" step="100" style="width:6.2em;">
+        </label>
+        <label>UV-helderheid (0–255):
+          <input type="range" id="uvBrightness" min="0" max="255" step="1" value="150" style="width:140px;">
+          <span id="uvBrightnessVal" class="mono">150</span>
+        </label>
+        <button id="setBrightnessButton" class="btn-small">Instellen</button>
+      </div>
+    </details>
+
+    <!-- Statuslog (ingeklapt) -->
+    <details class="panel">
+      <summary>Statuslog (Arduino)</summary>
+      <div id="status"></div>
+    </details>
+  </div>
+
+  <script>
+    /* ======= Helper: Nederlandse getalnotatie ======= */
+    function fmtNL(val, decimals = 2) {
+      if (!Number.isFinite(val)) return '–';
+      return val.toFixed(decimals).replace('.', ',');
+    }
+    function fmtExpNL(val, digits = 2) {
+      if (!Number.isFinite(val)) return '–';
+      return val.toExponential(digits).replace('.', ',');
+    }
+
+    /* ======= Globale state ======= */
+    let port = null, reader = null, writer = null;
+    let keepReading = false;
+    let isConnected = false;
+    let dataPoints = [];
+    let pinnedPoints = null;
+    let buffer = '';
+    let baseTimeSec = null;
+    const encoder = new TextEncoder();
+
+    // Fits
+    let fitHalfLifeActive = false;
+    let fitPowerActive = false;
+    let halfLifeDataset = null;
+    let powerDataset = null;
+    let lastHalfLifeFit = null;
+    let lastPowerFit = null;
+
+    // Handmatige curve
+    let manualHalfLifeActive = false;
+    let manualHalfLifeDataset = null;
+    let manualInitialized = false;
+
+    // Timers (UV & meettijd)
+    let measureTimerId = null;
+    let countdownIntervalId = null;
+    let countdownPhase = null; // 'uv' | 'measure' | null
+    let countdownEndMs = 0;
+    let countdownTotalMs = 0;
+
+    // Volledig databereik voor betrouwbaar zoomen/resetten
+    let fullView = { xMin: 0, xMax: 30, yMin: 0, yMax: 5 };
+    let isUserZoomed = false;
+
+    // Crosshair state
+    let crosshairPos = null; // { x, y } in canvas CSS-pixels
+
+    /* ======= DOM-elementen ======= */
+    const browserWarning = document.getElementById('browserWarning');
+    const connectBtn = document.getElementById('connectButton');
+    const playPauseBtn = document.getElementById('playPauseButton');
+    const resetBtn = document.getElementById('resetButton');
+    const pinBtn = document.getElementById('pinButton');
+    const connPill = document.getElementById('connPill');
+    const connPillText = document.getElementById('connPillText');
+
+    const measureSecondsEl = document.getElementById('measureSeconds');
+    const uvSecondsEl = document.getElementById('uvSeconds');
+    const uvOnBtn = document.getElementById('uvOnButton');
+    const countdownWrap = document.getElementById('countdownWrap');
+    const countdownBar = document.getElementById('countdownBar');
+    const countdownText = document.getElementById('countdownText');
+
+    const toggleHalfLinesEl = document.getElementById('toggleHalfLines');
+    const refParamsWrap = document.getElementById('refParamsWrap');
+    const refV100Input = document.getElementById('refV100Input');
+    const refBInput = document.getElementById('refBInput');
+    const refAutoBtn = document.getElementById('refAutoBtn');
+
+    const pointSizeEl = document.getElementById('pointSize');
+    const pointSizeValEl = document.getElementById('pointSizeVal');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const resetZoomBtn = document.getElementById('resetZoomBtn');
+    const cursorReadout = document.getElementById('cursorReadout');
+
+    const fitFromInput = document.getElementById('fitFromInput');
+    const fitHalfLifeBtn = document.getElementById('fitHalfLifeButton');
+    const fitPowerBtn = document.getElementById('fitPowerButton');
+    const halfLifeResultEl = document.getElementById('halfLifeResult');
+    const fitResultEl = document.getElementById('fitResult');
+
+    const toggleManualBtn = document.getElementById('toggleManualHalfLife');
+    const manualSliderPanel = document.getElementById('manualSliderPanel');
+    const manualBGRange = document.getElementById('manualBG');
+    const manualBGNum = document.getElementById('manualBGNum');
+    const manualI0Range = document.getElementById('manualI0');
+    const manualI0Num = document.getElementById('manualI0Num');
+    const manualTHRange = document.getElementById('manualTH');
+    const manualTHNum = document.getElementById('manualTHNum');
+
+    const uvBrightnessEl = document.getElementById('uvBrightness');
+    const uvBrightnessValEl = document.getElementById('uvBrightnessVal');
+    const statusBox = document.getElementById('status');
+    const canvas = document.getElementById('chartCanvas');
+
+    /* ======= Browser check (Web Serial API) ======= */
+    if (!('serial' in navigator)) {
+      browserWarning.style.display = 'block';
+      connectBtn.disabled = true;
+      connectBtn.title = 'Web Serial API is alleen beschikbaar in Chrome of Edge';
+    }
+
+    /* ======= Status & UI helpers ======= */
+    function logStatus(line) {
+      const ts = new Date().toLocaleTimeString('nl-NL');
+      statusBox.textContent += `[${ts}] ${line}\n`;
+      statusBox.scrollTop = statusBox.scrollHeight;
+    }
+
+    function updateStatusPill() {
+      connPill.className = 'status-pill';
+      if (countdownPhase === 'uv') {
+        connPill.classList.add('uv-active');
+        connPillText.textContent = 'UV belichting actief';
+      } else if (keepReading && isConnected) {
+        connPill.classList.add('measuring');
+        connPillText.textContent = 'Live meting';
+      } else if (isConnected) {
+        connPill.classList.add('connected');
+        connPillText.textContent = 'Verbonden (gepauzeerd)';
+      } else if (dataPoints.length > 0) {
+        connPillText.textContent = 'Bestand geladen';
+      } else {
+        connPillText.textContent = 'Niet verbonden';
+      }
+    }
+
+    function startCountdownUI(phase, seconds) {
+      stopCountdownUI();
+      if (!(seconds > 0)) return;
+      countdownPhase = phase;
+      countdownTotalMs = seconds * 1000;
+      countdownEndMs = Date.now() + countdownTotalMs;
+      countdownWrap.style.display = 'block';
+      countdownBar.className = phase === 'uv' ? 'progress-bar uv' : 'progress-bar';
+      updateStatusPill();
+
+      const tick = () => {
+        const remMs = Math.max(0, countdownEndMs - Date.now());
+        const pct = Math.min(100, Math.max(0, ((countdownTotalMs - remMs) / countdownTotalMs) * 100));
+        countdownBar.style.width = `${pct.toFixed(1)}%`;
+        const remSec = Math.ceil(remMs / 1000);
+        countdownText.textContent = phase === 'uv'
+          ? `UV aan: nog ${remSec} s`
+          : `Meting loopt: nog ${remSec} s van ${seconds} s`;
+        if (remMs <= 0) {
+          stopCountdownUI();
+        }
+      };
+      tick();
+      countdownIntervalId = setInterval(tick, 150);
+    }
+
+    function stopCountdownUI() {
+      if (countdownIntervalId) {
+        clearInterval(countdownIntervalId);
+        countdownIntervalId = null;
+      }
+      countdownPhase = null;
+      countdownWrap.style.display = 'none';
+      countdownBar.style.width = '0%';
+      countdownText.textContent = '';
+      updateStatusPill();
+    }
+
+    /* ======= Referentiewaarden voor halfwaardelijnen (50% / 25% / 12,5%) ======= */
+    function computeAutoV100() {
+      if (!dataPoints.length) return null;
+      // Neem het maximum binnen de eerste 2 s (of eerste 5 punten) om een kleine opstartfluctuatie op te vangen
+      const firstT = dataPoints[0].x;
+      const early = dataPoints.filter(p => p.x <= firstT + 2.0);
+      const pool = early.length >= 1 ? early : dataPoints.slice(0, 5);
+      const maxV = Math.max(...pool.map(p => p.y));
+      return maxV > 0 ? maxV : null;
+    }
+
+    function getReferenceLevels() {
+      const manualV100 = parseFloat(String(refV100Input.value).replace(',', '.'));
+      const v100 = Number.isFinite(manualV100) && manualV100 > 0
+        ? manualV100
+        : computeAutoV100();
+      const rawB = parseFloat(String(refBInput.value).replace(',', '.'));
+      const B = Number.isFinite(rawB) ? rawB : 0;
+      return { v100, B, isManualV100: Number.isFinite(manualV100) && manualV100 > 0 };
+    }
+
+    function syncAutoPlaceholderV100() {
+      const autoVal = computeAutoV100();
+      refV100Input.placeholder = autoVal !== null ? fmtNL(autoVal, 2) : 'auto';
+    }
+
+    /* ======= Chart.js Plugins: halfwaardelijnen, crosshair & lege melding ======= */
+    const halfLifeLinesPlugin = {
+      id: 'halfLifeLines',
+      afterDatasetsDraw(chartInstance) {
+        const { ctx: c, chartArea, scales } = chartInstance;
+        if (!chartArea || !scales.y) return;
+
+        // Lege-status hint
+        if (dataPoints.length === 0 && !pinnedPoints) {
+          c.save();
+          c.fillStyle = '#94a3b8';
+          c.font = '14px system-ui, sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(
+            'Verbind de Arduino of laad een CSV-bestand om te starten.',
+            (chartArea.left + chartArea.right) / 2,
+            (chartArea.top + chartArea.bottom) / 2
+          );
+          c.restore();
+          return;
+        }
+
+        if (!toggleHalfLinesEl.checked || dataPoints.length < 2) return;
+        const { v100, B } = getReferenceLevels();
+        if (v100 === null || v100 <= B) return;
+
+        const levels = [
+          { frac: 0.50,  label: '50%' },
+          { frac: 0.25,  label: '25%' },
+          { frac: 0.125, label: '12,5%' }
+        ];
+
+        c.save();
+        c.beginPath();
+        c.rect(chartArea.left, chartArea.top, chartArea.width, chartArea.height);
+        c.clip();
+
+        c.setLineDash([5, 4]);
+        c.lineWidth = 1.25;
+        c.strokeStyle = 'rgba(71, 85, 105, 0.55)';
+        c.font = '600 11px system-ui, sans-serif';
+        c.textAlign = 'right';
+        c.textBaseline = 'middle';
+
+        levels.forEach(lvl => {
+          const val = B + lvl.frac * (v100 - B);
+          const yPix = scales.y.getPixelForValue(val);
+          if (yPix < chartArea.top + 2 || yPix > chartArea.bottom - 2) return;
+
+          // Stippellijn
+          c.beginPath();
+          c.moveTo(chartArea.left, yPix);
+          c.lineTo(chartArea.right, yPix);
+          c.stroke();
+
+          // Leesbaar label met subtiel wit achtergrondblokje
+          const text = `${lvl.label} (${fmtNL(val, 2)} V)`;
+          const padX = 5;
+          const tw = c.measureText(text).width;
+          const boxX = chartArea.right - tw - padX * 2 - 6;
+          const boxY = yPix - 9;
+
+          c.save();
+          c.setLineDash([]);
+          c.fillStyle = 'rgba(255, 255, 255, 0.88)';
+          c.strokeStyle = 'rgba(203, 213, 225, 0.8)';
+          c.lineWidth = 1;
+          c.fillRect(boxX, boxY, tw + padX * 2, 18);
+          c.strokeRect(boxX, boxY, tw + padX * 2, 18);
+          c.fillStyle = '#334155';
+          c.fillText(text, chartArea.right - padX - 6, yPix);
+          c.restore();
+        });
+
+        c.restore();
+      }
+    };
+
+    const crosshairPlugin = {
+      id: 'crosshair',
+      afterEvent(chartInstance, args) {
+        const evt = args.event;
+        const { chartArea, scales } = chartInstance;
+        if (!chartArea || !scales.x || !scales.y) return;
+
+        if (evt.type === 'mouseout') {
+          if (crosshairPos !== null) {
+            crosshairPos = null;
+            cursorReadout.textContent = 'Cursor: beweeg over de grafiek om coördinaten af te lezen';
+            args.changed = true;
+          }
+          return;
+        }
+
+        if (evt.type === 'mousemove') {
+          const inArea =
+            evt.x >= chartArea.left && evt.x <= chartArea.right &&
+            evt.y >= chartArea.top && evt.y <= chartArea.bottom;
+
+          if (!inArea) {
+            if (crosshairPos !== null) {
+              crosshairPos = null;
+              cursorReadout.textContent = 'Cursor: beweeg over de grafiek om coördinaten af te lezen';
+              args.changed = true;
+            }
+            return;
+          }
+
+          crosshairPos = { x: evt.x, y: evt.y };
+          const tVal = scales.x.getValueForPixel(evt.x);
+          const vVal = scales.y.getValueForPixel(evt.y);
+          let txt = `Cursor:  t = ${fmtNL(tVal, 2)} s  |  V = ${fmtNL(vVal, 3)} V`;
+
+          if (dataPoints.length >= 1) {
+            const { v100, B } = getReferenceLevels();
+            if (v100 !== null && v100 > B) {
+              const pct = ((vVal - B) / (v100 - B)) * 100;
+              txt += `  |  ${fmtNL(pct, 1)}%`;
+            }
+          }
+          cursorReadout.textContent = txt;
+          args.changed = true;
+        }
+      },
+      afterDraw(chartInstance) {
+        if (!crosshairPos) return;
+        const { ctx: c, chartArea } = chartInstance;
+        if (!chartArea) return;
+
+        c.save();
+        c.beginPath();
+        c.rect(chartArea.left, chartArea.top, chartArea.width, chartArea.height);
+        c.clip();
+
+        c.setLineDash([3, 3]);
+        c.lineWidth = 1;
+        c.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+
+        // Verticale lijn
+        c.beginPath();
+        c.moveTo(crosshairPos.x, chartArea.top);
+        c.lineTo(crosshairPos.x, chartArea.bottom);
+        c.stroke();
+
+        // Horizontale lijn
+        c.beginPath();
+        c.moveTo(chartArea.left, crosshairPos.y);
+        c.lineTo(chartArea.right, crosshairPos.y);
+        c.stroke();
+
+        c.restore();
+      }
+    };
+
+    /* ======= Chart initialisatie ======= */
+    const ctx = canvas.getContext('2d');
+    const chart = new Chart(ctx, {
+      type: 'scatter',
+      data: { datasets: [] },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        parsing: false,
+        interaction: {
+          mode: 'nearest',
+          axis: 'x',
+          intersect: false
+        },
+        scales: {
+          x: {
+            type: 'linear',
+            min: 0,
+            max: 30,
+            ticks: {
+              autoSkip: true,
+              maxTicksLimit: 15,
+              callback: (v) => fmtNL(Number(v), Math.abs(v % 1) > 1e-4 ? 1 : 0)
+            },
+            grid: {
+              color: '#e2e8f0',
+              lineWidth: 0.8
+            },
+            title: {
+              display: true,
+              text: 'Tijd (s)',
+              font: { weight: '600' }
+            }
+          },
+          y: {
+            type: 'linear',
+            min: 0,
+            max: 5,
+            ticks: {
+              callback: (v) => fmtNL(Number(v), 2)
+            },
+            grid: {
+              color: '#e2e8f0',
+              lineWidth: 0.8
+            },
+            title: {
+              display: true,
+              text: 'Spanning (V)',
+              font: { weight: '600' }
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              usePointStyle: true,
+              boxWidth: 10,
+              font: { size: 12 }
+            }
+          },
+          tooltip: {
+            enabled: true,
+            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+            titleFont: { size: 12, weight: '600' },
+            bodyFont: { size: 12 },
+            padding: 9,
+            callbacks: {
+              title: (items) => {
+                if (!items.length) return '';
+                return `Tijd: ${fmtNL(items[0].parsed.x, 2)} s`;
+              },
+              label: (item) => {
+                const v = item.parsed.y;
+                let line = `${item.dataset.label}: ${fmtNL(v, 3)} V`;
+                if (item.dataset._isRaw) {
+                  const { v100, B } = getReferenceLevels();
+                  if (v100 !== null && v100 > B) {
+                    const pct = ((v - B) / (v100 - B)) * 100;
+                    line += ` (${fmtNL(pct, 1)}%)`;
+                  }
+                }
+                return line;
+              }
+            }
+          },
+          zoom: {
+            limits: {
+              x: { min: 0, max: 30, minRange: 0.5 },
+              y: { min: 0, max: 5, minRange: 0.05 }
+            },
+            pan: {
+              enabled: true,
+              mode: 'xy',
+              threshold: 5,
+              onPanComplete: () => {
+                isUserZoomed = isCurrentlyZoomed();
+              }
+            },
+            zoom: {
+              wheel: {
+                enabled: true,
+                modifierKey: 'ctrl',
+                speed: 0.08
+              },
+              pinch: {
+                enabled: true
+              },
+              mode: 'xy',
+              onZoomComplete: () => {
+                isUserZoomed = isCurrentlyZoomed();
+              }
+            }
+          }
+        }
+      },
+      plugins: [halfLifeLinesPlugin, crosshairPlugin]
+    });
+
+    // Voorkom dat Ctrl+scroll de hele browsertab zoomt op randgevallen (limits bereikt)
+    canvas.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // Dubbelklik op grafiek: direct reset zoom
+    canvas.addEventListener('dblclick', () => {
+      resetZoomToData();
+    });
+
+    /* ======= Zoom & databereik beheer ======= */
+    function isCurrentlyZoomed() {
+      const sx = chart.scales.x;
+      const sy = chart.scales.y;
+      if (!sx || !sy) return false;
+      const tolX = Math.max(0.05, (fullView.xMax - fullView.xMin) * 0.01);
+      const tolY = Math.max(0.01, (fullView.yMax - fullView.yMin) * 0.01);
+      return (
+        Math.abs(sx.min - fullView.xMin) > tolX ||
+        Math.abs(sx.max - fullView.xMax) > tolX ||
+        Math.abs(sy.min - fullView.yMin) > tolY ||
+        Math.abs(sy.max - fullView.yMax) > tolY
+      );
+    }
+
+    function recomputeFullView() {
+      const pts = [];
+      if (dataPoints.length) pts.push(...dataPoints);
+      if (pinnedPoints && pinnedPoints.length) pts.push(...pinnedPoints);
+
+      if (!pts.length) {
+        fullView = { xMin: 0, xMax: 30, yMin: 0, yMax: 5 };
+        return;
+      }
+
+      const maxX = Math.max(...pts.map(p => p.x));
+      const maxY = Math.max(...pts.map(p => p.y));
+
+      const xMaxTarget = keepReading
+        ? Math.max(30, Math.ceil(maxX * 1.03))
+        : Math.max(1, Math.ceil(maxX * 10) / 10);
+      const yMaxTarget = Math.max(0.1, maxY + Math.max(0.02, maxY * 0.12));
+
+      fullView = {
+        xMin: 0,
+        xMax: xMaxTarget,
+        yMin: 0,
+        yMax: yMaxTarget
+      };
+    }
+
+    function applyZoomLimits() {
+      const lim = chart.options.plugins.zoom.limits;
+      lim.x.min = fullView.xMin;
+      lim.x.max = fullView.xMax;
+      lim.y.min = fullView.yMin;
+      lim.y.max = fullView.yMax;
+    }
+
+    function resetZoomToData() {
+      recomputeFullView();
+      applyZoomLimits();
+      isUserZoomed = false;
+      chart.options.scales.x.min = fullView.xMin;
+      chart.options.scales.x.max = fullView.xMax;
+      chart.options.scales.y.min = fullView.yMin;
+      chart.options.scales.y.max = fullView.yMax;
+      if (typeof chart.zoomScale === 'function') {
+        chart.zoomScale('x', { min: fullView.xMin, max: fullView.xMax }, 'none');
+        chart.zoomScale('y', { min: fullView.yMin, max: fullView.yMax }, 'none');
+      }
+      chart.update('none');
+    }
+
+    zoomInBtn.addEventListener('click', () => {
+      applyZoomLimits();
+      chart.zoom(1.35);
+      isUserZoomed = true;
+    });
+
+    zoomOutBtn.addEventListener('click', () => {
+      applyZoomLimits();
+      chart.zoom(1 / 1.35);
+      isUserZoomed = isCurrentlyZoomed();
+    });
+
+    resetZoomBtn.addEventListener('click', resetZoomToData);
+
+    /* ======= Datasets opbouwen ======= */
+    function rebuildDatasets() {
+      const r = Number(pointSizeEl.value);
+      const list = [];
+
+      if (pinnedPoints && pinnedPoints.length) {
+        list.push({
+          label: 'Gepinde meting (V)',
+          borderColor: 'rgba(100, 116, 139, 0.5)',
+          backgroundColor: 'rgba(100, 116, 139, 0.35)',
+          showLine: true,
+          borderWidth: 1.5,
+          borderDash: [4, 3],
+          pointRadius: Math.max(0, r * 0.55),
+          data: pinnedPoints
+        });
+      }
+
+      list.push({
+        label: 'Spanning (V)',
+        borderColor: '#0f766e',
+        backgroundColor: 'rgba(13, 148, 136, 0.85)',
+        borderWidth: r >= 3 ? 1 : 0,
+        showLine: false,
+        pointRadius: r,
+        pointHoverRadius: Math.max(5, r + 2),
+        data: dataPoints,
+        _isRaw: true
+      });
+
+      if (fitHalfLifeActive && halfLifeDataset) list.push(halfLifeDataset);
+      if (fitPowerActive && powerDataset) list.push(powerDataset);
+      if (manualHalfLifeActive && manualHalfLifeDataset) list.push(manualHalfLifeDataset);
+
+      chart.data.datasets = list;
+      chart.update('none');
+    }
+
+    /* ======= UI events: puntgrootte & halfwaardelijnen ======= */
+    pointSizeEl.addEventListener('input', () => {
+      pointSizeValEl.textContent = fmtNL(Number(pointSizeEl.value), Number(pointSizeEl.value) % 1 ? 1 : 0);
+      rebuildDatasets();
+    });
+
+    toggleHalfLinesEl.addEventListener('change', () => {
+      refParamsWrap.classList.toggle('dimmed', !toggleHalfLinesEl.checked);
+      chart.update('none');
+    });
+
+    refV100Input.addEventListener('input', () => chart.update('none'));
+    refBInput.addEventListener('input', () => chart.update('none'));
+    refAutoBtn.addEventListener('click', () => {
+      refV100Input.value = '';
+      syncAutoPlaceholderV100();
+      chart.update('none');
+    });
+
+    /* ======= Reset van alle fits & data ======= */
+    function clearFitsUI() {
+      fitHalfLifeActive = false;
+      fitPowerActive = false;
+      manualHalfLifeActive = false;
+      manualInitialized = false;
+      halfLifeDataset = null;
+      powerDataset = null;
+      manualHalfLifeDataset = null;
+      lastHalfLifeFit = null;
+      lastPowerFit = null;
+
+      fitHalfLifeBtn.classList.remove('btn-on');
+      fitHalfLifeBtn.textContent = 'Halfwaardetijd-fit';
+      fitPowerBtn.classList.remove('btn-on');
+      fitPowerBtn.textContent = 'Machtswet-fit';
+      toggleManualBtn.classList.remove('manual-on');
+      manualSliderPanel.classList.remove('open');
+
+      halfLifeResultEl.textContent = '';
+      fitResultEl.textContent = '';
+    }
+
+    function clearMeasurementData() {
+      if (measureTimerId) {
+        clearTimeout(measureTimerId);
+        measureTimerId = null;
+      }
+      stopCountdownUI();
+      baseTimeSec = Date.now() / 1000;
+      dataPoints = [];
+      buffer = '';
+      refV100Input.value = '';
+      refV100Input.placeholder = 'auto';
+      clearFitsUI();
+      rebuildDatasets();
+      resetZoomToData();
+    }
+
+    /* ======= Arduino Web Serial ======= */
+    connectBtn.addEventListener('click', async () => {
+      if (!('serial' in navigator)) return;
+      const baudRate = parseInt(document.getElementById('baudRate').value, 10) || 9600;
+      try {
+        port = await navigator.serial.requestPort();
+        await port.open({ baudRate });
+        writer = port.writable.getWriter();
+        isConnected = true;
+        await startReading(true);
+        playPauseBtn.textContent = 'Stop';
+        logStatus(`Verbonden (baudrate ${baudRate})`);
+      } catch (err) {
+        console.error(err);
+        logStatus('Fout bij verbinden: ' + err.message);
+      }
+    });
+
+    async function startReading(freshTime = false) {
+      if (!port || !port.readable) return;
+      try {
+        if (reader) {
+          await reader.cancel();
+          reader.releaseLock();
+          reader = null;
+        }
+      } catch (_) {}
+      reader = port.readable.getReader();
+      if (freshTime) {
+        clearMeasurementData();
+      }
+      keepReading = true;
+      updateStatusPill();
+      readLoop();
+    }
+
+    async function readLoop() {
+      const decoder = new TextDecoder();
+      while (keepReading) {
+        try {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (value) {
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+            let gotPoint = false;
+
+            for (let line of lines) {
+              line = line.replace(/\r/g, '').trim();
+              if (!line) continue;
+              if (line.startsWith('#')) {
+                logStatus(line);
+                if (line.startsWith('#UV_OFF')) {
+                  resetPlotAfterUV();
+                }
+                continue;
+              }
+              const v = parseFloat(line);
+              if (isNaN(v)) {
+                logStatus('Onbekende lijn: ' + line);
+                continue;
+              }
+              const tRel = Date.now() / 1000 - baseTimeSec;
+              dataPoints.push({ x: tRel, y: v });
+              gotPoint = true;
+            }
+
+            if (gotPoint) {
+              syncAutoPlaceholderV100();
+              recomputeFullView();
+              applyZoomLimits();
+              if (!isUserZoomed) {
+                chart.options.scales.x.min = fullView.xMin;
+                chart.options.scales.x.max = fullView.xMax;
+                chart.options.scales.y.min = fullView.yMin;
+                chart.options.scales.y.max = fullView.yMax;
+                if (typeof chart.zoomScale === 'function') {
+                  chart.zoomScale('x', { min: fullView.xMin, max: fullView.xMax }, 'none');
+                  chart.zoomScale('y', { min: fullView.yMin, max: fullView.yMax }, 'none');
+                }
+              }
+              if (manualHalfLifeActive) {
+                buildAndAssignManualCurve();
+              }
+              rebuildDatasets();
+            }
+          }
+        } catch (err) {
+          console.error(err);
+          logStatus('Leesfout: ' + err.message);
+          keepReading = false;
+          updateStatusPill();
+          break;
+        }
+      }
+    }
+
+    playPauseBtn.addEventListener('click', async () => {
+      if (keepReading) {
+        keepReading = false;
+        try {
+          if (reader) {
+            await reader.cancel();
+            reader.releaseLock();
+            reader = null;
+          }
+        } catch (_) {}
+        if (measureTimerId) {
+          clearTimeout(measureTimerId);
+          measureTimerId = null;
+        }
+        stopCountdownUI();
+        playPauseBtn.textContent = 'Start';
+        updateStatusPill();
+      } else {
+        if (!port || !port.readable) {
+          logStatus('Geen Arduino verbonden.');
+          return;
+        }
+        await startReading(false);
+        playPauseBtn.textContent = 'Stop';
+      }
+    });
+
+    resetBtn.addEventListener('click', async () => {
+      keepReading = false;
+      try {
+        if (reader) {
+          await reader.cancel();
+          reader.releaseLock();
+          reader = null;
+        }
+      } catch (_) {}
+      clearMeasurementData();
+      statusBox.textContent = '';
+      if (port && port.readable) {
+        await startReading(true);
+        playPauseBtn.textContent = 'Stop';
+      } else {
+        playPauseBtn.textContent = 'Start';
+        updateStatusPill();
+      }
+    });
+
+    /* ======= Pin meting (twee samples vergelijken) ======= */
+    pinBtn.addEventListener('click', () => {
+      if (pinnedPoints) {
+        pinnedPoints = null;
+        pinBtn.classList.remove('pin-on');
+        pinBtn.textContent = 'Pin meting';
+      } else {
+        if (dataPoints.length < 2) {
+          alert('Er is nog geen meting om vast te pinnen.');
+          return;
+        }
+        pinnedPoints = dataPoints.map(p => ({ x: p.x, y: p.y }));
+        pinBtn.classList.add('pin-on');
+        pinBtn.textContent = 'Wis gepinde';
+      }
+      rebuildDatasets();
+      if (!isUserZoomed) resetZoomToData();
+    });
+
+    /* ======= UV-commando's ======= */
+    uvBrightnessEl.addEventListener('input', () => {
+      uvBrightnessValEl.textContent = String(uvBrightnessEl.value);
+    });
+    document.getElementById('setBrightnessButton').addEventListener('click', sendBR);
+    uvBrightnessEl.addEventListener('change', sendBR);
+
+    uvOnBtn.addEventListener('click', async () => {
+      if (!port || !writer) {
+        logStatus('Niet verbonden');
+        alert('Verbind eerst de Arduino met de knop "Verbinden".');
+        return;
+      }
+      const sec = Math.max(1, Math.min(60, Number(uvSecondsEl.value || 5)));
+      uvSecondsEl.value = sec;
+      try {
+        await writer.write(encoder.encode(`UV:${sec}\n`));
+        logStatus(`Commando verstuurd: UV:${sec}`);
+        startCountdownUI('uv', sec);
+      } catch (err) {
+        console.error(err);
+        logStatus('Schrijffout: ' + err.message);
+      }
+    });
+
+    async function sendBR() {
+      if (!port || !writer) {
+        logStatus('Niet verbonden');
+        return;
+      }
+      const val = Math.max(0, Math.min(255, Number(uvBrightnessEl.value || 0)));
+      uvBrightnessEl.value = val;
+      uvBrightnessValEl.textContent = String(val);
+      try {
+        await writer.write(encoder.encode(`BR:${val}\n`));
+        logStatus(`Commando verstuurd: BR:${val}`);
+      } catch (err) {
+        console.error(err);
+        logStatus('Schrijffout: ' + err.message);
+      }
+    }
+
+    function resetPlotAfterUV() {
+      clearMeasurementData();
+      if (!keepReading && port && port.readable) {
+        startReading(false);
+        playPauseBtn.textContent = 'Stop';
+      }
+      startMeasureCountdownIfSet();
+    }
+
+    async function stopMeasurementAuto() {
+      if (!keepReading) return;
+      keepReading = false;
+      try {
+        if (reader) {
+          await reader.cancel();
+          reader.releaseLock();
+          reader = null;
+        }
+      } catch (_) {}
+      playPauseBtn.textContent = 'Start';
+      if (measureTimerId) {
+        clearTimeout(measureTimerId);
+        measureTimerId = null;
+      }
+      stopCountdownUI();
+      logStatus('Meting automatisch gestopt (meettijd verstreken).');
+      recomputeFullView();
+      applyZoomLimits();
+      if (!isUserZoomed) resetZoomToData();
+    }
+
+    function startMeasureCountdownIfSet() {
+      if (measureTimerId) {
+        clearTimeout(measureTimerId);
+        measureTimerId = null;
+      }
+      const raw = (measureSecondsEl.value || '').toString().trim();
+      if (raw === '') {
+        logStatus('Meettijd leeg — meting loopt door.');
+        return;
+      }
+      const seconds = Number(raw);
+      if (!(seconds > 0)) {
+        logStatus('Meettijd ≤ 0 — meting loopt door.');
+        return;
+      }
+      logStatus(`Meettijd gestart: ${seconds} s (na UV uit)`);
+      startCountdownUI('measure', seconds);
+      measureTimerId = setTimeout(stopMeasurementAuto, seconds * 1000);
+    }
+
+    /* ======= CSV Export (NL Excel: ; + decimaalkomma) & Import ======= */
+    function downloadCsv(points, filename) {
+      if (!points.length) {
+        alert('Geen meetgegevens om te exporteren.');
+        return;
+      }
+      const header = 'tijd_s;spanning_V\r\n';
+      const rows = points.map(p =>
+        `${p.x.toFixed(3).replace('.', ',')};${p.y.toFixed(4).replace('.', ',')}`
+      ).join('\r\n');
+      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('exportButton').addEventListener('click', () => {
+      downloadCsv(dataPoints, 'fosforescentie_data.csv');
+    });
+
+    document.getElementById('saveVisibleCsvButton').addEventListener('click', () => {
+      const xMin = chart.scales.x.min;
+      const xMax = chart.scales.x.max;
+      const vis = dataPoints.filter(p => p.x >= xMin && p.x <= xMax);
+      downloadCsv(vis, 'fosforescentie_zichtbaar.csv');
+    });
+
+    const csvFileInput = document.getElementById('csvFileInput');
+    document.getElementById('importCsvButton').addEventListener('click', () => {
+      csvFileInput.click();
+    });
+
+    csvFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const readerFile = new FileReader();
+      readerFile.onload = () => {
+        const text = String(readerFile.result || '');
+        const lines = text.split(/\r?\n/);
+        const parsed = [];
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) continue;
+          // Kies scheidingsteken: puntkomma heeft voorrang (NL), anders tab of komma
+          let parts;
+          if (line.includes(';')) {
+            parts = line.split(';');
+          } else if (line.includes('\t')) {
+            parts = line.split('\t');
+          } else {
+            parts = line.split(',');
+          }
+          if (parts.length < 2) continue;
+          const xVal = parseFloat(parts[0].trim().replace(',', '.'));
+          const yVal = parseFloat(parts[1].trim().replace(',', '.'));
+          if (Number.isFinite(xVal) && Number.isFinite(yVal)) {
+            parsed.push({ x: xVal, y: yVal });
+          }
+        }
+
+        if (parsed.length < 2) {
+          alert('Kon onvoldoende geldige meetpunten lezen uit dit CSV-bestand.');
+          return;
+        }
+
+        keepReading = false;
+        stopCountdownUI();
+        playPauseBtn.textContent = 'Start';
+        clearFitsUI();
+        dataPoints = parsed.sort((a, b) => a.x - b.x);
+        refV100Input.value = '';
+        syncAutoPlaceholderV100();
+        rebuildDatasets();
+        resetZoomToData();
+        updateStatusPill();
+        logStatus(`CSV geladen: ${file.name} (${dataPoints.length} punten)`);
+      };
+      readerFile.readAsText(file, 'utf-8');
+      csvFileInput.value = '';
+    });
+
+    /* ======= Grafiek opslaan als PNG (met witte achtergrond) ======= */
+    document.getElementById('savePngButton').addEventListener('click', () => {
+      const oldCrosshair = crosshairPos;
+      crosshairPos = null;
+      chart.draw();
+
+      const out = document.createElement('canvas');
+      out.width = canvas.width;
+      out.height = canvas.height;
+      const octx = out.getContext('2d');
+      octx.fillStyle = '#ffffff';
+      octx.fillRect(0, 0, out.width, out.height);
+      octx.drawImage(canvas, 0, 0);
+
+      const a = document.createElement('a');
+      a.download = 'fosforescentie_grafiek.png';
+      a.href = out.toDataURL('image/png');
+      a.click();
+
+      crosshairPos = oldCrosshair;
+      chart.draw();
+    });
+
+    /* ======= Curvefit wiskunde ======= */
+    function getFitFrom() {
+      const val = parseFloat(String(fitFromInput.value).replace(',', '.'));
+      return Number.isFinite(val) && val >= 0 ? val : 0;
+    }
+
+    function linearFitXY(xs, ys) {
+      const n = xs.length;
+      let sx = 0, sy = 0, sxx = 0, sxy = 0;
+      for (let i = 0; i < n; i++) {
+        const x = xs[i], y = ys[i];
+        sx += x; sy += y; sxx += x * x; sxy += x * y;
+      }
+      const den = n * sxx - sx * sx;
+      if (Math.abs(den) < 1e-12) return null;
+      const m = (n * sxy - sx * sy) / den;
+      const c = (sy - m * sx) / n;
+      return { m, c };
+    }
+
+    // Halfwaardetijd-fit: I(t) = B + I0 * (1/2)^(t / tHalf)
+    // Lineaire regressie in (B, I0) over een fijn rooster van tHalf — exacte SSE-minimalisatie, werkt ook bij ruis rond 0 V.
+    function fitHalfLifeParams(points, fitFrom = 0) {
+      const valid = points.filter(p => p.x >= fitFrom && p.y > 0);
+      if (valid.length < 3) return { ok: false, msg: `Te weinig punten vanaf ${fmtNL(fitFrom, 1)} s.` };
+
+      const t = valid.map(p => p.x);
+      const y = valid.map(p => p.y);
+      const tShift = Math.min(...t);
+      const rangeT = Math.max(1.0, Math.max(...t) - tShift);
+
+      const meanY = y.reduce((s, v) => s + v, 0) / y.length;
+      const sst = y.reduce((s, v) => s + (v - meanY) * (v - meanY), 0);
+
+      function evalTH(th) {
+        const u = t.map(ti => Math.pow(0.5, (ti - tShift) / th));
+        const lf = linearFitXY(u, y);
+        if (!lf) return null;
+        let I0Shift = lf.m;
+        let B = lf.c;
+
+        // Houd achtergrond B fysiek niet-negatief
+        if (B < 0) {
+          B = 0;
+          let sumYU = 0, sumUU = 0;
+          for (let i = 0; i < u.length; i++) {
+            sumYU += y[i] * u[i];
+            sumUU += u[i] * u[i];
+          }
+          if (sumUU <= 0) return null;
+          I0Shift = sumYU / sumUU;
+        }
+        if (!(I0Shift > 0) || !Number.isFinite(I0Shift) || !Number.isFinite(B)) return null;
+
+        let sse = 0;
+        for (let i = 0; i < y.length; i++) {
+          const pred = B + I0Shift * u[i];
+          const e = y[i] - pred;
+          sse += e * e;
+        }
+        const r2 = sst > 0 ? (1 - sse / sst) : 1;
+        return { sse, B, I0Shift, tShift, tHalf: th, r2 };
+      }
+
+      const logMin = Math.log(0.05);
+      const logMax = Math.log(Math.max(10.0, 5.0 * rangeT));
+      const N = 120;
+      let best = null;
+      let bestIdx = 0;
+
+      for (let k = 0; k < N; k++) {
+        const th = Math.exp(logMin + (k / (N - 1)) * (logMax - logMin));
+        const res = evalTH(th);
+        if (res && (!best || res.sse < best.sse)) {
+          best = res;
+          bestIdx = k;
+        }
+      }
+      if (!best) return { ok: false, msg: 'Geen geldige vervalcurve gevonden.' };
+
+      // Lokale verfijning
+      const lo = Math.exp(logMin + (Math.max(0, bestIdx - 2) / (N - 1)) * (logMax - logMin));
+      const hi = Math.exp(logMin + (Math.min(N - 1, bestIdx + 2) / (N - 1)) * (logMax - logMin));
+      for (let k = 0; k < 60; k++) {
+        const th = lo + (k / 59) * (hi - lo);
+        const res = evalTH(th);
+        if (res && res.sse < best.sse) best = res;
+      }
+
+      const I0AtZero = best.I0Shift * Math.pow(2, best.tShift / best.tHalf);
+      return {
+        ok: true,
+        B: best.B,
+        I0Shift: best.I0Shift,
+        tShift: best.tShift,
+        I0: Number.isFinite(I0AtZero) ? I0AtZero : null,
+        tHalf: best.tHalf,
+        r2: best.r2,
+        n: valid.length
+      };
+    }
+
+    function buildHalfLifeDataset(fit, tStart, tEnd) {
+      const data = [];
+      const steps = 280;
+      const dt = Math.max(0.02, (tEnd - tStart) / steps);
+      for (let t = tStart; t <= tEnd + 1e-9; t += dt) {
+        const y = fit.B + fit.I0Shift * Math.pow(0.5, (t - fit.tShift) / fit.tHalf);
+        if (Number.isFinite(y)) data.push({ x: t, y });
+      }
+      return {
+        label: 'Fit (halfwaardetijd)',
+        data,
+        borderColor: '#7c3aed',
+        backgroundColor: '#7c3aed',
+        borderWidth: 2.3,
+        pointRadius: 0,
+        showLine: true
+      };
+    }
+
+    // Machtswet-fit: I(t) = a / (t + t0)^b
+    function fitPowerLaw(points, fitFrom = 0, bMin = 0.2, bMax = 2.0) {
+      const valid = points.filter(p => p.x >= fitFrom && p.y > 0);
+      if (valid.length < 3) return { ok: false, msg: `Te weinig positieve punten vanaf ${fmtNL(fitFrom, 1)} s.` };
+
+      const tArr = valid.map(p => p.x);
+      const iArr = valid.map(p => p.y);
+      const meanI = iArr.reduce((s, v) => s + v, 0) / iArr.length;
+      const sst = iArr.reduce((s, v) => s + (v - meanI) * (v - meanI), 0);
+      const t0Max = Math.max(5.0, 0.8 * Math.max(...tArr));
+
+      function evalT0(t0, clamp = false) {
+        const xs = [], ys = [], T = [], I = [];
+        for (let i = 0; i < valid.length; i++) {
+          const u = tArr[i] + t0;
+          const iv = iArr[i];
+          if (u > 0 && iv > 0) {
+            xs.push(Math.log(u));
+            ys.push(Math.log(iv));
+            T.push(tArr[i]);
+            I.push(iv);
+          }
+        }
+        if (xs.length < 3) return null;
+        const lf = linearFitXY(xs, ys);
+        if (!lf) return null;
+        let b = -lf.m;
+        if (!clamp && (b < bMin || b > bMax)) return null;
+        b = Math.min(bMax, Math.max(bMin, b));
+
+        // Optimale schaalfactor a direct op originele schaal (minimale SSE)
+        let sumIU = 0, sumUU = 0;
+        for (let i = 0; i < T.length; i++) {
+          const uPow = 1 / Math.pow(T[i] + t0, b);
+          sumIU += I[i] * uPow;
+          sumUU += uPow * uPow;
+        }
+        if (sumUU <= 0) return null;
+        const a = sumIU / sumUU;
+        if (!(a > 0) || !Number.isFinite(a)) return null;
+
+        let sse = 0;
+        for (let i = 0; i < T.length; i++) {
+          const pred = a / Math.pow(T[i] + t0, b);
+          const e = I[i] - pred;
+          sse += e * e;
+        }
+        const r2 = sst > 0 ? (1 - sse / sst) : 1;
+        return { sse, a, b, t0, r2 };
+      }
+
+      const grid = [0];
+      const logMin = Math.log(0.01);
+      const logMax = Math.log(t0Max);
+      for (let k = 0; k < 100; k++) {
+        grid.push(Math.exp(logMin + (k / 99) * (logMax - logMin)));
+      }
+
+      let best = null;
+      let bestT0 = 0;
+      for (const t0 of grid) {
+        const res = evalT0(t0, false);
+        if (res && (!best || res.sse < best.sse)) {
+          best = res;
+          bestT0 = t0;
+        }
+      }
+      if (!best) {
+        for (const t0 of grid) {
+          const res = evalT0(t0, true);
+          if (res && (!best || res.sse < best.sse)) {
+            best = res;
+            bestT0 = t0;
+          }
+        }
+      }
+      if (!best) return { ok: false, msg: 'Geen geschikte t₀ gevonden.' };
+
+      const lo = Math.max(0, bestT0 * 0.5);
+      const hi = Math.min(t0Max * 1.2, Math.max(0.05, bestT0 * 1.5));
+      for (let k = 0; k < 60; k++) {
+        const t0 = lo + (k / 59) * (hi - lo);
+        const res = evalT0(t0, true);
+        if (res && res.sse < best.sse) best = res;
+      }
+
+      return { ok: true, a: best.a, b: best.b, t0: best.t0, r2: best.r2, n: valid.length };
+    }
+
+    function buildPowerDataset(a, b, t0, tStart, tEnd) {
+      const data = [];
+      const steps = 280;
+      const dt = Math.max(0.02, (tEnd - tStart) / steps);
+      for (let t = tStart; t <= tEnd + 1e-9; t += dt) {
+        const denom = t + t0;
+        if (denom <= 0) continue;
+        const y = a / Math.pow(denom, b);
+        if (Number.isFinite(y)) data.push({ x: t, y });
+      }
+      return {
+        label: 'Fit (machtswet)',
+        data,
+        borderColor: '#dc2626',
+        backgroundColor: '#dc2626',
+        borderWidth: 2.3,
+        pointRadius: 0,
+        showLine: true
+      };
+    }
+
+    function runHalfLifeFit() {
+      if (dataPoints.length < 3) {
+        alert('Te weinig meetdata om te fitten.');
+        return false;
+      }
+      const fitFrom = getFitFrom();
+      const res = fitHalfLifeParams(dataPoints, fitFrom);
+      if (!res.ok) {
+        halfLifeResultEl.textContent = 'Fit mislukt: ' + res.msg;
+        return false;
+      }
+      const tMax = Math.max(...dataPoints.map(p => p.x));
+      const tStart = Math.max(fitFrom, Math.min(...dataPoints.map(p => p.x)));
+      halfLifeDataset = buildHalfLifeDataset(res, tStart, tMax);
+      lastHalfLifeFit = res;
+
+      const i0Str = res.I0 !== null && res.I0 < 1e4 ? `${fmtNL(res.I0, 2)} V` : `${fmtNL(res.I0Shift, 2)} V (bij ${fmtNL(res.tShift, 1)} s)`;
+      const rangeNote = fitFrom > 0 ? ` [vanaf ${fmtNL(fitFrom, 1)} s]` : '';
+      halfLifeResultEl.textContent =
+        `I₀ = ${i0Str},  t½ = ${fmtNL(res.tHalf, 2)} s,  B = ${fmtNL(res.B, 3)} V,  R² = ${fmtNL(res.r2, 4)}${rangeNote}`;
+
+      // Vul handmatige sliders vast voor met de fitwaarden (indien binnen bereik)
+      manualBGRange.value = manualBGNum.value = Math.min(5, Math.max(-0.5, res.B)).toFixed(2);
+      const initI0 = res.I0 !== null && res.I0 <= 5 ? res.I0 : res.I0Shift;
+      manualI0Range.value = manualI0Num.value = Math.min(5, Math.max(0.01, initI0)).toFixed(2);
+      manualTHRange.value = manualTHNum.value = Math.min(120, Math.max(0.1, res.tHalf)).toFixed(1);
+      manualInitialized = true;
+
+      fitHalfLifeActive = true;
+      fitHalfLifeBtn.classList.add('btn-on');
+      fitHalfLifeBtn.textContent = 'Verberg halfwaardetijd-fit';
+      rebuildDatasets();
+      return true;
+    }
+
+    function runPowerFit() {
+      if (dataPoints.length < 3) {
+        alert('Te weinig meetdata om te fitten.');
+        return false;
+      }
+      const fitFrom = getFitFrom();
+      const res = fitPowerLaw(dataPoints, fitFrom, 0.2, 2.0);
+      if (!res.ok) {
+        fitResultEl.textContent = 'Fit mislukt: ' + res.msg;
+        return false;
+      }
+      const tMax = Math.max(...dataPoints.map(p => p.x));
+      const tStart = Math.max(fitFrom, Math.min(...dataPoints.map(p => p.x)));
+      powerDataset = buildPowerDataset(res.a, res.b, res.t0, tStart, tMax);
+      lastPowerFit = res;
+
+      const rangeNote = fitFrom > 0 ? ` [vanaf ${fmtNL(fitFrom, 1)} s]` : '';
+      fitResultEl.textContent =
+        `a = ${fmtExpNL(res.a, 2)},  b = ${fmtNL(res.b, 3)},  t₀ = ${fmtNL(res.t0, 3)} s,  R² = ${fmtNL(res.r2, 4)}${rangeNote}`;
+
+      fitPowerActive = true;
+      fitPowerBtn.classList.add('btn-on');
+      fitPowerBtn.textContent = 'Verberg machtswet-fit';
+      rebuildDatasets();
+      return true;
+    }
+
+    /* ======= Toggle knoppen voor fits ======= */
+    fitHalfLifeBtn.addEventListener('click', () => {
+      if (fitHalfLifeActive) {
+        fitHalfLifeActive = false;
+        halfLifeDataset = null;
+        lastHalfLifeFit = null;
+        halfLifeResultEl.textContent = '';
+        fitHalfLifeBtn.classList.remove('btn-on');
+        fitHalfLifeBtn.textContent = 'Halfwaardetijd-fit';
+        rebuildDatasets();
+        return;
+      }
+      if (keepReading) {
+        alert('Stop eerst de meting voordat je een fit maakt.');
+        return;
+      }
+      runHalfLifeFit();
+    });
+
+    fitPowerBtn.addEventListener('click', () => {
+      if (fitPowerActive) {
+        fitPowerActive = false;
+        powerDataset = null;
+        lastPowerFit = null;
+        fitResultEl.textContent = '';
+        fitPowerBtn.classList.remove('btn-on');
+        fitPowerBtn.textContent = 'Machtswet-fit';
+        rebuildDatasets();
+        return;
+      }
+      if (keepReading) {
+        alert('Stop eerst de meting voordat je een fit maakt.');
+        return;
+      }
+      runPowerFit();
+    });
+
+    // Herbereken actieve fits live als gebruiker "Fit vanaf (s)" aanpast
+    fitFromInput.addEventListener('change', () => {
+      if (keepReading) return;
+      if (fitHalfLifeActive) runHalfLifeFit();
+      if (fitPowerActive) runPowerFit();
+    });
+
+    /* ======= Handmatige halfwaardecurve (zonder assen te verstoren!) ======= */
+    function buildAndAssignManualCurve() {
+      const B = parseFloat(manualBGRange.value) || 0;
+      const I0 = parseFloat(manualI0Range.value) || 1;
+      const tHalf = Math.max(0.05, parseFloat(manualTHRange.value) || 5);
+      const tEnd = Math.max(1, fullView.xMax);
+      const data = [];
+      const dt = Math.max(0.04, tEnd / 260);
+      for (let t = 0; t <= tEnd + 1e-9; t += dt) {
+        const y = B + I0 * Math.pow(0.5, t / tHalf);
+        if (Number.isFinite(y)) data.push({ x: t, y });
+      }
+      manualHalfLifeDataset = {
+        label: 'Handmatige halfwaardecurve',
+        data,
+        borderColor: '#7c3aed',
+        backgroundColor: '#7c3aed',
+        borderWidth: 2,
+        borderDash: [7, 4],
+        pointRadius: 0,
+        showLine: true
+      };
+    }
+
+    function updateManualCurve() {
+      if (!manualHalfLifeActive) return;
+      buildAndAssignManualCurve();
+      rebuildDatasets(); // Past assen of zoom NIET aan!
+    }
+
+    toggleManualBtn.addEventListener('click', () => {
+      manualHalfLifeActive = !manualHalfLifeActive;
+      if (manualHalfLifeActive) {
+        if (!manualInitialized && dataPoints.length > 0) {
+          const autoV = computeAutoV100();
+          if (autoV !== null) {
+            manualI0Range.value = manualI0Num.value = Math.min(5, Math.max(0.01, autoV)).toFixed(2);
+          }
+          manualInitialized = true;
+        }
+        toggleManualBtn.classList.add('manual-on');
+        manualSliderPanel.classList.add('open');
+        updateManualCurve();
+      } else {
+        toggleManualBtn.classList.remove('manual-on');
+        manualSliderPanel.classList.remove('open');
+        manualHalfLifeDataset = null;
+        rebuildDatasets();
+      }
+    });
+
+    function bindPair(rangeEl, numEl) {
+      rangeEl.addEventListener('input', () => {
+        numEl.value = rangeEl.value;
+        updateManualCurve();
+      });
+      numEl.addEventListener('input', () => {
+        const v = parseFloat(numEl.value);
+        if (Number.isFinite(v)) {
+          rangeEl.value = String(v);
+          updateManualCurve();
+        }
+      });
+    }
+    bindPair(manualBGRange, manualBGNum);
+    bindPair(manualI0Range, manualI0Num);
+    bindPair(manualTHRange, manualTHNum);
+
+    /* ======= Init ======= */
+    rebuildDatasets();
+    applyZoomLimits();
+    updateStatusPill();
+  </script>
+</body>
+</html>

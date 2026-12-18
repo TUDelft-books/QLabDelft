@@ -56,7 +56,7 @@ Het schakelschema staat hieronder. De kleuren van de kabels zijn een voorbeeld �
 Met de link hieronder wordt via JavaScript-code in een webpagina de spanning die de Arduino meet weergegeven. De gemeten spanning is een maat voor de hoeveelheid licht die op de fototransistor valt.
 
 <br>
-<a href="./media/fluorescentie-simple/measure-versie12.html" target="_blank">Open de webpagina om te meten</a>
+<a href="./media/fluorescentie-simple/measure-versie13.html" target="_blank">Open de webpagina om te meten</a>
 <br><br>
 
 1) Open het doosje door een beetje op de voorkant van de onderzijde te drukken en tegelijk de bovenkant omhoog te draaien naar achteren.
@@ -68,15 +68,15 @@ Met de link hieronder wordt via JavaScript-code in een webpagina de spanning die
 7) Sluit het doosje, stel de meettijd in op 30 seconden en druk op **"UV aan & start meting"**. De UV-lamp in het doosje schijnt standaard 5 seconden op het sample.
 8) Na 5 seconden reset de grafiek, meet hij verder en stopt hij vanzelf aan het einde van de meettijd.
 9) Lees de halfwaardetijd op minstens 2 verschillende plaatsen zo nauwkeurig mogelijk af en noteer deze ergens (bijvoorbeeld aan het begin en vanaf 3 seconden). Is dit hetzelfde?
-10) Herhaal de meting nog tweemaal. Zijn de resultaten reproduceerbaar?
+10) Herhaal de meting. Zijn de resultaten reproduceerbaar?
 11) Druk op de knop **"Halfwaardetijd-fit"**. Herken je de functie? De $B$ staat voor achtergrond. Het programma probeert een fit te maken, maar deze is niet erg goed.
-12) Probeer nu een betere fit te krijgen met de knop **"Handmatige halfwaardecurve"**: stel met de schuiven de achtergrond en $I_0$ in, en probeer met de laatste schuif de fit zo goed mogelijk passend te krijgen. *(Als de grafiek raar zoomt, kun je dat herstellen door 2× op **"Halfwaardetijd-fit"** te drukken.)*
+12) Probeer nu een betere fit te krijgen met de knop **"Handmatige halfwaardecurve"**: stel met de schuiven de achtergrond en $I_0$ in, en probeer met de laatste schuif de fit zo goed mogelijk passend te krijgen.
 13) Hoe groot is de best passende halfwaardetijd? Komt die overeen met de waarden die je vond bij stap **9**?
 14) Zoals je hebt gemerkt, past de exponentiële fit niet geweldig. Probeer nu de knop **"Machtswet-fit"** eens... die past veel beter! Meer hierover in de theorie. Noteer eerst de (fit-)variabelen.
-15) Doe nu een langere meting, van een minuut of langer: wat valt je op aan de halfwaardetijd-fit als je de eerste 10 seconden negeert?
-16) Herhaal het experiment eventueel met een ander sample.
+15) Doe nu een langere meting van een minuut of langer. Vul zodra de meting is gestopt bij *Fit vanaf*: de waarde 10 in (zodat de eerste 10 seconden worden genegeerd) en druk op Enter. Wat valt je op aan de halfwaardetijd-fit, vergeleken met de machtswetfit? Zet *Fit vanaf*: daarna weer op 0.
+16) Extra: Herhaal het experiment eventueel met een ander sample. (Klik eerst op Pin meting als je het vorige sample lichtgrijs wilt laten staan ter vergelijking.)
 
-Als alternatief is het ook mogelijk de HTML-pagina hieronder te downloaden en lokaal te openen in een **Chrome**- of **Edge**-browser: {Download}`meetpagina (HTML)<./media/fluorescentie-simple/measure-versie12.html>`
+Als alternatief is het ook mogelijk de HTML-pagina hieronder te downloaden en lokaal te openen in een **Chrome**- of **Edge**-browser: {Download}`meetpagina (HTML)<./media/fluorescentie-simple/measure-versie13.html>`
 
 ## Opdrachten
 Bestudeer de theorie (onderaan) als je dat nog niet gedaan hebt en beantwoord vervolgens de volgende vragen:
@@ -93,6 +93,7 @@ Bestudeer de theorie (onderaan) als je dat nog niet gedaan hebt en beantwoord ve
 
 *Als je tijd over hebt:*
 7) Bereken met behulp van de extra theorie onderaan (*Rekenen met de machtswet*) de eerste halfwaardetijd van jouw eigen machtswet-fit.
+8) Zoek uit wat de betekenis is van $R^2$, dat telkens bij de fit functie wordt vermeld.
 
 ## Theoretische achtergrond
 ### Waarom fosforescentie langer duurt dan fluorescentie
