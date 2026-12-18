@@ -189,13 +189,19 @@ d.  Alice en Bob wisselen openbaar de basissen uit die ze bij elke
 
 ### 2. Versleuteling en verzending van een vierletterwoord 
 
-e. Versleutel het bericht van Alice (4 letters) met de gegenereerde sleutel.
+e. Versleutel het bericht van Alice (4 letters) met de gegenereerde sleutel:
+* Kies een 4-letter woord en vul deze in op het blad van Alice op de bijlage.
+<img src="./media/abe/Encryption_table.png" style="width:400" />
+<br>
+* Zet het gekozen woord om in binaire code d.m.v. de *Binary respresentation of the alphabet*, te vinden op het laatste blad van de bijlage (onder EVE). Vul deze binaire code van het woord in bij *Data bit* in de tabel. 
+* Vul bij *Key bit* je generated key in (enkel de eerste 20 bits).
+* Gebruik vervolgens de *Binary Addition Table* op het laatste van de bijlage (onder EVE) om de *Encrypted Bit* te vinden.
 
-f. Zend het versleutelde bericht van Alice naar Bob.
+f. Zend het versleutelde bericht (Encrypted Bit) van Alice naar Bob.
 
  *De transmissie van het daadwerkelijke bericht wordt volledig
- uitgevoerd in één basis. Alice zendt haar versleutelde bits (0° voor
- 0, 90° voor 1). Alice en Bob veranderen de basis niet voor de
+ uitgevoerd in één basis (+ basis). Alice zendt haar versleutelde bits (0° voor
+ 0, 90° voor 1). Bob staat op 0°. Alice en Bob veranderen de basis niet voor de
  datatransmissie.*
 
 g. Decrypt de bits die Bob heeft ontvangen om het bericht van Alice
