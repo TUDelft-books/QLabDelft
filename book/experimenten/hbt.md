@@ -217,6 +217,14 @@ waarbij geldt t = de afgebeelde* $\tau$*.*
 Afbeelding by Ajbura - Vectorised version of File:Photon bunching.png,
 CC BY-SA 4.0, <https://commons.wikimedia.org/w/index.php?curid=73299604>
 
+### Simulatie met een interactieve app
+
+In deze interactieve app kun wordt het gedrag van verschillende bronnen gesimuleerd om meer inzicht te krijgen in de correlatie(functie):
+
+<br>
+<a href="./media/hbt/correlatiefunctie.html" target="_blank">De Schuivende Kopie: g²(τ) Correlatiefunctie</a>
+<br><br>
+
 ## Materiaal
 
 Ons experiment bestaat uit:
