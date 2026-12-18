@@ -270,7 +270,7 @@ m.  Vergelijk de resultaten van Alice en Bob uit de vorige stap.
 
 n. Komt het aantal fouten overeen met de te verwachten kans op fouten? 
 
-> *Eve heeft 50% kans dat ze dezelfde basis heeft als Alice. Bij een verkeerde basis is de kans nog steeds 50% dat het goed gaat. De kans op een fout is dus 25%. We verwachten > dus dat 25% van de bits fout is*
+> *Eve heeft 50% kans dat ze dezelfde basis heeft als Alice. Bij een verkeerde basis is de kans nog steeds 50% dat het goed gaat. De kans op een fout is dus 25%. We verwachten dus dat 25% van de bits fout is*
 
 [^1]: Deze informatie (en alinea) is te vinden op Nederlandstalige
     wikipedia pagina over quantumcryptografie
