@@ -43,6 +43,7 @@ sphinx:
     - sphinx.ext.extlinks
     - sphinx_image_inverter
     - sphinx_exercise
+    - teachbooks_software_project_extension_name
 
 #parse:
 #  myst_enable_extensions:
