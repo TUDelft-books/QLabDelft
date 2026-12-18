@@ -128,14 +128,14 @@ g^{(2)}(t) = \frac{\langle N_{\text{A&B}} \rangle}{\langle N_A \rangle \cdot \la
 
 waarbij $\langle N_A \rangle$ het gemiddeld aantal fotonen is dat detector A wordt gemeten en $\langle N_{\text{A&B}} \rangle$ het gemiddeld aantal coïncidenties: Dat een foton gelijktijdig wordt gemeten bij detector A en B. 
 
-Het gemiddelde aantal fotonen dat we vinden binnen tijdsinterval $\Delta t$, kunnen we berekenen met 
+Het gemiddelde aantal fotonen dat we vinden binnen tijdsinterval $\Delta t$, met $T$ de totale meettijd, kunnen we berekenen met 
 ```{math}
 \langle N \rangle = \frac{N}{T} \cdot \Delta t
 ```
 Als we dit substitueren, krijgen we:
 
 ```{math}
-g^{(2)}(t) = \frac{\frac{N_{\text{A&B}}}{T} \cdot \Delta t}{\left(\frac{N_A}{T}\right) \cdot \left(\frac{N_B}{T}\right) \cdot \Delta t}
+g^{(2)}(t) = \frac{\frac{N_{\text{A&B}}}{T} \cdot \Delta t}{\left(\frac{N_A}{T}\right) \cdot \left(\frac{N_B}{T}\right) \cdot \Delta t^{2}}
 ```
 
 Na vereenvoudigen volgt: 
